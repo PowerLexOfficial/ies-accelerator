@@ -15,25 +15,25 @@ layout:
 | | |
 |---|---|
 | **Canonical base** | `https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling` |
-| **Latest version** | **v0.5** |
-| **Status** | Work in progress (current: **v0.5**) · **Filed by** DISCOMs · **Received by** SERCs / Joint Electricity Regulatory Commissions |
+| **Latest version** | **v0.6** |
+| **Status** | Work in progress (current: **v0.5**; proposed: **v0.6**) · **Filed by** DISCOMs · **Received by** SERCs / Joint Electricity Regulatory Commissions |
 | **Category** | Data Exchange payloads |
 | **Used in** | [DISCOM Regulatory Filing](../draft/use-cases/discom-regulatory-filing/README.md) |
 
 What this schema is for, in plain language — standards basis, design rationale, open points: [ArrFiling (Schemas Overview)](../what-ies-provides/schemas-overview/arr-filing.md).
 
-## Developer resources — v0.5 (current)
+## Developer resources — v0.6 (current)
 
 | Resource | URL | Notes |
 |---|---|---|
-| Field reference (README) | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/README.md](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/README.md) | human-readable field reference for this version |
-| `attributes.yaml` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/attributes.yaml](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/attributes.yaml) | OpenAPI 3.1 source of truth |
-| `schema.json` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/schema.json](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/schema.json) | compiled JSON Schema (Draft 2020-12) — validate against this |
-| `context.jsonld` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/context.jsonld](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/context.jsonld) | JSON-LD context for semantic resolution |
-| `vocab.jsonld` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/vocab.jsonld](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/vocab.jsonld) | RDF vocabulary with standards alignments |
-| `examples/` | [https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.5/examples](https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.5/examples) | worked payloads |
+| Field reference (README) | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/README.md](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/README.md) | human-readable field reference for this version |
+| `attributes.yaml` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/attributes.yaml](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/attributes.yaml) | OpenAPI 3.1 source of truth |
+| `schema.json` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/schema.json](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/schema.json) | compiled JSON Schema (Draft 2020-12) — validate against this |
+| `context.jsonld` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld) | JSON-LD context for semantic resolution |
+| `vocab.jsonld` | [https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/vocab.jsonld](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/vocab.jsonld) | RDF vocabulary with standards alignments |
+| `examples/` | [https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.6/examples](https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.6/examples) | worked payloads |
 
-## Field reference — v0.5 (current)
+## Field reference — v0.6 (current)
 
 _A field name in **bold** with a trailing **\*** is required; all others are optional. **Type** shows units for QuantitativeValue models. Descriptions are simplified to the plain meaning of each field — the per-version pages (see **Versions** below) carry the full text, standards basis and notes._
 
@@ -41,47 +41,333 @@ _A field name in **bold** with a trailing **\*** is required; all others are opt
 
 | Field | Type | Description |
 |---|---|---|
-| **`objectType`** \* | `ARR_FILING` | — |
+| **`objectType`** \* | `ARR_FILING` | Fixed type name of the object; always ARR_FILING. |
 | `id` | text | Unique identifier for this filing. |
 | **`filingId`** \* | text | Regulatory filing reference number. |
-| `filingDate` | date | — |
-| `filingType` | `MYT` / `ANNUAL` / `TRUE_UP` / `REVISED` | MYT - Multi-Year Tariff control period filing (multiple years, mix of actual/proposed) ANNUAL - single year or historical year-by-year approved data TRUE_UP - reconciliation of actuals vs previously approved amounts REVISED - amended filing with corrections |
+| `filingDate` | date | Date the filing was submitted to the Commission (ISO 8601 date). |
+| `filingMonth` | text | Month the filing was submitted, for a filing the document dates by month only ("November 2025"). |
+| `filingDueDate` | date | Date by which the regulation or the Commission required this filing to be made. |
+| `filingType` | `MYT` / `ANNUAL` / `TRUE_UP` / `REVISED` | MYT - Multi-Year Tariff control period filing (multiple years, mix of actual/proposed) ANNUAL - single year or historical year-by-year approved data TRUE_UP - reconciliation of actuals vs previously approved amounts REVISED - amended filing with corrections Most petitions combine several of these in one case; list the parts in `filingComponents` and set filingType to the part the tariff is determined from. |
+| `filingComponents` | list of ArrFilingComponent | Parts of the petition or order when one case carries more than one (true-up, performance review, ARR, MYT), each with the fiscal years it covers. |
+| `businessSegment` | `COMBINED` / `WIRES` / `RETAIL_SUPPLY` / `GENERATION` / `TRANSMISSION` | Business of the licensee that this revenue requirement is for. |
+| `licenseeType` | `COMPANY` / `DEPARTMENT` / `BOARD` / `CORPORATION` / `LOCAL_BODY` | What kind of body the licensee is: a company, a government department (Goa, Puducherry, the north-eastern departments), a state electricity board, a statutory corporation, or a local body or deemed licensee (a municipal council). |
+| `accountsBasis` | `AUDITED_STATUTORY` / `DEPARTMENTAL` / `ASSESSED` / `LOCAL_BODY_ACCOUNTS` | What the 'actual' figures come from: AUDITED_STATUTORY - audited accounts of a company; DEPARTMENTAL - the accounts or budget of a department, which has no separate licensee accounts; ASSESSED - worked by the licensee for the petition without accounts behind them; LOCAL_BODY_ACCOUNTS - the audited statements of an undertaking of a municipal or other local body, which has no company accounts of its own. |
+| `commissionCovers` | list of text | States and union territories a joint commission serves, when regulatoryCommission is one (JERC for Goa and the Union Territories, JERC for Manipur and Mizoram). |
+| `successorOf` | list of text | Licensees whose business, assets or regulatory assets this licensee took over in a restructuring, by name. |
+| `licenceArea` | text | Licence or supply area the filing covers, when one licensee files separately per area. |
+| `consolidatedLicensees` | list of text | Licensees whose figures this table totals, when the filing is a consolidated table of several licensees. |
+| `caseNumbers` | list of text | Petition or case numbers the Commission assigned to this filing. |
+| `regulations` | list of ArrRegulation | Tariff regulations the filing is made under. |
+| `norms` | list of ArrNorm | Norms the regulations fix and the filing works from (escalation and growth factors, repair and maintenance norm, working-capital months and days, spares, reference rate and spread, depreciation cap, debt-equity ratio, return rate), each with its value, unit and clause, so a reviewer can read what was applied without the working. |
+| `orderReference` | text | Tariff order that decided this filing, or the earlier order it answers, with number and date. |
+| `orderDate` | date | Date of the Commission's order on this filing. |
+| `supportingDocuments` | list of ArrSupportingDocument | Documents the filing is built from or published with (audited accounts, earlier order, business plan, workbook). |
+| `sourceTables` | list of ArrSourceTable | Tables or forms of the source document that the line items are taken from or that a discrepancy cites. |
+| `relatedFilings` | list of ArrRelatedFiling | Other ArrFiling payloads of the same proceeding, such as the wires and retail supply parts of a combined filing, the licensees of a consolidated order, or the petition an order answers. |
+| `consumerClasses` | list of ArrConsumerClass | Consumer classes, supply voltage levels and their groups that line items are broken down by (see `breakdown`), as a tree in the order the document nests them: "LT Category" > "Domestic" > "Kutir Jyoti", or "HT" > "Industrial" > "33 kV". |
+| `scheduleRows` | list of ArrScheduleRow | Rows of the schedules that stand below line items: generating stations and other power sources, capital schemes, loans, asset classes, heads of income, sources of funds, kinds of purchase obligation and their groups, as a tree in the order the document nests them. |
+| `periodEntries` | list of ArrPeriodEntry | Figures that belong to a span of fiscal years, not to one of them: a bridge of the revenue gap or of the capitalisation over the control period (a review order's "approved gap, plus capital expenditure, plus power purchase, plus carrying cost, equals the revised gap"). |
+| `directives` | list of ArrDirective | Directives the Commission gave the licensee in earlier orders, with the compliance the filing reports and the Commission's remark where the document is an order. |
 | **`licensee`** \* | text | Full name of the distribution licensee. |
+| `licenseeId` | text | IES identifier of the licensee, the did:web identity it publishes on its own domain. |
 | `licenseeCode` | text | Short code for the licensee. |
-| `stateProvince` | text | — |
+| `stateProvince` | text | State or union territory the licensee serves, by its usual name. |
 | **`regulatoryCommission`** \* | text | SERC or Joint ERC that receives the filing. |
-| `controlPeriodStart` | text | Start fiscal year of MYT control period (only for MYT filings). |
+| `regulatoryCommissionId` | text | IES identifier of the Commission, the did:web identity it publishes on its own domain. |
+| `controlPeriodStart` | text | Start fiscal year of the MYT control period the filing belongs to. |
 | `controlPeriodEnd` | text | End fiscal year of MYT control period. |
-| **`currency`** \* | `INR` | — |
+| **`currency`** \* | `INR` | Currency of every amount in the filing (ISO 4217). |
 | **`unitScale`** \* | `CRORE` / `LAKH` / `ABSOLUTE` | Scale of all amounts in the filing. |
-| `status` | `DRAFT` / `SUBMITTED` / `UNDER_REVIEW` / `APPROVED` / `REJECTED` | — |
+| `status` | `DRAFT` / `SUBMITTED` / `UNDER_REVIEW` / `APPROVED` / `REJECTED` / `NOT_DETERMINED` | Stage of the filing before the Commission at the time of this payload. |
 | `formReference` | text | Regulatory form identifier. |
 | `notes` | list of text | Footnotes, regulatory order references, and explanatory notes. |
-| **`fiscalYears`** \* | list of ArrFiscalYear | — |
+| **`fiscalYears`** \* | list of ArrFiscalYear | One entry per fiscal year and basis the filing gives, each with its own line items. |
 
 **ArrFiscalYear**
 
 | Field | Type | Description |
 |---|---|---|
 | **`fiscalYear`** \* | text | Fiscal year label. |
-| `yearType` | `BASE_YEAR` / `CONTROL_PERIOD` / `HISTORICAL` | BASE_YEAR - reference year in an MYT filing (typically the year before the control period) CONTROL_PERIOD - a year within the MYT control period being filed for HISTORICAL - a past year with finalized data (used in annual/historical filings) |
-| **`amountBasis`** \* | `AUDITED` / `APPROVED` / `PROPOSED` / `TRUED_UP` / `NOT_FILED` | AUDITED - actual costs verified by auditors APPROVED - amounts approved by the SERC in a tariff order PROPOSED - amounts requested by the DISCOM, pending SERC approval TRUED_UP - reconciled amounts after comparing actuals to approved NOT_FILED - placeholder year in a control period, no data yet |
-| **`lineItems`** \* | list of ArrLineItem | — |
+| `yearType` | `BASE_YEAR` / `CONTROL_PERIOD` / `HISTORICAL` / `PREVIOUS_YEAR` / `CURRENT_YEAR` / `ENSUING_YEAR` | BASE_YEAR - reference year in an MYT filing (typically the year before the control period) CONTROL_PERIOD - a year within the MYT control period being filed for HISTORICAL - a past year with finalized data (used in annual/historical filings) PREVIOUS_YEAR - the year before the year of filing, in an annual filing (true-up year) CURRENT_YEAR - the year in which the filing is made (performance review year) ENSUING_YEAR - the year the tariff is being determined for, in an annual filing Choosing between them: the value says the year's role in this filing. |
+| **`amountBasis`** \* | `AUDITED` / `APPROVED` / `PROPOSED` / `TRUED_UP` / `NOT_FILED` / `ESTIMATED` / `PROVISIONAL` / `NORMATIVE` / `ACTUAL` / `COUNTERFACTUAL` | AUDITED - actual costs verified by auditors APPROVED - amounts approved by the SERC in a tariff order PROPOSED - amounts requested by the DISCOM, pending SERC approval TRUED_UP - reconciled amounts after comparing actuals to approved NOT_FILED - placeholder year in a control period, no data yet ESTIMATED - current-year figures built from part-year actuals and an estimate for the rest PROVISIONAL - true-up on unaudited or provisional accounts, to be finalised later Choosing between APPROVED and TRUED_UP: APPROVED is an amount allowed in advance, for a year not yet over (ARR, MYT, review). |
+| `statedBy` | `LICENSEE` / `COMMISSION` | Party whose figures this entry holds, the licensee in its petition or the Commission in its order. |
+| `assumption` | text | On an entry with amountBasis COUNTERFACTUAL, the assumption the figures are recomputed under, in the document's words. |
+| `orderReference` | text | Order these amounts are taken from, when a year carries amounts from more than one order (for example the MYT order and the latest tariff order). |
+| `columnLabel` | text | Column heading exactly as printed on the form or table. |
+| `tableColumns` | list of ArrTableColumn | Per source table, the heading and precision of the column this entry is read from, when they differ between the tables of one entry. |
+| `comparedWith` | ArrYearReference | The entry of the same fiscal year that this entry's deviations are measured against (the approved figures, for a true-up). |
+| `supersedes` | ArrYearReference | The earlier entry of the same fiscal year whose figures this entry replaces. |
+| `periodStart` | date | First day the amounts cover, when the entry is for part of the fiscal year (a half-year column, the first ten months after a licence transfer). |
+| `periodEnd` | date | Last day the amounts cover, when the entry is for part of the fiscal year. |
+| `decimals` | integer | Number of decimal places the amounts of this entry are printed with. |
+| **`lineItems`** \* | list of ArrLineItem | The lines of the filing for this year and basis; one per lineItemId. |
 
 **ArrLineItem**
 
 | Field | Type | Description |
 |---|---|---|
 | **`lineItemId`** \* | text | Stable identifier for this line item across years. |
-| `serialNumber` | integer | Display order as shown in the regulatory form. |
-| **`category`** \* | `VARIABLE` / `FIXED` / `INCOME` / `SUB_TOTAL` / `ARR` / `ADJUSTMENT` | VARIABLE - costs varying with energy volume (power purchase) FIXED - costs independent of volume (O&M, depreciation, interest, return) INCOME - revenue credits that reduce the ARR (negative amounts) SUB_TOTAL - computed aggregation of other line items ARR - the final net/aggregate revenue requirement ADJUSTMENT - true-up corrections, pass-throughs, FPPCA adjustments |
-| `subCategory` | `POWER_PURCHASE` / `NETWORK_COST` / `O_AND_M` / `DEPRECIATION` / `INTEREST` / `RETURN_ON_EQUITY` / `PROVISIONAL` / `OTHER` / `NON_TARIFF_INCOME` / `REVENUE_CREDIT` / `TOTAL` / `NET_ARR` | Functional sub-classification for analysis and comparison across DISCOMs. |
-| **`head`** \* | text | Short heading as used in the regulatory form. |
+| `serialNumber` | integer / string | Serial as printed on the regulatory form. |
+| `concept` | text | Controlled concept this line is an instance of, from concepts.json of this version (for example "power-purchase-cost", "return-on-equity", "revenue-gap"). lineItemId stays free and filing-specific; concept is what makes lines comparable across licensees and States. |
+| **`category`** \* | `VARIABLE` / `FIXED` / `INCOME` / `SUB_TOTAL` / `ARR` / `ADJUSTMENT` / `REVENUE` / `SUBSIDY` / `GAP` / `QUANTITY` / `SCHEDULE` | VARIABLE - costs varying with energy volume (power purchase) FIXED - costs independent of volume (O&M, depreciation, interest, return) INCOME - revenue credits that reduce the ARR (negative amounts, or positive with effect DEDUCT) SUB_TOTAL - computed aggregation of other line items ARR - the final net/aggregate revenue requirement ADJUSTMENT - true-up corrections, pass-throughs, FPPCA adjustments REVENUE - revenue from sale of power at existing or proposed tariff, set against the ARR SUBSIDY - Government subsidy or grant set against the ARR or the gap GAP - revenue gap or surplus: for the year, opening, or closing. |
+| `subCategory` | `POWER_PURCHASE` / `NETWORK_COST` / `O_AND_M` / `DEPRECIATION` / `INTEREST` / `RETURN_ON_EQUITY` / `PROVISIONAL` / `OTHER` / `NON_TARIFF_INCOME` / `REVENUE_CREDIT` / `TOTAL` / `NET_ARR` / `TAX` / `BAD_DEBTS` / `CONTINGENCY_RESERVE` / `FEES_AND_LEVIES` / `CAPITALISATION` / `RETURN_ON_CAPITAL` / `CROSS_SUBSIDY_SURCHARGE` / `PRIOR_PERIOD` / `CARRYING_COST` / `REGULATORY_ASSET` / `TARIFF_REVENUE` / `SUBSIDY` / `REVENUE_GAP` / `ENERGY` / `PERFORMANCE` / `RATE` / `GAIN_LOSS_SHARING` / `CAPITAL_EXPENDITURE` / `WORK_IN_PROGRESS` / `FIXED_ASSETS` / `LOAN` / `EQUITY` / `CAPITAL_CONTRIBUTION` / `RECEIVABLES` / `WORKING_CAPITAL` / `CAPACITY` / `STATION_PERFORMANCE` / `FUEL` / `PENSION_TERMINAL` / `OWN_GENERATION` / `TARIFF_CHARGE` / `RENEWABLE_PURCHASE_OBLIGATION` / `SERVICE_STANDARD` / `DEMAND_SIDE_MANAGEMENT` / `DISTRIBUTED_GENERATION` / `PRE_VESTING` / `LOSS_ON_RETIREMENT` | Functional sub-classification for analysis and comparison across DISCOMs. |
+| `head` | text | Short heading as used in the regulatory form. |
 | `particulars` | text | Detailed description or the "Particulars" column value. |
 | **`amount`** \* | number / null | Amount in the filing's currency and unitScale. |
+| `effect` | `ADD` / `DEDUCT` | Whether the amount, with its sign as printed, is added to or deducted from the total it belongs to. |
+| `signConvention` | `DEFICIT_POSITIVE` / `SURPLUS_POSITIVE` | What a positive amount means on a GAP row, or on another row printed inside a gap table and following its sign (carrying cost on the gap, a refund). |
+| `amountStatus` | `NOT_FILED` / `NOT_APPLICABLE` / `INCLUDED_ELSEWHERE` | Why amount is null. |
+| `includedIn` | text | lineItemId of the row that holds this row's amount, when amountStatus is INCLUDED_ELSEWHERE. |
+| `includes` | list of text | Other heads this line's amount already contains, so that a reader does not add them twice. |
+| `grossOrNetOfCapitalisation` | `GROSS` / `NET` | On an expense head (O&M, interest, employee cost and the like): whether the figure is printed before or after the expenses capitalised out of it are taken off. |
+| `orderReference` | text | Order, paragraph or direction this line's figure is approved or decided under, when it differs from the order of the fiscal year entry (one row allowed by a later order, a figure carried from the MYT order). |
+| `sameMoneyAs` | object | Links this line to the line of another payload that holds the same money (an opening gap that is the closing gap of an earlier order, a licensee's cost that is a line of the generator's filing). |
+| `commissionReview` | ArrCommissionReview | What the Commission did with this line in its order. |
+| `reasoning` | list of ArrReasoning | The reasons the document gives for this line, in its own words and in the order printed. |
+| `quantity` | ArrQuantity | Value and unit of a non-money figure. |
+| `breakdown` | list of ArrBreakdownEntry | The line's figure for each consumer class or voltage level, from a category-wise table. |
+| `aggregation` | `SUM` / `PARTIAL` / `WEIGHTED_AVERAGE` / `SAME_FOR_ALL` / `NONE` | How the breakdown makes up the line's total. |
+| `chargeType` | `FIXED_CHARGE` / `DEMAND_CHARGE` / `ENERGY_CHARGE` / `MINIMUM_CHARGE` / `TIME_OF_DAY` / `FUEL_SURCHARGE` / `WHEELING_CHARGE` / `CROSS_SUBSIDY_SURCHARGE` / `ADDITIONAL_SURCHARGE` / `STANDBY_CHARGE` / `GREEN_TARIFF` / `BANKING_CHARGE` / `ELECTRICITY_DUTY` / `REBATE` / `PENALTY` / `OTHER` | Which charge of the rate schedule a TARIFF_CHARGE row holds, or which charge a REVENUE row is the revenue from. |
+| `timeBands` | list of ArrTimeBand | Hours of the day a time-of-day charge or rebate applies to. |
+| `sourcePage` | text | Where the line was read from in the source document, a page, or a sheet and cell range. |
+| `sourceTable` | text | tableId of the entry in the filing's `sourceTables` that this line is printed in. serialNumber is the line's number within that table. |
+| `discrepancy` | text | States that the amount is copied as printed although the document itself is inconsistent about it (a total that does not follow from its rows, a figure that differs between two tables), and what the inconsistency is. |
+| `footnote` | text | The footnote the document prints against this figure, with its marker, when the note qualifies the number ("(A) actual, (S) estimated", "includes the revised depreciation"). |
+| `deviation` | ArrDeviation | Difference from the figure of the entry named in `comparedWith`, with its controllable and uncontrollable parts. |
+| `controllability` | `CONTROLLABLE` / `UNCONTROLLABLE` | Whether variations of this head are controllable or uncontrollable under the regulation, when the document classes the head as a whole (a classification table, or a sharing row for the gain or loss of one class). |
+| `shareFraction` | text | Fraction of a gain or loss this row passes on or keeps, as stated ("1/3", "2/3", "1/1" for passed in full). |
+| `sharedWith` | `CONSUMERS` / `LICENSEE` / `TARIFF_RESERVE` | Who this row's share of a gain or loss goes to. |
+| `regulationClause` | text | Clause of the regulation the document cites for this row (a norm, a classification, a sharing rule). |
 | `formReference` | text | Reference to the supporting sub-form or schedule. |
 | `componentOf` | text | lineItemId of the parent subtotal this item contributes to. |
 | `formula` | text | Human-readable computation formula expressed as references to other lineItemIds. |
+| `calculation` | text | How this line's figure is worked from other lines of the same fiscal year, where the document gives the working. `formula` stays for plain sums of lines. |
+| `quantityBasis` | `SCHEDULED` / `DESPATCHED` / `BILLED` / `METERED` / `NORMATIVE` | On a QUANTITY row of energy: how the quantity was measured, when the document gives the same energy on more than one basis. |
+| `energyPoint` | `GENERATOR_BUS` / `EX_BUS` / `REGIONAL_PERIPHERY` / `STATE_PERIPHERY` / `DISCOM_PERIPHERY` / `DISTRIBUTION_NETWORK` / `CONSUMER_METER` | On a QUANTITY row of energy: where in the chain from generator to consumer the quantity is measured, so that the stages of an energy balance and the loss between them can be read in order. |
+| `billingBasis` | `SANCTIONED_LOAD` / `CONTRACT_DEMAND` / `RECORDED_DEMAND` / `GREATER_OF_CONTRACT_AND_RECORDED` / `CONNECTED_LOAD` / `ENERGY_KWH` / `ENERGY_KVAH` / `PER_CONSUMER` | On a TARIFF_CHARGE row: what the charge is billed on (the load or demand, or the energy in kWh or kVAh). |
+| `slabMethod` | `TELESCOPIC` / `WHOLE_CONSUMPTION` | On a TARIFF_CHARGE row with slabs: TELESCOPIC - each slab's rate applies to the units in it; WHOLE_CONSUMPTION - the rate of the slab the total falls in applies to all units. |
+| `validFrom` | date | First day the rate or charge applies, when it differs from the fiscal year's. |
+| `validTo` | date | Last day the rate or charge applies, when it differs from the fiscal year's. |
+| `condition` | object | The condition a rebate, penalty or surcharge applies under, as a threshold on a measure (power factor below 90 %, load factor above 60 %, payment within 7 days). |
+| `rateOf` | text | On a line whose figure is a rate (a percentage or a charge per unit) of another line (a fuel surcharge as a percentage of the energy charge; a loss as a percentage of energy input): the lineItemId of that other line, in this filing or in a related filing. |
+| `businessSegment` | `COMBINED` / `WIRES` / `RETAIL_SUPPLY` / `GENERATION` / `TRANSMISSION` | The business this line belongs to, when the filing covers more than one (a bundled utility's generation, transmission and distribution) and the filing-level segment does not say. |
+| `interSegmentTransfer` | yes / no | True on a line that is a charge from one business of the licensee to another (transmission charges paid to the licensee's own transmission business), so it is taken out when the businesses are added up. |
+| `subsidyStatus` | `DECLARED` / `RECEIVED` / `ARREARS` / `ADDITIONAL` | On a SUBSIDY row, whether the amount is announced by the government, received, owed from earlier years, or given beyond the announced amount. |
+| `paidBy` | text | On a SUBSIDY row, the government or body that pays the subsidy, as the document names it. |
+| `subsidyScheme` | text | On a SUBSIDY row, the scheme or consumer group the subsidy is for, as the document names it. |
+| `carriedFrom` | text | On an opening balance: the lineItemId of the closing balance it continues from the fiscal year before, in an entry with the same amountBasis and statedBy. |
+| `shareOf` | text | On a GAIN_LOSS_SHARING row: the lineItemId of the head whose controllable gain or loss (`deviation.controllableGainLoss`) it shares. |
+| `pooledAcross` | list of text | On a line whose breakdown holds the shares of every licensee of one pool (the Gujarat DISCOMs' power purchase, the Ahmedabad and Surat areas' common purchase), the licensees the pool is shared among, as the document names them. |
+| `memorandum` | yes / no | True on a line printed for information that the document leaves out of its totals (a return on capital employed the licensee computed on a query but did not claim). |
+| `printedAs` | `BLANK` / `DASH` / `ZERO` / `NIL` / `NA` | What the source cell printed, beside the reading in `amount` and `amountStatus`: BLANK (no mark), DASH (a dash), ZERO (0 or 0.00), NIL (the word nil), NA (NA, N.A., n/a). |
+| `allocatedFromPool` | text | On a line whose amount is the licensee's share of a cost bought or incurred centrally for several licensees (a state power-purchase pool, a holding company's cost), the name of the pool as the document gives it. |
+| `adjustsYear` | text | On an ADJUSTMENT row or a GAP row, the fiscal year whose true-up, gap or past cost this row recovers, returns or brings forward, when it is not this year's own. |
+
+**ArrYearReference**
+
+| Field | Type | Description |
+|---|---|---|
+| **`amountBasis`** \* | `AUDITED` / `APPROVED` / `PROPOSED` / `TRUED_UP` / `NOT_FILED` / `ESTIMATED` / `PROVISIONAL` / `NORMATIVE` / `ACTUAL` / `COUNTERFACTUAL` | amountBasis of the entry referred to. |
+| `statedBy` | `LICENSEE` / `COMMISSION` | statedBy of the entry referred to, when the year has entries from both parties. |
+| `orderReference` | text | orderReference of the entry referred to, when the year has entries from several orders. |
+| `periodStart` | date | periodStart of the entry referred to, when it covers part of the year. |
+| `periodEnd` | date | periodEnd of the entry referred to, when it covers part of the year. |
+
+**ArrDeviation**
+
+| Field | Type | Description |
+|---|---|---|
+| `amount` | number / null | The deviation as printed (approved less actual, or the reverse; the check accepts either). |
+| `controllableGainLoss` | number / null | Gain or (loss) due to controllable factors, as printed. |
+| `uncontrollableGainLoss` | number / null | Gain or (loss) due to uncontrollable factors, as printed; absent, 0 and null as for controllableGainLoss. |
+| `reason` | text | The reason for the deviation as printed. |
+| `sourceTable` | text | tableId in the filing's `sourceTables` of the table that prints the deviation, when it is not the line's own table (a deviation form beside the summary table). |
+
+**ArrConsumerClass**
+
+| Field | Type | Description |
+|---|---|---|
+| **`classId`** \* | text | Identifier unique within the filing, kebab-case, referenced by breakdown entries and `parent`. |
+| **`name`** \* | text | Name as printed in the main category-wise table. |
+| **`kind`** \* | `CLASS` / `VOLTAGE_LEVEL` / `DIVISION` / `GROUP` | CLASS - a consumer or tariff class, or a slab or load band of one VOLTAGE_LEVEL - a supply voltage level (EHT, HT, LT, 33 kV), alone or below a class DIVISION - a circle, division, zone or other area of the licensee that a figure is printed for (losses or service standards by circle); its figures are those of the area, not of a consumer class GROUP - a heading that groups classes or levels and carries a subtotal ("LT Category") |
+| `tariffCategoryCode` | text | Tariff category code as printed ("LMV-1", "HTMD-1"); a row covering two codes holds both as printed ("LMV-7 & LMV-8"). |
+| `voltageLevel` | text | Supply voltage as printed (e.g. 33kV, 11kV, LT, EHT), when the class or level states one. |
+| `qualifier` | text | What else defines the class as printed, such as a consumption slab, load band, phase or metering ("Consumption <=50 units/month", "<100 kW", "Unmetered"). |
+| `parent` | text | classId of the group or class this one sits under. |
+| `aliases` | list of text | Other names the document prints for this class in other tables ("RGP", "Residential"). |
+
+**ArrBreakdownEntry**
+
+| Field | Type | Description |
+|---|---|---|
+| `consumerClass` | text | classId of an entry in the filing's `consumerClasses`. |
+| `scheduleRow` | text | rowId of an entry in the filing's `scheduleRows`. |
+| `periodRow` | text | rowId of a scheduleRow of kind PERIOD (a season, a time-of-day block, a month) the figure holds for, beside the class or row the entry names: the rate of a class in summer and in winter. |
+| `amount` | number / null | Money amount for the class, for a line that holds money, in the filing's unitScale. |
+| `quantity` | ArrQuantity | Value and unit of a non-money figure. |
+| `effect` | `ADD` / `DEDUCT` | Whether the class's figure is added to or deducted from its group and the line total, as for a line item ("(-) Open Access Charges" printed positive inside a category list). |
+| `amountStatus` | `NOT_FILED` / `NOT_APPLICABLE` / `INCLUDED_ELSEWHERE` | Why the value is null, as for a line item. |
+| `serialNumber` | integer / string | Serial of the class row as printed in the table. |
+| `printedAs` | `BLANK` / `DASH` / `ZERO` / `NIL` / `NA` | What the source cell printed for this entry, beside the reading in `amount` or `quantity` and `amountStatus`, as on a line item. |
+| `sourceTable` | text | tableId in the filing's `sourceTables` of the category-wise table that prints this figure, when it is not the line's own table (the total from the summary table, the classes from a category table). |
+| `sourcePage` | text | Page, or sheet and cell range, of the source document that prints this figure, when it is not the line's own page (the table starts on one page and the class continues on the next, or `sourceTable` is another table). |
+| `discrepancy` | text | States that the class's figure is copied as printed although the document is inconsistent about it (its members do not add to it). |
+| `footnote` | text | The footnote the document prints against this class's figure, with its marker, as on a line item. |
+| `calculation` | text | How this entry's figure is worked from the figures of the same class or schedule row (and the same `periodRow`) in other lines of the fiscal year, in the grammar of the line's `calculation` (`sold * rate * 0.1`, `a - b`, `a / (1 - loss)`). |
+
+**ArrFilingComponent**
+
+| Field | Type | Description |
+|---|---|---|
+| **`componentType`** \* | `TRUE_UP` / `PROVISIONAL_TRUE_UP` / `PERFORMANCE_REVIEW` / `ARR` / `MYT` / `BUSINESS_PLAN` / `TARIFF_PROPOSAL` | TRUE_UP - reconciliation of a past year against the approved amounts PROVISIONAL_TRUE_UP - reconciliation of the current year on part-year actuals plus an estimate for the rest PERFORMANCE_REVIEW - annual or mid-term performance review of the current year ARR - revenue requirement of the ensuing year MYT - revenue requirement for a multi-year control period BUSINESS_PLAN - business plan or capital investment plan for the control period TARIFF_PROPOSAL - proposal to revise retail or wheeling tariff |
+| `componentYears` | list of text | Fiscal years this part covers, as labelled in the filing's fiscalYears. |
+
+**ArrPeriodEntry**
+
+| Field | Type | Description |
+|---|---|---|
+| **`periodEntryId`** \* | text | Identifier unique within the filing's `periodEntries`, kebab-case, referenced by `formula`. |
+| **`label`** \* | text | The row as printed. |
+| **`fromYear`** \* | text | First fiscal year the figure covers. |
+| **`toYear`** \* | text | Last fiscal year the figure covers; the same as `fromYear` for a single year. |
+| `concept` | text | A concept of concepts.json, when the figure is one of them (revenue-gap, carrying-cost). |
+| `amount` | number / null | The figure in the filing's unitScale, with the sign as printed. |
+| `amountStatus` | `NOT_FILED` / `NOT_APPLICABLE` / `INCLUDED_ELSEWHERE` | Why amount is null, as for a line item. |
+| `amountBasis` | `AUDITED` / `APPROVED` / `PROPOSED` / `TRUED_UP` / `NOT_FILED` / `ESTIMATED` / `PROVISIONAL` / `NORMATIVE` / `ACTUAL` / `COUNTERFACTUAL` | What the figure represents, as for a fiscal-year entry, when the bridge mixes bases. |
+| `statedBy` | `LICENSEE` / `COMMISSION` | Party whose figure it is, as for a fiscal-year entry. |
+| `formula` | text | How the figure is the sum or difference of other period entries, `id + id - id` over `periodEntryId`s. |
+| `signConvention` | `DEFICIT_POSITIVE` / `SURPLUS_POSITIVE` | For a gap figure, how its sign reads, as for a line item. |
+| `sourceTable` | text | tableId in the filing's `sourceTables` that prints the figure. |
+| `serialNumber` | integer / string | Serial of the row as printed. |
+| `decimals` | integer | Number of decimal places the figure is printed with; roll-up checks allow half a unit of it per term. |
+| `discrepancy` | text | States that the figure is copied as printed although the document is inconsistent about it (the bridge does not add up). |
+
+**ArrRegulation**
+
+| Field | Type | Description |
+|---|---|---|
+| **`title`** \* | text | Title of the regulation with its year, as the document cites it. |
+| `appliesToYears` | list of text | Fiscal years the regulation governs, when the filing falls under more than one regulation. |
+
+**ArrNorm**
+
+| Field | Type | Description |
+|---|---|---|
+| **`normType`** \* | `GROWTH_FACTOR` / `K_FACTOR` / `EMPLOYEE_ESCALATION` / `AG_ESCALATION` / `RM_ESCALATION` / `RM_PCT_GFA` / `OM_PER_CONSUMER` / `OM_PER_KM` / `OM_PER_MVA` / `WC_OM_MONTHS` / `WC_SPARES_PCT` / `WC_RECEIVABLE_DAYS` / `WC_REFERENCE_RATE` / `WC_RATE_SPREAD` / `BAD_DEBT_PCT` / `CONTINGENCY_PCT` / `DEPRECIATION_CAP_PCT` / `DEBT_EQUITY_RATIO` / `RETURN_ON_EQUITY_RATE` / `LOAN_INTEREST_RATE` / `DISTRIBUTION_LOSS_TARGET` / `WEIGHTED_AVERAGE_COST_OF_CAPITAL` / `TAX_GROSS_UP_RATE` / `DEPOSIT_INTEREST_RATE` / `CAPITALISATION_SHARE_OF_CAPEX` / `WC_RECEIVABLE_MONTHS` / `OM_PCT_GFA` / `OTHER` | Which norm. |
+| `name` | text | The norm as the regulation or the document names it; required with OTHER. |
+| **`value`** \* | number | Value of the norm, in `unit` (percentage points for a percentage). |
+| **`unit`** \* | `kWh` / `MWh` / `LU` / `MU` / `GWh` / `kVAh` / `MVAh` / `kW` / `MW` / `kVA` / `MVA` / `HP` / `MVAr` / `number` / `%` / `ratio` / `INR/kWh` / `INR/kVAh` / `INR/kW/month` / `INR/kVA/month` / `INR/HP/month` / `INR/connection/month` / `INR/MW/month` / `INR/MW/day` / `hours` / `minutes` / `days` / `months` / `years` / `interruptions/consumer` / `hours/consumer` / `minutes/consumer` / `km` / `ckt-km` / `kV` / `kcal/kWh` / `kcal/kg` / `INR/tonne` / `INR/kW/year` / `Mkcal` / `MMT` / `index` / `MkVAh` / `INR lakh per '000 consumers` / `OTHER` | Unit of the value, a code from units.json. |
+| `printedUnit` | text | The unit as the document prints it, with unit OTHER. |
+| `basis` | text | What the norm applies to (the base it is a percentage or multiple of), in the document's words. |
+| `appliesToYears` | list of text | Fiscal years the value holds for; leave out when it holds for every year of the filing. |
+| `voltageLevel` | text | Voltage level the value is set for, when it differs by level. |
+| `assetClass` | text | Class of asset the value is set for, when it differs by class. |
+| `regulationClause` | text | Clause of the regulation that sets the norm, as the document cites it. |
+| `sourceTable` | text | tableId of the table in sourceTables that prints the norm, when it is printed in one. |
+
+**ArrSourceTable**
+
+| Field | Type | Description |
+|---|---|---|
+| **`tableId`** \* | text | Identifier of the table, unique within the filing. |
+| `title` | text | Caption of the table as printed. |
+| `sourcePage` | text | Page or sheet where the table is printed. |
+| `documentType` | `AUDITED_ACCOUNTS` / `TARIFF_ORDER` / `PETITION` / `BUSINESS_PLAN` / `CAPITAL_INVESTMENT_PLAN` / `POWER_PURCHASE_STATEMENT` / `SUBSIDY_LETTER` / `ALLOCATION_STATEMENT` / `COMPLIANCE_STATEMENT` / `RESOURCE_ADEQUACY_PLAN` / `WORKBOOK` / `OTHER` | Kind of the entry of `supportingDocuments` that prints this table, when the filing lists more than one document. |
+| `signConvention` | `DEFICIT_POSITIVE` / `SURPLUS_POSITIVE` | Sign convention the table states for its gap rows, when it is the same for the whole table. |
+| `printedUnit` | text | The unit line of the table as printed ("Rs. Crore", "Rs.Cr", "Rs lakh"), when it is spelled otherwise than unitScale or misprinted. |
+| `unitScale` | `CRORE` / `LAKH` / `ABSOLUTE` | Scale of the amounts of this table, when it differs from the filing's unitScale (a Rs lakh table in a Rs crore petition). |
+
+**ArrTableColumn**
+
+| Field | Type | Description |
+|---|---|---|
+| **`sourceTable`** \* | text | tableId of the source table. |
+| `columnLabel` | text | Column heading exactly as printed in that table. |
+| `decimals` | integer | Number of decimal places that column prints. |
+
+**ArrRelatedFiling**
+
+| Field | Type | Description |
+|---|---|---|
+| **`filingReference`** \* | text | The `id` of the related ArrFiling payload. |
+| **`relation`** \* | `PART_OF` / `HAS_PART` / `SAME_PROCEEDING` / `SIBLING_ORDER` / `DEPENDS_ON` / `ANSWERS` / `ANSWERED_BY` / `REVISES` / `REVISED_BY` / `FOLLOWS` / `PRECEDES` | PART_OF - this payload is one part of the related one (a wires or retail supply segment of a combined filing; one licensee of a consolidated total) HAS_PART - the related payload is one part of this one SAME_PROCEEDING - both belong to one petition or one order (true-up and ARR payloads of one case; the licensees decided in one joint order) SIBLING_ORDER - the related payload is another order of the same Commission, issued on the same date, for another licensee DEPENDS_ON - this payload relies on the related one's result (a distribution filing on the true-up of the State generator or transmission company) ANSWERS - this payload holds the Commission's order on the related petition payload ANSWERED_BY - the related payload holds the Commission's order on this petition payload REVISES - this payload replaces figures of the related, earlier one REVISED_BY - the related, later payload replaces figures of this one FOLLOWS - this payload is a later proceeding of the same licensee that carries the related one forward (the true-up of a year whose ARR the related payload approved; an opening gap taken from the related order) PRECEDES - the related payload is such a later proceeding |
+
+**ArrSupportingDocument**
+
+| Field | Type | Description |
+|---|---|---|
+| **`documentType`** \* | `AUDITED_ACCOUNTS` / `TARIFF_ORDER` / `PETITION` / `BUSINESS_PLAN` / `CAPITAL_INVESTMENT_PLAN` / `POWER_PURCHASE_STATEMENT` / `SUBSIDY_LETTER` / `ALLOCATION_STATEMENT` / `COMPLIANCE_STATEMENT` / `RESOURCE_ADEQUACY_PLAN` / `WORKBOOK` / `OTHER` | Kind of document. |
+| `title` | text | Title as published. |
+| `url` | uri | Public address of the document. |
+| `sha256` | text | SHA-256 hash of the document file, in hexadecimal. |
+
+**ArrScheduleRow**
+
+| Field | Type | Description |
+|---|---|---|
+| **`rowId`** \* | text | Identifier unique within the filing, kebab-case, referenced by breakdown entries and `parent`. |
+| **`name`** \* | text | Name as printed in the schedule. |
+| **`kind`** \* | `POWER_SOURCE` / `CAPITAL_SCHEME` / `LOAN` / `ASSET_CLASS` / `INCOME_HEAD` / `FUNDING_SOURCE` / `OBLIGATION_TYPE` / `PERIOD` / `LICENSEE` / `GROUP` | POWER_SOURCE - a generating station, a seller, or a purchase arrangement (exchange, banking, deviation settlement) CAPITAL_SCHEME - a capital investment scheme or head of capital works LOAN - a loan or a lender's facility ASSET_CLASS - a class of fixed assets (land, buildings, lines and cables, meters) INCOME_HEAD - a head of non-tariff or other income itemised below its line (delayed payment charges, meter rent) FUNDING_SOURCE - a source of funds for capital expenditure or capitalisation (debt, equity, grant, consumer contribution) OBLIGATION_TYPE - a kind of renewable purchase obligation (wind, hydro, distributed renewable, other) PERIOD - a part of the year for a figure printed by period (a month of a price index, a quarter, a season) LICENSEE - one of several licensees whose figures one petition or order prints side by side GROUP - a heading that groups rows and carries a subtotal ("Central generating stations") |
+| `parent` | text | rowId of the group this row sits under. |
+| `sourceType` | `STATE_GENERATOR` / `CENTRAL_GENERATOR` / `INDEPENDENT_PRODUCER` / `OWN_GENERATION` / `TRADER` / `POWER_EXCHANGE` / `BANKING` / `DEVIATION_SETTLEMENT` / `OTHER_LICENSEE` / `OTHER` | For a power source, who sells, or for a row that is not a seller, the arrangement (exchange, banking, deviation settlement). |
+| `timeBands` | list of ArrTimeBand | For a PERIOD row that is a part of the day (a time-of-day slot), the hours it covers. |
+| `dispatchStatus` | `MUST_RUN` / `MERIT_ORDER` | For a power source, whether the form treats it as must-run (taken whatever its price) or dispatched in merit order (the forms code this 1 and 2). |
+| `energySource` | `COAL` / `LIGNITE` / `GAS` / `DIESEL` / `NUCLEAR` / `HYDRO` / `SMALL_HYDRO` / `SOLAR` / `WIND` / `BIOMASS` / `WASTE_TO_ENERGY` / `STORAGE` / `HYBRID` / `OTHER` | For a power source, the fuel or resource. |
+| `contractTerm` | `LONG_TERM` / `MEDIUM_TERM` / `SHORT_TERM` | For a power source, the term of the purchase arrangement as the document classes it. |
+| `approvalReference` | text | Order or approval the document cites for the row, such as the order approving the power purchase agreement or the capital scheme. |
+| `voltageLevel` | text | Voltage level of the works or assets as printed (e.g. 33kV, 11kV, LT, EHT), when the schedule states one. |
+| `lender` | text | For a loan, the lender as printed. |
+| `aliases` | list of text | Other names the document prints for this row in other schedules. |
+| `decimals` | integer | Number of decimal places the money figures of this row are printed with, when the schedule prints rows at different precision (a station in whole crores beside a scheme to two decimals). |
+
+**ArrTimeBand**
+
+| Field | Type | Description |
+|---|---|---|
+| **`startTime`** \* | text | Start of the stretch as hh:mm on the 24-hour clock. |
+| **`endTime`** \* | text | End of the stretch as hh:mm on the 24-hour clock; 24:00 for midnight at the end of the day. |
+
+**ArrDirective**
+
+| Field | Type | Description |
+|---|---|---|
+| **`directiveId`** \* | text | Identifier unique within the filing. |
+| **`directiveText`** \* | text | The directive as printed, or its heading where the text is long. |
+| `orderReference` | text | Order in which the Commission gave the directive. |
+| `complianceStatus` | `COMPLIED` / `PARTLY_COMPLIED` / `NOT_COMPLIED` / `IN_PROGRESS` / `NOT_DUE` / `DROPPED` | State of compliance as the document gives it, the licensee's in a petition, the Commission's finding in an order. |
+| `reply` | text | The licensee's statement of compliance, as printed or summarised. |
+| `commissionRemark` | text | The Commission's observation or fresh direction on the reply, in an order. |
+| `sourcePage` | text | Page where the directive is printed. |
+
+**ArrReasoning**
+
+| Field | Type | Description |
+|---|---|---|
+| **`givenBy`** \* | `LICENSEE` / `COMMISSION` / `STAKEHOLDER` / `CONSUMER_REPRESENTATIVE` / `OTHER` | Who gave the reason. |
+| **`kind`** \* | `JUSTIFICATION` / `OBJECTION` / `RESPONSE` / `ANALYSIS` / `DECISION` / `ASSUMPTION` / `METHOD` | JUSTIFICATION - why the licensee asks for the figure OBJECTION - a stakeholder's objection or suggestion RESPONSE - the licensee's reply to an objection ANALYSIS - the Commission's examination of the claim DECISION - the Commission's ruling on the figure ASSUMPTION - a premise the figure rests on (growth rate, escalation index, a date of commissioning) METHOD - how the figure was worked, where it is not a calculation the validator can read |
+| **`reasoningText`** \* | text | The reason as printed, shortened only by leaving out whole sentences that do not bear on the line. |
+| `sourceParagraph` | text | Paragraph number the text is printed under, as printed ("para 4.7"). |
+| `sourceTable` | text | tableId in the filing's `sourceTables` that the reasoning refers to, when it is about a table. |
+| `sourcePage` | text | Page where the text is printed. |
+| `orderReference` | text | Order or letter the reasoning is part of, when it is not the document the filing is read from. |
+
+**ArrCommissionReview**
+
+| Field | Type | Description |
+|---|---|---|
+| **`treatment`** \* | `ACCEPTED` / `PROVISIONALLY_ACCEPTED` / `MODIFIED` / `DISALLOWED` / `DEFERRED` / `NOT_REVIEWED` | ACCEPTED - allowed as claimed PROVISIONALLY_ACCEPTED - allowed for now, subject to a condition the order states (prudence check, true-up) MODIFIED - allowed at a different amount or on a changed basis DISALLOWED - not allowed DEFERRED - left for a later order or true-up NOT_REVIEWED - the order says nothing about the line |
+| `reason` | text | The Commission's reason in its own words, as printed or closely quoted. |
+| `disallowedAmount` | number | Amount the Commission did not allow, in the filing's unitScale and not negative. |
+| `orderReference` | text | Order, paragraph or direction in which the Commission reviewed the line, when it differs from the order of the fiscal-year entry. |
+| `directiveId` | text | directiveId of the entry of `directives` this treatment follows from. |
+
+**ArrQuantity**
+
+| Field | Type | Description |
+|---|---|---|
+| **`value`** \* | number / null | The value as printed. |
+| **`unit`** \* | `kWh` / `MWh` / `LU` / `MU` / `GWh` / `kVAh` / `MVAh` / `kW` / `MW` / `kVA` / `MVA` / `HP` / `MVAr` / `number` / `%` / `ratio` / `INR/kWh` / `INR/kVAh` / `INR/kW/month` / `INR/kVA/month` / `INR/HP/month` / `INR/connection/month` / `INR/MW/month` / `INR/MW/day` / `hours` / `minutes` / `days` / `months` / `years` / `interruptions/consumer` / `hours/consumer` / `minutes/consumer` / `km` / `ckt-km` / `kV` / `kcal/kWh` / `kcal/kg` / `INR/tonne` / `INR/kW/year` / `Mkcal` / `MMT` / `index` / `MkVAh` / `INR lakh per '000 consumers` / `OTHER` | Unit of the value, a code from units.json. |
+| `printedUnit` | text | The unit as the form prints it, when its spelling differs from the standard unit ("Rs./Unit", "MUs", "Nos."), and always when unit is OTHER. |
 
 
 ## Versions
@@ -90,4 +376,5 @@ Every published version stays reachable at its canonical URL — clients pin a v
 
 | Version | Status | Notes | Files |
 |---|---|---|---|
+| [v0.6](../schemas/ArrFiling/v0.6/README.md) | Proposed | Additive to v0.5: 19 new types, 196 new fields, semantic validator, controlled concepts and units | [schema.json](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/schema.json) · [attributes.yaml](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/attributes.yaml) · [examples](https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.6/examples) |
 | [v0.5](../schemas/ArrFiling/v0.5/README.md) | **Current** | Three relational models: ArrFiling, ArrFiscalYear, ArrLineItem | [schema.json](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/schema.json) · [attributes.yaml](https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.5/attributes.yaml) · [examples](https://github.com/India-Energy-Stack/ies-accelerator/tree/main/schemas/ArrFiling/v0.5/examples) |

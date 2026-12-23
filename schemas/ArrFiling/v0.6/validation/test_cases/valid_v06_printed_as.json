@@ -1,0 +1,52 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/PRINTED/2025-26",
+  "filingId": "BETA/ARR/PRINTED/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "a",
+          "category": "FIXED",
+          "head": "A",
+          "amount": 0.0,
+          "printedAs": "ZERO"
+        },
+        {
+          "lineItemId": "b",
+          "category": "FIXED",
+          "head": "B",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "printedAs": "DASH"
+        },
+        {
+          "lineItemId": "c",
+          "category": "FIXED",
+          "head": "C",
+          "amount": null,
+          "amountStatus": "NOT_FILED",
+          "printedAs": "BLANK"
+        },
+        {
+          "lineItemId": "d",
+          "category": "FIXED",
+          "head": "D",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "printedAs": "NIL"
+        }
+      ]
+    }
+  ]
+}

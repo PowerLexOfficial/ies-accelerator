@@ -1,0 +1,81 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "filingId": "ABRC/ARR/XXDCL/MYT/2024-29",
+  "filingType": "MYT",
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "controlPeriodStart": "FY 2024-25",
+  "controlPeriodEnd": "FY 2028-29",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2023-24",
+      "yearType": "BASE_YEAR",
+      "amountBasis": "AUDITED",
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": 1,
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Power Purchase Cost",
+          "amount": 1000.25,
+          "componentOf": "total-cost"
+        },
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": 2,
+          "category": "FIXED",
+          "subCategory": "O_AND_M",
+          "head": "O&M Expenses",
+          "amount": 200.5,
+          "componentOf": "total-cost"
+        },
+        {
+          "lineItemId": "total-cost",
+          "serialNumber": 3,
+          "category": "SUB_TOTAL",
+          "subCategory": "TOTAL",
+          "head": "Total Cost",
+          "amount": 200.5,
+          "formula": "power-purchase-cost"
+        },
+        {
+          "lineItemId": "non-tariff-income",
+          "serialNumber": 4,
+          "category": "INCOME",
+          "subCategory": "NON_TARIFF_INCOME",
+          "head": "Non-Tariff Income",
+          "amount": -50.0
+        },
+        {
+          "lineItemId": "net-arr",
+          "serialNumber": 5,
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Net ARR",
+          "amount": 1150.75,
+          "formula": "total-cost + non-tariff-income"
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2024-25",
+      "yearType": "CONTROL_PERIOD",
+      "amountBasis": "NOT_FILED",
+      "lineItems": [
+        {
+          "lineItemId": "net-arr",
+          "serialNumber": 1,
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Net ARR",
+          "amount": null
+        }
+      ]
+    }
+  ]
+}

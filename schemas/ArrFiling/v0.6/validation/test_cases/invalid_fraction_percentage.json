@@ -1,0 +1,32 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/PCT/2025-26",
+  "filingId": "BETA/ARR/PCT/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "bad-debt-rate",
+          "category": "QUANTITY",
+          "head": "Bad debt rate",
+          "amount": null,
+          "subCategory": "RATE",
+          "quantity": {
+            "value": 0.4044,
+            "unit": "%"
+          }
+        }
+      ]
+    }
+  ]
+}

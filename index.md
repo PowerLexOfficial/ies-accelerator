@@ -623,7 +623,7 @@ Plain-language overviews of each schema family and how the schemas fit together 
   <details>
   <summary><b>Show Outline / Headings</b></summary>
   <ul>
-    <li><a href="what-ies-provides/schemas-overview/arr-filing.md#arrfiling-v0.5">ArrFiling v0.5</a>    <ul>
+    <li><a href="what-ies-provides/schemas-overview/arr-filing.md#arrfiling-v0.6">ArrFiling v0.6</a>    <ul>
       <li><a href="what-ies-provides/schemas-overview/arr-filing.md#id-1.-scope-and-purpose">1. Scope and Purpose</a></li>
       <li><a href="what-ies-provides/schemas-overview/arr-filing.md#id-2.-what-it-records-covers">2. What It Records / Covers</a></li>
       <li><a href="what-ies-provides/schemas-overview/arr-filing.md#id-3.-how-each-item-is-identified">3. How Each Item is Identified</a></li>
@@ -915,27 +915,47 @@ Each family page opens with a concise plain-language overview; version pages car
   </li>
   </ul>
   </details>
-* **[README.md](schemas/ArrFiling/v0.5/README.md)**
-  - *Summary*: Detailed schema fields and validation steps for Annual Revenue Requirement filings v0.5.
+* **[README.md](schemas/ArrFiling/v0.6/README.md)**
+  - *Summary*: Detailed schema fields and validation steps for Annual Revenue Requirement filings v0.6.
   <details>
   <summary><b>Show Outline / Headings</b></summary>
   <ul>
-    <li><a href="schemas/ArrFiling/v0.5/README.md#aggregate-revenue-requirement-arr-filing-schema-v0.5">Aggregate Revenue Requirement (ARR) Filing Schema (v0.5)</a>    <ul>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#overview">Overview</a></li>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#directory-structure-and-files">Directory Structure and Files</a></li>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#schema-generation-and-compilation">Schema Generation and Compilation</a>      <ul>
-        <li><a href="schemas/ArrFiling/v0.5/README.md#to-compile-schemas">To Compile Schemas</a>
+    <li><a href="schemas/ArrFiling/v0.6/README.md#aggregate-revenue-requirement-arr-filing-schema-v0.6">Aggregate Revenue Requirement (ARR) Filing Schema (v0.6)</a>    <ul>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#what-v0.6-adds-to-v0.5">What v0.6 adds to v0.5</a></li>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#overview">Overview</a></li>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#directory-structure-and-files">Directory Structure and Files</a></li>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#schema-generation-and-compilation">Schema Generation and Compilation</a>      <ul>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#to-compile-schemas">To Compile Schemas</a>
       </li>
       </ul>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#payload-verification-validation">Payload Verification & Validation</a>      <ul>
-        <li><a href="schemas/ArrFiling/v0.5/README.md#to-validate-example-payloads">To Validate Example Payloads</a>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#payload-verification-validation">Payload Verification & Validation</a>      <ul>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#to-validate-example-payloads">To Validate Example Payloads</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#to-run-the-semantic-checks">To Run the Semantic Checks</a>
       </li>
       </ul>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#json-ld-integration">JSON-LD Integration</a></li>
-      <li><a href="schemas/ArrFiling/v0.5/README.md#field-reference">Field reference</a>      <ul>
-        <li><a href="schemas/ArrFiling/v0.5/README.md#arrfiling">ArrFiling</a></li>
-        <li><a href="schemas/ArrFiling/v0.5/README.md#arrfiscalyear">ArrFiscalYear</a></li>
-        <li><a href="schemas/ArrFiling/v0.5/README.md#arrlineitem">ArrLineItem</a>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#json-ld-integration">JSON-LD Integration</a></li>
+      <li><a href="schemas/ArrFiling/v0.6/README.md#field-reference">Field reference</a>      <ul>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrfiling">ArrFiling</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrfiscalyear">ArrFiscalYear</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrlineitem">ArrLineItem</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arryearreference">ArrYearReference</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrdeviation">ArrDeviation</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrconsumerclass">ArrConsumerClass</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrbreakdownentry">ArrBreakdownEntry</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrfilingcomponent">ArrFilingComponent</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrperiodentry">ArrPeriodEntry</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrregulation">ArrRegulation</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrnorm">ArrNorm</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrsourcetable">ArrSourceTable</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrtablecolumn">ArrTableColumn</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrrelatedfiling">ArrRelatedFiling</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrsupportingdocument">ArrSupportingDocument</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrschedulerow">ArrScheduleRow</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrtimeband">ArrTimeBand</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrdirective">ArrDirective</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrreasoning">ArrReasoning</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrcommissionreview">ArrCommissionReview</a></li>
+        <li><a href="schemas/ArrFiling/v0.6/README.md#arrquantity">ArrQuantity</a>
       </li>
       </ul>
     </li>
@@ -1123,6 +1143,7 @@ Shallow, business-outcome overviews of each use case — what it delivers and wh
   <summary><b>Show Outline / Headings</b></summary>
   <ul>
     <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#discom-regulatory-filing">DISCOM Regulatory Filing</a>    <ul>
+      <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#decisions">Decisions</a></li>
       <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-1.-scope-and-purpose">1. Scope and Purpose</a></li>
       <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-2.-what-it-records-covers">2. What It Records / Covers</a></li>
       <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-3.-how-each-item-is-identified">3. How Each Item is Identified</a></li>
@@ -1133,7 +1154,8 @@ Shallow, business-outcome overviews of each use case — what it delivers and wh
       <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.-schedule-i-static-fields-of-the-filing">8. Schedule I — Static Fields of the Filing</a>      <ul>
         <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.1-filing-identity-and-control-period">8.1 Filing Identity and Control Period</a></li>
         <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.2-fiscal-year-classification">8.2 Fiscal-year Classification</a></li>
-        <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.3-arr-line-items">8.3 ARR Line Items</a>
+        <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.3-arr-line-items">8.3 ARR Line Items</a></li>
+        <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-8.4-example-and-validation">8.4 Example and Validation</a>
       </li>
       </ul>
       <li><a href="draft/use-cases-overview/discom-regulatory-filing.md#id-9.-schedule-ii">9. Schedule II</a></li>
@@ -1396,7 +1418,10 @@ Practical deployment and mapping implementations for specific grid business proc
       <li><a href="draft/use-cases/discom-regulatory-filing/README.md#scenario">Scenario</a></li>
       <li><a href="draft/use-cases/discom-regulatory-filing/README.md#actors-and-roles">Actors and Roles</a></li>
       <li><a href="draft/use-cases/discom-regulatory-filing/README.md#building-blocks-used">Building Blocks Used</a></li>
-      <li><a href="draft/use-cases/discom-regulatory-filing/README.md#the-dataset-arrfiling-v0.5">The Dataset — `ArrFiling v0.5`</a></li>
+      <li><a href="draft/use-cases/discom-regulatory-filing/README.md#the-dataset-arrfiling-v0.6">The Dataset — `ArrFiling v0.6`</a>      <ul>
+        <li><a href="draft/use-cases/discom-regulatory-filing/README.md#validate-before-you-send">Validate before you send</a>
+      </li>
+      </ul>
       <li><a href="draft/use-cases/discom-regulatory-filing/README.md#setup-register-discover-exchange">Setup: Register → Discover → Exchange</a>      <ul>
         <li><a href="draft/use-cases/discom-regulatory-filing/README.md#id-1.-register-both-parties">1. Register — both parties</a></li>
         <li><a href="draft/use-cases/discom-regulatory-filing/README.md#id-2.-discover-stand-up-the-data-exchange-adapters">2. Discover — stand up the data-exchange adapters</a></li>

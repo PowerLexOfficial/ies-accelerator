@@ -1,0 +1,42 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/HEAD/2025-26",
+  "filingId": "BETA/ARR/HEAD/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 6.0,
+          "componentOf": "om"
+        },
+        {
+          "lineItemId": "repairs",
+          "category": "FIXED",
+          "head": "Repairs",
+          "amount": 4.0,
+          "componentOf": "om"
+        },
+        {
+          "lineItemId": "om",
+          "category": "FIXED",
+          "head": "Om",
+          "amount": 10.0,
+          "formula": "employee-cost + repairs"
+        }
+      ]
+    }
+  ]
+}

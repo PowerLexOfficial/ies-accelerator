@@ -1,0 +1,396 @@
+{
+  "@comment": "Controlled units for ArrQuantity.unit, ArrFiling v0.6. code is the value to use; dimension says what kind of measure it is, and the validator checks it against the line's subCategory and concept; aliases are spellings met on forms (lower case), which a converter can map to the code; converted gives spellings of another scale with the factor to multiply the printed value by (paise to INR: 0.01). Rupee units use the ISO 4217 code INR. A percentage is always in percentage points.",
+  "version": "0.6",
+  "units": [
+    {
+      "code": "kWh",
+      "label": "Kilowatt-hour (one unit)",
+      "dimension": "energy",
+      "aliases": [
+        "kwh"
+      ]
+    },
+    {
+      "code": "MWh",
+      "label": "Megawatt-hour",
+      "dimension": "energy"
+    },
+    {
+      "code": "LU",
+      "label": "Lakh units (0.1 million kWh)",
+      "dimension": "energy",
+      "aliases": [
+        "lakh units",
+        "lakh kwh",
+        "lu"
+      ]
+    },
+    {
+      "code": "MU",
+      "label": "Million units (million kWh)",
+      "dimension": "energy",
+      "aliases": [
+        "mus",
+        "mkwh",
+        "million units",
+        "mu"
+      ]
+    },
+    {
+      "code": "GWh",
+      "label": "Gigawatt-hour",
+      "dimension": "energy"
+    },
+    {
+      "code": "kVAh",
+      "label": "Kilovolt-ampere-hour",
+      "dimension": "energy"
+    },
+    {
+      "code": "MVAh",
+      "label": "Megavolt-ampere-hour",
+      "dimension": "energy"
+    },
+    {
+      "code": "kW",
+      "label": "Kilowatt",
+      "dimension": "power"
+    },
+    {
+      "code": "MW",
+      "label": "Megawatt",
+      "dimension": "power"
+    },
+    {
+      "code": "kVA",
+      "label": "Kilovolt-ampere",
+      "dimension": "power"
+    },
+    {
+      "code": "MVA",
+      "label": "Megavolt-ampere",
+      "dimension": "power"
+    },
+    {
+      "code": "HP",
+      "label": "Horsepower",
+      "dimension": "power",
+      "aliases": [
+        "bhp"
+      ]
+    },
+    {
+      "code": "MVAr",
+      "label": "Megavolt-ampere reactive",
+      "dimension": "power",
+      "aliases": [
+        "mvar"
+      ]
+    },
+    {
+      "code": "number",
+      "label": "A count (consumers, connections, transformers)",
+      "dimension": "count",
+      "aliases": [
+        "nos",
+        "nos.",
+        "no.",
+        "no",
+        "numbers",
+        "count"
+      ]
+    },
+    {
+      "code": "%",
+      "label": "Per cent, in percentage points: 12.5 means 12.5 per cent",
+      "dimension": "percent",
+      "aliases": [
+        "percent",
+        "per cent",
+        "percentage",
+        "in %"
+      ]
+    },
+    {
+      "code": "ratio",
+      "label": "A plain ratio or multiple (power factor, times)",
+      "dimension": "ratio",
+      "aliases": [
+        "times",
+        "p.u."
+      ]
+    },
+    {
+      "code": "INR/kWh",
+      "label": "Rupees per kWh",
+      "dimension": "energy-rate",
+      "aliases": [
+        "rs/unit",
+        "rs./unit",
+        "rs./kwh",
+        "rs/kwh",
+        "rs. / kwh",
+        "₹/kwh",
+        "rs per unit",
+        "rs per kwh"
+      ],
+      "converted": {
+        "paise/kwh": 0.01,
+        "paise/unit": 0.01,
+        "p/unit": 0.01,
+        "p/kwh": 0.01,
+        "ps/unit": 0.01,
+        "paisa/unit": 0.01,
+        "paise per unit": 0.01,
+        "p/u": 0.01
+      }
+    },
+    {
+      "code": "INR/kVAh",
+      "label": "Rupees per kVAh",
+      "dimension": "energy-rate",
+      "aliases": [
+        "rs/kvah",
+        "rs./kvah"
+      ],
+      "converted": {
+        "paise/kvah": 0.01,
+        "p/kvah": 0.01
+      }
+    },
+    {
+      "code": "INR/kW/month",
+      "label": "Rupees per kW per month",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/kw/month",
+        "rs./kw/month",
+        "rs/kw per month"
+      ]
+    },
+    {
+      "code": "INR/kVA/month",
+      "label": "Rupees per kVA per month",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/kva/month",
+        "rs./kva/month",
+        "rs/kva per month"
+      ]
+    },
+    {
+      "code": "INR/HP/month",
+      "label": "Rupees per HP per month",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/hp/month",
+        "rs./hp/month",
+        "rs/bhp/month"
+      ]
+    },
+    {
+      "code": "INR/connection/month",
+      "label": "Rupees per connection or consumer per month",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/connection/month",
+        "rs/consumer/month",
+        "rs./connection/month"
+      ]
+    },
+    {
+      "code": "INR/MW/month",
+      "label": "Rupees per MW per month",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/mw/month"
+      ]
+    },
+    {
+      "code": "INR/MW/day",
+      "label": "Rupees per MW per day",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/mw/day"
+      ]
+    },
+    {
+      "code": "hours",
+      "label": "Hours",
+      "dimension": "time",
+      "aliases": [
+        "hrs",
+        "hour",
+        "hr"
+      ]
+    },
+    {
+      "code": "minutes",
+      "label": "Minutes",
+      "dimension": "time",
+      "aliases": [
+        "min",
+        "mins"
+      ]
+    },
+    {
+      "code": "days",
+      "label": "Days",
+      "dimension": "time",
+      "aliases": [
+        "day"
+      ]
+    },
+    {
+      "code": "months",
+      "label": "Months",
+      "dimension": "time",
+      "aliases": [
+        "month"
+      ]
+    },
+    {
+      "code": "years",
+      "label": "Years",
+      "dimension": "time",
+      "aliases": [
+        "year"
+      ]
+    },
+    {
+      "code": "interruptions/consumer",
+      "label": "Interruptions per consumer in the period (SAIFI)",
+      "dimension": "reliability",
+      "aliases": [
+        "interruptions/consumer"
+      ]
+    },
+    {
+      "code": "hours/consumer",
+      "label": "Hours of interruption per consumer in the period (SAIDI)",
+      "dimension": "reliability",
+      "aliases": [
+        "hours per consumer"
+      ]
+    },
+    {
+      "code": "minutes/consumer",
+      "label": "Minutes of interruption per consumer in the period (SAIDI)",
+      "dimension": "reliability",
+      "aliases": [
+        "minutes per consumer"
+      ]
+    },
+    {
+      "code": "km",
+      "label": "Kilometre of line or cable",
+      "dimension": "length",
+      "aliases": [
+        "kms"
+      ]
+    },
+    {
+      "code": "ckt-km",
+      "label": "Circuit kilometre",
+      "dimension": "length",
+      "aliases": [
+        "ckm",
+        "ckt km",
+        "ckt. km"
+      ]
+    },
+    {
+      "code": "kV",
+      "label": "Kilovolt",
+      "dimension": "voltage"
+    },
+    {
+      "code": "kcal/kWh",
+      "label": "Kilocalorie per kilowatt-hour (station heat rate)",
+      "dimension": "heat-rate",
+      "aliases": [
+        "kcal/kwh"
+      ]
+    },
+    {
+      "code": "kcal/kg",
+      "label": "Kilocalorie per kilogram (calorific value of fuel)",
+      "dimension": "calorific-value",
+      "aliases": [
+        "kcal/kg"
+      ]
+    },
+    {
+      "code": "INR/tonne",
+      "label": "Rupees per tonne (price of fuel)",
+      "dimension": "fuel-price",
+      "aliases": [
+        "rs/tonne",
+        "rs/mt",
+        "rs/ton",
+        "rs per tonne"
+      ]
+    },
+    {
+      "code": "INR/kW/year",
+      "label": "Rupees per kilowatt per year (annual capacity charge)",
+      "dimension": "demand-rate",
+      "aliases": [
+        "rs/kw/year",
+        "rs/kw-year",
+        "rs/kw/yr"
+      ]
+    },
+    {
+      "code": "Mkcal",
+      "label": "Million kilocalories (heat content of fuel)",
+      "dimension": "heat",
+      "aliases": [
+        "mkcal",
+        "million kcal"
+      ]
+    },
+    {
+      "code": "MMT",
+      "label": "Million tonnes (quantity of fuel)",
+      "dimension": "mass",
+      "aliases": [
+        "mmt",
+        "million tonnes",
+        "mmtpa"
+      ]
+    },
+    {
+      "code": "index",
+      "label": "Index number (CPI, WPI), in the base year the form prints",
+      "dimension": "index",
+      "aliases": [
+        "index points",
+        "points"
+      ]
+    },
+    {
+      "code": "MkVAh",
+      "label": "Million kVAh (million kilovolt-ampere hours)",
+      "dimension": "energy",
+      "aliases": [
+        "mkvah",
+        "million kvah"
+      ]
+    },
+    {
+      "code": "INR lakh per '000 consumers",
+      "label": "Rupees lakh per thousand consumers (a norm per consumer, not an amount of the year)",
+      "dimension": "cost-intensity",
+      "aliases": [
+        "rs lakh per '000 consumers",
+        "rs lakh/1000 consumers"
+      ]
+    },
+    {
+      "code": "OTHER",
+      "label": "A unit not in this list; printedUnit gives it",
+      "dimension": "other"
+    }
+  ]
+}

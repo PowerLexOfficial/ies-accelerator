@@ -1,0 +1,1104 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "ies": "https://india-energy-stack.github.io/ies-accelerator/schemas/ies/",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "schema": "https://schema.org/"
+    },
+    "@graph": [
+        {
+            "@id": "ies:ArrFiling",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Filing",
+            "rdfs:comment": "A complete ARR filing by a distribution licensee.\nContains one or more fiscal years, each with its own line items.\nSupports both MYT control-period filings and annual historical data."
+        },
+        {
+            "@id": "ies:ArrFiscalYear",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Fiscal Year",
+            "rdfs:comment": "ARR data for a single fiscal year.\nThe combination of yearType + amountBasis captures what the numbers represent:\ne.g., a BASE_YEAR with AUDITED amounts, or a PROJECTION year with PROPOSED amounts."
+        },
+        {
+            "@id": "ies:ArrLineItem",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Line Item",
+            "rdfs:comment": "A single cost, income, subtotal, or adjustment line item.\n\nThe schema accommodates varying granularity across DISCOMs:\n- O&M may be one line (consolidated) or split into Employee Costs,\n  Admin & General, Repair & Maintenance\n- Return may appear as Return on NFA, Return on Equity,\n  or Return on Capital Base depending on SERC regulations\n- Some years may have items not present in others\n  (e.g., Incentive/Disincentive, DSM Provision, O&M sharing gains)"
+        },
+        {
+            "@id": "ies:ArrYearReference",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Year Reference",
+            "rdfs:comment": "Identifies another fiscal-year entry of the same fiscal year in this filing, by the fields that distinguish entries of one year. Fields left out match any value."
+        },
+        {
+            "@id": "ies:ArrDeviation",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Deviation",
+            "rdfs:comment": "A line's variation from the entry named in its year's `comparedWith` (usually the approved\namount), as a true-up prints it, and its split into the gain or loss on controllable and on\nuncontrollable factors. Amounts keep the printed sign. One head may carry both parts (power\npurchase: the distribution-loss effect is controllable, the rest uncontrollable)."
+        },
+        {
+            "@id": "ies:ArrConsumerClass",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Consumer Class",
+            "rdfs:comment": "A consumer class, supply voltage level, or group of them, that figures are broken down by."
+        },
+        {
+            "@id": "ies:ArrBreakdownEntry",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Breakdown Entry",
+            "rdfs:comment": "The figure of one consumer class or voltage level, or of one schedule row, for a line item. It names exactly one of `consumerClass` and `scheduleRow`."
+        },
+        {
+            "@id": "ies:ArrFilingComponent",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Filing Component",
+            "rdfs:comment": "One part of a petition or order that carries several (for example true-up of one year, review of the next and ARR of the third)."
+        },
+        {
+            "@id": "ies:ArrPeriodEntry",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Period Entry",
+            "rdfs:comment": "A figure that holds for a span of fiscal years, or a bridge from one such figure to another over that span\n(the revised gap of a review order is the approved gap, plus capital expenditure, plus power purchase, plus\ncarrying cost, over the control period). Entries add up with `formula`, as line items do."
+        },
+        {
+            "@id": "ies:ArrRegulation",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Regulation",
+            "rdfs:comment": "A tariff regulation a filing is made under."
+        },
+        {
+            "@id": "ies:ArrNorm",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Norm",
+            "rdfs:comment": "A norm the regulation fixes and the filing applies: one value for the years it covers, with the\nclause that sets it. The filing's own figures worked from the norm are lines; this records the norm itself."
+        },
+        {
+            "@id": "ies:ArrSourceTable",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Source Table",
+            "rdfs:comment": "A table or form of the source document."
+        },
+        {
+            "@id": "ies:ArrTableColumn",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Table Column",
+            "rdfs:comment": "The column of one source table that a fiscal-year entry is read from."
+        },
+        {
+            "@id": "ies:ArrRelatedFiling",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Related Filing",
+            "rdfs:comment": "A link to another ArrFiling payload of the same proceeding."
+        },
+        {
+            "@id": "ies:ArrSupportingDocument",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Supporting Document",
+            "rdfs:comment": "A document the filing is built from or published with."
+        },
+        {
+            "@id": "ies:ArrScheduleRow",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Schedule Row",
+            "rdfs:comment": "A row of a schedule that stands below line items, namely a power source, a capital scheme, a loan, an asset class, a head of income, a source of funds, a kind of purchase obligation, a period of the year, or a group of them."
+        },
+        {
+            "@id": "ies:ArrTimeBand",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Time Band",
+            "rdfs:comment": "A stretch of the day, in local time."
+        },
+        {
+            "@id": "ies:ArrDirective",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Directive",
+            "rdfs:comment": "A direction of the Commission to the licensee and what has been done about it."
+        },
+        {
+            "@id": "ies:ArrReasoning",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Reasoning",
+            "rdfs:comment": "A statement of reasons printed in a section of the document, tied to the line it supports or answers. The text is kept as printed; nothing here is a figure."
+        },
+        {
+            "@id": "ies:ArrCommissionReview",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Commission Review",
+            "rdfs:comment": "What the Commission did with this line in its order: allowed it, cut it, deferred it or left it\nunexamined. Sits on the line of the fiscal-year entry the order decides (normally the APPROVED or\nTRUED_UP entry stated by the Commission). It records the Commission's treatment; the amount it\nallowed is the line's own `amount`."
+        },
+        {
+            "@id": "ies:ArrQuantity",
+            "@type": "rdfs:Class",
+            "rdfs:label": "Arr Quantity",
+            "rdfs:comment": "A non-money value with its unit, for rows of the form that are not amounts."
+        },
+        {
+            "@id": "ies:@context",
+            "@type": "rdf:Property",
+            "rdfs:label": "@context",
+            "rdfs:comment": "URL of the JSON-LD context that gives each term its meaning (context.jsonld of this version)."
+        },
+        {
+            "@id": "ies:objectType",
+            "@type": "rdf:Property",
+            "rdfs:label": "object Type",
+            "rdfs:comment": "Fixed type name of the object; always ARR_FILING."
+        },
+        {
+            "@id": "ies:id",
+            "@type": "rdf:Property",
+            "rdfs:label": "id",
+            "rdfs:comment": "Unique identifier for this filing."
+        },
+        {
+            "@id": "ies:filingId",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Id",
+            "rdfs:comment": "Regulatory filing reference number."
+        },
+        {
+            "@id": "ies:filingDate",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Date",
+            "rdfs:comment": "Date the filing was submitted to the Commission (ISO 8601 date). Left out when the document gives only a month; the month then goes in `filingMonth`."
+        },
+        {
+            "@id": "ies:filingMonth",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Month",
+            "rdfs:comment": "Month the filing was submitted, for a filing the document dates by month only (\"November 2025\"). When `filingDate` is also given, it falls in this month."
+        },
+        {
+            "@id": "ies:filingDueDate",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Due Date",
+            "rdfs:comment": "Date by which the regulation or the Commission required this filing to be made. With filingDate it shows whether the filing was late."
+        },
+        {
+            "@id": "ies:filingType",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Type",
+            "rdfs:comment": "MYT - Multi-Year Tariff control period filing (multiple years, mix of actual/proposed)\nANNUAL - single year or historical year-by-year approved data\nTRUE_UP - reconciliation of actuals vs previously approved amounts\nREVISED - amended filing with corrections\nMost petitions combine several of these in one case; list the parts in `filingComponents`\nand set filingType to the part the tariff is determined from."
+        },
+        {
+            "@id": "ies:filingComponents",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Components",
+            "rdfs:comment": "Parts of the petition or order when one case carries more than one (true-up, performance review, ARR, MYT), each with the fiscal years it covers."
+        },
+        {
+            "@id": "ies:businessSegment",
+            "@type": "rdf:Property",
+            "rdfs:label": "business Segment",
+            "rdfs:comment": "Business of the licensee that this revenue requirement is for.\nCOMBINED - the whole distribution business (wires and retail supply together)\nWIRES - distribution wires (wheeling) business only\nRETAIL_SUPPLY - retail supply business only\nGENERATION - own generation of an integrated utility, filed with the distribution ARR\nTRANSMISSION - own transmission of an integrated utility, filed with the distribution ARR"
+        },
+        {
+            "@id": "ies:licenseeType",
+            "@type": "rdf:Property",
+            "rdfs:label": "licensee Type",
+            "rdfs:comment": "What kind of body the licensee is: a company, a government department (Goa, Puducherry, the north-eastern departments), a state electricity board, a statutory corporation, or a local body or deemed licensee (a municipal council)."
+        },
+        {
+            "@id": "ies:accountsBasis",
+            "@type": "rdf:Property",
+            "rdfs:label": "accounts Basis",
+            "rdfs:comment": "What the 'actual' figures come from: AUDITED_STATUTORY - audited accounts of a company; DEPARTMENTAL - the\naccounts or budget of a department, which has no separate licensee accounts; ASSESSED - worked by the\nlicensee for the petition without accounts behind them; LOCAL_BODY_ACCOUNTS - the audited statements of an\nundertaking of a municipal or other local body, which has no company accounts of its own."
+        },
+        {
+            "@id": "ies:commissionCovers",
+            "@type": "rdf:Property",
+            "rdfs:label": "commission Covers",
+            "rdfs:comment": "States and union territories a joint commission serves, when regulatoryCommission is one (JERC for Goa and the Union Territories, JERC for Manipur and Mizoram)."
+        },
+        {
+            "@id": "ies:successorOf",
+            "@type": "rdf:Property",
+            "rdfs:label": "successor Of",
+            "rdfs:comment": "Licensees whose business, assets or regulatory assets this licensee took over in a restructuring, by name."
+        },
+        {
+            "@id": "ies:licenceArea",
+            "@type": "rdf:Property",
+            "rdfs:label": "licence Area",
+            "rdfs:comment": "Licence or supply area the filing covers, when one licensee files separately per area."
+        },
+        {
+            "@id": "ies:consolidatedLicensees",
+            "@type": "rdf:Property",
+            "rdfs:label": "consolidated Licensees",
+            "rdfs:comment": "Licensees whose figures this table totals, when the filing is a consolidated table of several licensees. Absent for a single licensee."
+        },
+        {
+            "@id": "ies:caseNumbers",
+            "@type": "rdf:Property",
+            "rdfs:label": "case Numbers",
+            "rdfs:comment": "Petition or case numbers the Commission assigned to this filing."
+        },
+        {
+            "@id": "ies:regulations",
+            "@type": "rdf:Property",
+            "rdfs:label": "regulations",
+            "rdfs:comment": "Tariff regulations the filing is made under. One petition often falls under two (the true-up year under the earlier regulations, the ARR year under the new ones)."
+        },
+        {
+            "@id": "ies:norms",
+            "@type": "rdf:Property",
+            "rdfs:label": "norms",
+            "rdfs:comment": "Norms the regulations fix and the filing works from (escalation and growth factors, repair and maintenance norm, working-capital months and days, spares, reference rate and spread, depreciation cap, debt-equity ratio, return rate), each with its value, unit and clause, so a reviewer can read what was applied without the working."
+        },
+        {
+            "@id": "ies:orderReference",
+            "@type": "rdf:Property",
+            "rdfs:label": "order Reference",
+            "rdfs:comment": "Tariff order that decided this filing, or the earlier order it answers, with number and date."
+        },
+        {
+            "@id": "ies:orderDate",
+            "@type": "rdf:Property",
+            "rdfs:label": "order Date",
+            "rdfs:comment": "Date of the Commission's order on this filing."
+        },
+        {
+            "@id": "ies:supportingDocuments",
+            "@type": "rdf:Property",
+            "rdfs:label": "supporting Documents",
+            "rdfs:comment": "Documents the filing is built from or published with (audited accounts, earlier order, business plan, workbook)."
+        },
+        {
+            "@id": "ies:sourceTables",
+            "@type": "rdf:Property",
+            "rdfs:label": "source Tables",
+            "rdfs:comment": "Tables or forms of the source document that the line items are taken from or that a discrepancy cites. A fiscal-year entry often brings several together (the ARR table, the revenue table, the gap table); each line names its table in `sourceTable`."
+        },
+        {
+            "@id": "ies:relatedFilings",
+            "@type": "rdf:Property",
+            "rdfs:label": "related Filings",
+            "rdfs:comment": "Other ArrFiling payloads of the same proceeding, such as the wires and retail supply parts of a combined filing, the licensees of a consolidated order, or the petition an order answers."
+        },
+        {
+            "@id": "ies:consumerClasses",
+            "@type": "rdf:Property",
+            "rdfs:label": "consumer Classes",
+            "rdfs:comment": "Consumer classes, supply voltage levels and their groups that line items are broken down by\n(see `breakdown`), as a tree in the order the document nests them: \"LT Category\" >\n\"Domestic\" > \"Kutir Jyoti\", or \"HT\" > \"Industrial\" > \"33 kV\". One entry per class, however\nmany tables print it; the names printed in other tables go in `aliases`."
+        },
+        {
+            "@id": "ies:scheduleRows",
+            "@type": "rdf:Property",
+            "rdfs:label": "schedule Rows",
+            "rdfs:comment": "Rows of the schedules that stand below line items: generating stations and other power\nsources, capital schemes, loans, asset classes, heads of income, sources of funds, kinds of\npurchase obligation and their groups, as a tree in the order\nthe document nests them. A line's figure for each row goes in its `breakdown`. One entry\nper row, however many schedules print it."
+        },
+        {
+            "@id": "ies:periodEntries",
+            "@type": "rdf:Property",
+            "rdfs:label": "period Entries",
+            "rdfs:comment": "Figures that belong to a span of fiscal years, not to one of them: a bridge of the revenue gap or of\nthe capitalisation over the control period (a review order's \"approved gap, plus capital expenditure,\nplus power purchase, plus carrying cost, equals the revised gap\"). A fiscal-year entry holds one year,\nso a figure for five years together has no place there. Each entry may add other period entries with\n`formula`, which is checked (ARR085, ARR086). Optional; a filing that prints no multi-year figure leaves it out."
+        },
+        {
+            "@id": "ies:directives",
+            "@type": "rdf:Property",
+            "rdfs:label": "directives",
+            "rdfs:comment": "Directives the Commission gave the licensee in earlier orders, with the compliance the filing reports and the Commission's remark where the document is an order."
+        },
+        {
+            "@id": "ies:licensee",
+            "@type": "rdf:Property",
+            "rdfs:label": "licensee",
+            "rdfs:comment": "Full name of the distribution licensee."
+        },
+        {
+            "@id": "ies:licenseeId",
+            "@type": "rdf:Property",
+            "rdfs:label": "licensee Id",
+            "rdfs:comment": "IES identifier of the licensee, the did:web identity it publishes on its own domain. Optional, because a licensee may not have one yet; licensee always gives the name."
+        },
+        {
+            "@id": "ies:licenseeCode",
+            "@type": "rdf:Property",
+            "rdfs:label": "licensee Code",
+            "rdfs:comment": "Short code for the licensee."
+        },
+        {
+            "@id": "ies:stateProvince",
+            "@type": "rdf:Property",
+            "rdfs:label": "state Province",
+            "rdfs:comment": "State or union territory the licensee serves, by its usual name."
+        },
+        {
+            "@id": "ies:regulatoryCommission",
+            "@type": "rdf:Property",
+            "rdfs:label": "regulatory Commission",
+            "rdfs:comment": "SERC or Joint ERC that receives the filing."
+        },
+        {
+            "@id": "ies:regulatoryCommissionId",
+            "@type": "rdf:Property",
+            "rdfs:label": "regulatory Commission Id",
+            "rdfs:comment": "IES identifier of the Commission, the did:web identity it publishes on its own domain. Optional, because a Commission may not have one yet; regulatoryCommission always gives the name."
+        },
+        {
+            "@id": "ies:controlPeriodStart",
+            "@type": "rdf:Property",
+            "rdfs:label": "control Period Start",
+            "rdfs:comment": "Start fiscal year of the MYT control period the filing belongs to. An annual filing inside a control period may carry it too."
+        },
+        {
+            "@id": "ies:controlPeriodEnd",
+            "@type": "rdf:Property",
+            "rdfs:label": "control Period End",
+            "rdfs:comment": "End fiscal year of MYT control period."
+        },
+        {
+            "@id": "ies:currency",
+            "@type": "rdf:Property",
+            "rdfs:label": "currency",
+            "rdfs:comment": "Currency of every amount in the filing (ISO 4217). Amounts are in this currency at the scale unitScale gives."
+        },
+        {
+            "@id": "ies:unitScale",
+            "@type": "rdf:Property",
+            "rdfs:label": "unit Scale",
+            "rdfs:comment": "Scale of all amounts in the filing."
+        },
+        {
+            "@id": "ies:status",
+            "@type": "rdf:Property",
+            "rdfs:label": "status",
+            "rdfs:comment": "Stage of the filing before the Commission at the time of this payload.\nNOT_DETERMINED - the Commission decided not to determine the ARR of the filing (it continued an earlier\ntariff, or deferred the determination); the payload holds the claim, with no approved figures. It is not\na rejection (REJECTED: the filing was refused)."
+        },
+        {
+            "@id": "ies:formReference",
+            "@type": "rdf:Property",
+            "rdfs:label": "form Reference",
+            "rdfs:comment": "Regulatory form identifier."
+        },
+        {
+            "@id": "ies:notes",
+            "@type": "rdf:Property",
+            "rdfs:label": "notes",
+            "rdfs:comment": "Footnotes, regulatory order references, and explanatory notes."
+        },
+        {
+            "@id": "ies:fiscalYears",
+            "@type": "rdf:Property",
+            "rdfs:label": "fiscal Years",
+            "rdfs:comment": "One entry per fiscal year and basis the filing gives, each with its own line items."
+        },
+        {
+            "@id": "ies:fiscalYear",
+            "@type": "rdf:Property",
+            "rdfs:label": "fiscal Year",
+            "rdfs:comment": "Fiscal year label."
+        },
+        {
+            "@id": "ies:yearType",
+            "@type": "rdf:Property",
+            "rdfs:label": "year Type",
+            "rdfs:comment": "BASE_YEAR - reference year in an MYT filing (typically the year before the control period)\nCONTROL_PERIOD - a year within the MYT control period being filed for\nHISTORICAL - a past year with finalized data (used in annual/historical filings)\nPREVIOUS_YEAR - the year before the year of filing, in an annual filing (true-up year)\nCURRENT_YEAR - the year in which the filing is made (performance review year)\nENSUING_YEAR - the year the tariff is being determined for, in an annual filing\nChoosing between them: the value says the year's role in this filing. In an annual\nfiling use PREVIOUS_YEAR, CURRENT_YEAR and ENSUING_YEAR, and HISTORICAL only for years\nolder than the previous year. In an MYT filing use BASE_YEAR and CONTROL_PERIOD. Whether\na year lies inside a control period follows from controlPeriodStart and controlPeriodEnd,\nso an ensuing year need not also be marked CONTROL_PERIOD.\nOne family per filing: the year just before a control period is BASE_YEAR in an MYT filing\n(filingType MYT) and PREVIOUS_YEAR in an annual one. A fiscal year that a payload holds in\nseveral columns (PROPOSED and APPROVED, ACTUAL and TRUED_UP) takes the same yearType in each."
+        },
+        {
+            "@id": "ies:amountBasis",
+            "@type": "rdf:Property",
+            "rdfs:label": "amount Basis",
+            "rdfs:comment": "AUDITED - actual costs verified by auditors\nAPPROVED - amounts approved by the SERC in a tariff order\nPROPOSED - amounts requested by the DISCOM, pending SERC approval\nTRUED_UP - reconciled amounts after comparing actuals to approved\nNOT_FILED - placeholder year in a control period, no data yet\nESTIMATED - current-year figures built from part-year actuals and an estimate for the rest\nPROVISIONAL - true-up on unaudited or provisional accounts, to be finalised later\nChoosing between APPROVED and TRUED_UP: APPROVED is an amount allowed in advance, for a\nyear not yet over (ARR, MYT, review). TRUED_UP is an amount for a completed year in a\ntrue-up, the licensee's claim or the Commission's finding according to `statedBy`.\nNORMATIVE - amounts computed from the norms of the regulation, shown beside actuals\nACTUAL - actuals as the document presents them, where it does not say whether they are audited\nCOUNTERFACTUAL - a what-if: the figures recomputed under an assumption nobody claimed or approved\n(\"with approved distribution losses\", \"had the target been met\"). Say the assumption in `assumption`.\nIt is not a claim, an approval or a norm, and the review check (ARR082) never reads it.\nWhose figure it is goes in `statedBy`: TRUED_UP stated by the LICENSEE is the true-up\nclaim; TRUED_UP stated by the COMMISSION is the amount approved after true-up.\n\"Claimed in truing up\" is therefore not a value of its own: file it as TRUED_UP stated by the\nLICENSEE, and the column \"approved in truing up\" as TRUED_UP stated by the COMMISSION. A second\nvalue would give one fact two spellings."
+        },
+        {
+            "@id": "ies:statedBy",
+            "@type": "rdf:Property",
+            "rdfs:label": "stated By",
+            "rdfs:comment": "Party whose figures this entry holds, the licensee in its petition or the Commission in its order. A year may appear once per amountBasis, statedBy, orderReference and period."
+        },
+        {
+            "@id": "ies:assumption",
+            "@type": "rdf:Property",
+            "rdfs:label": "assumption",
+            "rdfs:comment": "On an entry with amountBasis COUNTERFACTUAL, the assumption the figures are recomputed under, in the document's words. Expected there (ARR084)."
+        },
+        {
+            "@id": "ies:columnLabel",
+            "@type": "rdf:Property",
+            "rdfs:label": "column Label",
+            "rdfs:comment": "Column heading exactly as printed on the form or table. When the entry brings several tables together and their headings differ, use `tableColumns`."
+        },
+        {
+            "@id": "ies:tableColumns",
+            "@type": "rdf:Property",
+            "rdfs:label": "table Columns",
+            "rdfs:comment": "Per source table, the heading and precision of the column this entry is read from, when they differ between the tables of one entry."
+        },
+        {
+            "@id": "ies:comparedWith",
+            "@type": "rdf:Property",
+            "rdfs:label": "compared With",
+            "rdfs:comment": "The entry of the same fiscal year that this entry's deviations are measured against (the approved figures, for a true-up)."
+        },
+        {
+            "@id": "ies:supersedes",
+            "@type": "rdf:Property",
+            "rdfs:label": "supersedes",
+            "rdfs:comment": "The earlier entry of the same fiscal year whose figures this entry replaces."
+        },
+        {
+            "@id": "ies:periodStart",
+            "@type": "rdf:Property",
+            "rdfs:label": "period Start",
+            "rdfs:comment": "First day the amounts cover, when the entry is for part of the fiscal year (a half-year column, the first ten months after a licence transfer). Absent means the whole fiscal year."
+        },
+        {
+            "@id": "ies:periodEnd",
+            "@type": "rdf:Property",
+            "rdfs:label": "period End",
+            "rdfs:comment": "Last day the amounts cover, when the entry is for part of the fiscal year."
+        },
+        {
+            "@id": "ies:decimals",
+            "@type": "rdf:Property",
+            "rdfs:label": "decimals",
+            "rdfs:comment": "Number of decimal places the amounts of this entry are printed with. Roll-up checks allow half a unit of this precision per term."
+        },
+        {
+            "@id": "ies:lineItems",
+            "@type": "rdf:Property",
+            "rdfs:label": "line Items",
+            "rdfs:comment": "The lines of the filing for this year and basis; one per lineItemId."
+        },
+        {
+            "@id": "ies:lineItemId",
+            "@type": "rdf:Property",
+            "rdfs:label": "line Item Id",
+            "rdfs:comment": "Stable identifier for this line item across years.\nUse kebab-case, e.g., \"power-purchase-cost\", \"interest-working-cap\"."
+        },
+        {
+            "@id": "ies:serialNumber",
+            "@type": "rdf:Property",
+            "rdfs:label": "serial Number",
+            "rdfs:comment": "Serial as printed on the regulatory form. A number where the form numbers its rows; text for serials such as \"4.a\" or \"A\". Omit when the form prints none."
+        },
+        {
+            "@id": "ies:concept",
+            "@type": "rdf:Property",
+            "rdfs:label": "concept",
+            "rdfs:comment": "Controlled concept this line is an instance of, from concepts.json of this version\n(for example \"power-purchase-cost\", \"return-on-equity\", \"revenue-gap\"). lineItemId\nstays free and filing-specific; concept is what makes lines comparable across\nlicensees and States. Omit when no listed concept has the same meaning."
+        },
+        {
+            "@id": "ies:category",
+            "@type": "rdf:Property",
+            "rdfs:label": "category",
+            "rdfs:comment": "VARIABLE - costs varying with energy volume (power purchase)\nFIXED - costs independent of volume (O&M, depreciation, interest, return)\nINCOME - revenue credits that reduce the ARR (negative amounts, or positive with effect DEDUCT)\nSUB_TOTAL - computed aggregation of other line items\nARR - the final net/aggregate revenue requirement\nADJUSTMENT - true-up corrections, pass-throughs, FPPCA adjustments\nREVENUE - revenue from sale of power at existing or proposed tariff, set against the ARR\nSUBSIDY - Government subsidy or grant set against the ARR or the gap\nGAP - revenue gap or surplus: for the year, opening, or closing. Keep the sign as printed\n  and say what it means in `signConvention`\nQUANTITY - a non-money row of the form (energy, loss, rate); amount is null and `quantity` holds the value\nSCHEDULE - a money row of a supporting schedule that is not itself a cost or income of the\n  year: capital expenditure, work in progress, fixed assets, a loan or equity balance,\n  receivables. It never enters an ARR roll-up; the costs derived from it (depreciation,\n  interest, return) stay FIXED rows. An opening-to-closing statement puts the roll-forward\n  in the closing row's `formula`"
+        },
+        {
+            "@id": "ies:subCategory",
+            "@type": "rdf:Property",
+            "rdfs:label": "sub Category",
+            "rdfs:comment": "Functional sub-classification for analysis and comparison across DISCOMs.\nCAPITAL_EXPENDITURE - capital expenditure of the year, by scheme where a schedule gives it\nWORK_IN_PROGRESS - capital work in progress: opening, expenditure added, capitalised, closing\nFIXED_ASSETS - gross fixed assets: opening, additions (capitalisation), retirements, closing;\n  CAPITALISATION stays the head for expenses capitalised out of O&M or interest\nLOAN - loan balances and their movement (opening, drawal, repayment, closing)\nEQUITY - the equity base and its movement\nCAPITAL_CONTRIBUTION - consumer contributions, grants and capital subsidy that fund assets\nRECEIVABLES - amounts billed and not collected (arrears), by consumer class where given\nWORKING_CAPITAL - the normative working capital the interest on it is worked from: expense\n  months, receivables, spares, less power purchase and security deposits, and the total\nCAPACITY - capacity of a power source: installed, contracted, the licensee's share (a QUANTITY row, by station)\nPENSION_TERMINAL - pension and terminal-benefit costs: the contribution of the year, amortisation of past liability, interest on pension bonds\nOWN_GENERATION - cost of the licensee's own generating stations (fixed and variable cost, hydel and thermal), when it is not power purchase\nFUEL - fuel a source needs or uses: heat content and quantity of coal, gas or oil, by station (QUANTITY rows)\nSTATION_PERFORMANCE - how a station performs and what it burns: availability, load factor, auxiliary use,\n  heat rate, calorific value and price of fuel (QUANTITY rows, by station)\nTARIFF_CHARGE - a charge of the rate schedule, existing or proposed (with `chargeType`); the\n  rates by class, slab and voltage go in `breakdown`. A wheeling charge or surcharge that the\n  document determines is a TARIFF_CHARGE row; the figures it is worked from stay RATE rows.\nThe balance sub-categories (CAPITAL_EXPENDITURE to WORKING_CAPITAL above) go with category\n  SCHEDULE, or QUANTITY for a non-money row of the same statement\nRENEWABLE_PURCHASE_OBLIGATION - the obligation to buy renewable or stored energy, the\n  quantity met and the shortfall\nSERVICE_STANDARD - a standard of performance or reliability index (interruptions, restoration time)\nDEMAND_SIDE_MANAGEMENT - a demand-side management or energy-efficiency programme\nDISTRIBUTED_GENERATION - rooftop solar and other generation at consumer premises (connections, capacity, energy)\nPRE_VESTING - expenses of the period before the licensee took over the business (a successor licensee's pre-vesting\n  period): a money head, not a QUANTITY\nLOSS_ON_RETIREMENT - loss on retirement or sale of retired assets, claimed as a cost of the year: a money head, not a QUANTITY\nGAIN_LOSS_SHARING - a gain or loss on controllable or uncontrollable factors, or the share of\n  it passed to consumers or kept by the licensee, carried into a true-up (with `controllability`,\n  `shareFraction` and `sharedWith`)"
+        },
+        {
+            "@id": "ies:head",
+            "@type": "rdf:Property",
+            "rdfs:label": "head",
+            "rdfs:comment": "Short heading as used in the regulatory form.\nVaries by DISCOM — use the original text from the filing."
+        },
+        {
+            "@id": "ies:particulars",
+            "@type": "rdf:Property",
+            "rdfs:label": "particulars",
+            "rdfs:comment": "Detailed description or the \"Particulars\" column value.\nUseful when head alone is ambiguous (e.g., \"Others\" head with\n\"Incentive/Disincentive on achievement of norms\" as particulars)."
+        },
+        {
+            "@id": "ies:amount",
+            "@type": "rdf:Property",
+            "rdfs:label": "amount",
+            "rdfs:comment": "Amount in the filing's currency and unitScale.\nNull means the line item exists in the form but was not filed / not applicable.\nUnder the v0.5 convention negative values are credits or deductions that reduce the ARR.\nKeep the sign printed on the form. Where the form prints a deduction as a positive\namount (\"Less: Non-Tariff Income 630.10\"), keep it positive and set effect to DEDUCT."
+        },
+        {
+            "@id": "ies:effect",
+            "@type": "rdf:Property",
+            "rdfs:label": "effect",
+            "rdfs:comment": "Whether the amount, with its sign as printed, is added to or deducted from the total it belongs to. Absent means ADD."
+        },
+        {
+            "@id": "ies:signConvention",
+            "@type": "rdf:Property",
+            "rdfs:label": "sign Convention",
+            "rdfs:comment": "What a positive amount means on a GAP row, or on another row printed inside a gap table\nand following its sign (carrying cost on the gap, a refund). Forms differ: \"Revenue\nGap/(Surplus)\" prints a deficit positive (DEFICIT_POSITIVE); \"Revenue (Gap)/Surplus\" and\n\"Surplus/(Gap)\" print a surplus positive (SURPLUS_POSITIVE). The amount keeps the printed\nsign. Absent on a line means the line's source table's signConvention applies; absent on both\nmeans the document does not say.\nReading it: under DEFICIT_POSITIVE a positive amount is a deficit (revenue to be recovered) and a\nnegative amount, usually printed in brackets, a surplus; under SURPLUS_POSITIVE it is the other way.\nAmounts are carried as printed and never flipped to suit a convention; compare two lines only\nafter turning both to one convention. The validator requires the convention on a gap amount\nthat is not zero (ARR077) and checks that the closing gap equals the opening gap plus the gap of\nthe year plus carrying cost, each term turned by its own convention (ARR078)."
+        },
+        {
+            "@id": "ies:amountStatus",
+            "@type": "rdf:Property",
+            "rdfs:label": "amount Status",
+            "rdfs:comment": "Why amount is null. The values are defined by meaning, not by what is printed.\nNOT_FILED - no figure is given and none can be assumed (a blank cell in a column that is\n  otherwise filled, a subtotal given without its parts). Roll-ups that use it are not checked.\nNOT_APPLICABLE - nothing under this head for this licensee or year (a dash, \"nil\", or a blank\n  that the form's own totals treat as nothing). Counts as zero in roll-ups.\nINCLUDED_ELSEWHERE - the amount is inside another row (\"Included in 1\"); name that row in\n  `includedIn`. Counts as zero in roll-ups.\nA printed 0 or 0.00 is amount 0, with no amountStatus."
+        },
+        {
+            "@id": "ies:includedIn",
+            "@type": "rdf:Property",
+            "rdfs:label": "included In",
+            "rdfs:comment": "lineItemId of the row that holds this row's amount, when amountStatus is INCLUDED_ELSEWHERE."
+        },
+        {
+            "@id": "ies:includes",
+            "@type": "rdf:Property",
+            "rdfs:label": "includes",
+            "rdfs:comment": "Other heads this line's amount already contains, so that a reader does not add them twice.\nEach entry is the lineItemId of a line of the same fiscal year or, where the document names a\nhead that has no line of its own, the head's name as printed. The reverse of `includedIn`: that\none sits on the row left without an amount; this one sits on the row that holds the amount.\nChecked (ARR071) only for an entry that is a lineItemId of the year: the validator warns when that\nline is also a separate term of the same total and still carries its own amount.\nA name that is not a lineItemId is accepted as text and not checked."
+        },
+        {
+            "@id": "ies:grossOrNetOfCapitalisation",
+            "@type": "rdf:Property",
+            "rdfs:label": "gross Or Net Of Capitalisation",
+            "rdfs:comment": "On an expense head (O&M, interest, employee cost and the like): whether the figure is printed before or\nafter the expenses capitalised out of it are taken off.\nGROSS - before deducting capitalised expenses; the capitalisation is a row of its own\nNET - after deducting capitalised expenses; the capitalisation is not deducted again\nAbsent means the document does not say. Not checked against the capitalisation line, since forms\ndiffer in what they capitalise; the validator warns (ARR070) only when it sits on a row that is not an expense or total."
+        },
+        {
+            "@id": "ies:sameMoneyAs",
+            "@type": "rdf:Property",
+            "rdfs:label": "same Money As",
+            "rdfs:comment": "Links this line to the line of another payload that holds the same money (an opening gap that is the\nclosing gap of an earlier order, a licensee's cost that is a line of the generator's filing). The\nvalidator checks that the link does not point at this payload and that the other payload is listed\nin `relatedFilings` (ARR075). It does not open the other file, so that the two figures agree is\nnot checked here."
+        },
+        {
+            "@id": "ies:commissionReview",
+            "@type": "rdf:Property",
+            "rdfs:label": "commission Review",
+            "rdfs:comment": "What the Commission did with this line in its order."
+        },
+        {
+            "@id": "ies:reasoning",
+            "@type": "rdf:Property",
+            "rdfs:label": "reasoning",
+            "rdfs:comment": "The reasons the document gives for this line, in its own words and in the order printed. Each says who gave it (the licensee, the Commission, an objector), what kind of statement it is and where it is printed. Several can sit on one line, such as the licensee's justification, an objector's comment and the Commission's view."
+        },
+        {
+            "@id": "ies:quantity",
+            "@type": "rdf:Property",
+            "rdfs:label": "quantity",
+            "rdfs:comment": "Value and unit of a non-money figure."
+        },
+        {
+            "@id": "ies:breakdown",
+            "@type": "rdf:Property",
+            "rdfs:label": "breakdown",
+            "rdfs:comment": "The line's figure for each consumer class or voltage level, from a category-wise table. The\nline itself holds the total as printed (null with amountStatus when no total is printed).\nEach entry names a class of the filing's `consumerClasses`; a group and its members may\nboth be listed, and `aggregation` says how they make up the total.\nA schedule works the same way: each entry names a row of the filing's `scheduleRows`\n(a station, a scheme, a loan, an asset class, a head of income, a source of funds). One line's\nbreakdown uses one of the two."
+        },
+        {
+            "@id": "ies:aggregation",
+            "@type": "rdf:Property",
+            "rdfs:label": "aggregation",
+            "rdfs:comment": "How the breakdown makes up the line's total.\nSUM - the classes add to the total, and the members of a group add to the group. The default,\n  except for QUANTITY rows of subCategory RATE or PERFORMANCE. Where both a class margin and\n  a voltage-level margin are listed (a class x voltage table), each adds to the total.\n  An INCOME line filed negative may list its classes positive.\nPARTIAL - only some classes are listed; listed members add to their listed group, but the\n  classes need not add to the line total.\nWEIGHTED_AVERAGE - the total is an average weighted by another measure (average billing rate);\n  it lies between the smallest and largest class value.\nSAME_FOR_ALL - one value printed on every class (average cost of supply).\nNONE - not derivable from the classes; nothing is summed. The default for rates and\n  percentages."
+        },
+        {
+            "@id": "ies:chargeType",
+            "@type": "rdf:Property",
+            "rdfs:label": "charge Type",
+            "rdfs:comment": "Which charge of the rate schedule a TARIFF_CHARGE row holds, or which charge a REVENUE row is the revenue from.\nFIXED_CHARGE - per connection or per unit of connected or sanctioned load\nDEMAND_CHARGE - per unit of billing or contract demand. Where a schedule could be read\n  either way, use the name it prints (\"Fixed charges\", \"Demand charges\")\nENERGY_CHARGE - per unit of energy, by slab where the schedule has slabs\nMINIMUM_CHARGE - minimum bill or monthly minimum\nTIME_OF_DAY - charge or rebate that applies in the hours given in `timeBands`, whatever it\n  is levied on; a rebate is printed positive with effect DEDUCT. Takes precedence over REBATE\nFUEL_SURCHARGE - fuel and power purchase adjustment surcharge\nWHEELING_CHARGE - charge for use of the distribution network by open-access users\nCROSS_SUBSIDY_SURCHARGE - surcharge on open-access users\nADDITIONAL_SURCHARGE - additional surcharge on open-access users for stranded fixed cost\nSTANDBY_CHARGE - standby or grid-support charge\nGREEN_TARIFF - the extra rate a consumer pays to be supplied from renewable sources\nBANKING_CHARGE - charge on energy an open-access or captive user banks with the licensee, per unit\n  or as a percentage of the energy banked\nELECTRICITY_DUTY - duty or tax on electricity levied by the State and collected with the bill, per\n  unit or as a percentage of the charges. It is the State's money, not revenue of the licensee\nREBATE - rebate or incentive (power factor, load factor, prompt payment, prepaid)\nPENALTY - penalty (excess demand, low power factor)"
+        },
+        {
+            "@id": "ies:timeBands",
+            "@type": "rdf:Property",
+            "rdfs:label": "time Bands",
+            "rdfs:comment": "Hours of the day a time-of-day charge or rebate applies to. A band printed as two stretches (morning and evening peak) lists both."
+        },
+        {
+            "@id": "ies:sourcePage",
+            "@type": "rdf:Property",
+            "rdfs:label": "source Page",
+            "rdfs:comment": "Where the line was read from in the source document, a page, or a sheet and cell range."
+        },
+        {
+            "@id": "ies:sourceTable",
+            "@type": "rdf:Property",
+            "rdfs:label": "source Table",
+            "rdfs:comment": "tableId of the entry in the filing's `sourceTables` that this line is printed in. serialNumber is the line's number within that table."
+        },
+        {
+            "@id": "ies:discrepancy",
+            "@type": "rdf:Property",
+            "rdfs:label": "discrepancy",
+            "rdfs:comment": "States that the amount is copied as printed although the document itself is inconsistent about it (a total that does not follow from its rows, a figure that differs between two tables), and what the inconsistency is. A roll-up check that fails on such a row is reported as acknowledged."
+        },
+        {
+            "@id": "ies:footnote",
+            "@type": "rdf:Property",
+            "rdfs:label": "footnote",
+            "rdfs:comment": "The footnote the document prints against this figure, with its marker, when the note qualifies the number (\"(A) actual, (S) estimated\", \"includes the revised depreciation\"). It is the note as printed, not a finding; use `discrepancy` for a contradiction and `notes` on the filing for a note that belongs to the whole table."
+        },
+        {
+            "@id": "ies:deviation",
+            "@type": "rdf:Property",
+            "rdfs:label": "deviation",
+            "rdfs:comment": "Difference from the figure of the entry named in `comparedWith`, with its controllable and uncontrollable parts."
+        },
+        {
+            "@id": "ies:controllability",
+            "@type": "rdf:Property",
+            "rdfs:label": "controllability",
+            "rdfs:comment": "Whether variations of this head are controllable or uncontrollable under the regulation,\nwhen the document classes the head as a whole (a classification table, or a sharing row\nfor the gain or loss of one class). A head whose deviation is split between both\nclasses carries the split in `deviation` instead."
+        },
+        {
+            "@id": "ies:shareFraction",
+            "@type": "rdf:Property",
+            "rdfs:label": "share Fraction",
+            "rdfs:comment": "Fraction of a gain or loss this row passes on or keeps, as stated (\"1/3\", \"2/3\", \"1/1\" for passed in full)."
+        },
+        {
+            "@id": "ies:sharedWith",
+            "@type": "rdf:Property",
+            "rdfs:label": "shared With",
+            "rdfs:comment": "Who this row's share of a gain or loss goes to.\nCONSUMERS - passed through in tariff or as a rebate\nLICENSEE - retained or absorbed by the licensee (including a dividend or an incentive)\nTARIFF_RESERVE - kept in a tariff balancing or similar reserve"
+        },
+        {
+            "@id": "ies:regulationClause",
+            "@type": "rdf:Property",
+            "rdfs:label": "regulation Clause",
+            "rdfs:comment": "Clause of the regulation the document cites for this row (a norm, a classification, a sharing rule)."
+        },
+        {
+            "@id": "ies:componentOf",
+            "@type": "rdf:Property",
+            "rdfs:label": "component Of",
+            "rdfs:comment": "lineItemId of the parent subtotal this item contributes to."
+        },
+        {
+            "@id": "ies:formula",
+            "@type": "rdf:Property",
+            "rdfs:label": "formula",
+            "rdfs:comment": "Human-readable computation formula expressed as references to other lineItemIds.\nOnly present on SUB_TOTAL, ARR and GAP items, on a head the form builds from other rows, and on the closing row of a SCHEDULE\nstatement (closing = opening + additions - deductions), where it is also checked for each\nschedule row that all its terms list."
+        },
+        {
+            "@id": "ies:calculation",
+            "@type": "rdf:Property",
+            "rdfs:label": "calculation",
+            "rdfs:comment": "How this line's figure is worked from other lines of the same fiscal year, where the document\ngives the working. `formula` stays for plain sums of lines. The text must be of this grammar\n(EBNF; spaces are free around \"*\", \"/\", \"(\", \")\" and \",\"):\n\ncalculation = expression | term\nexpression  = term , ( \" + \" | \" - \" ) , term , { ( \" + \" | \" - \" ) , term }\nterm        = product , [ quotient ]\nproduct     = factor , { \"*\" , factor }\nfactor      = number | id | \"avg(\" , id , \",\" , id , \")\"\nquotient    = \"/\" , divisor , { \"/\" , divisor } | \"/\" , \"(\" , \"1\" , \"-\" , id , \")\"\ndivisor     = number | id\nnumber      = digit , { digit } , [ \".\" , digit , { digit } ]\nid          = word , { \"-\" , word }\nword        = ( \"a\"..\"z\" | \"0\"..\"9\" ) , { \"a\"..\"z\" | \"0\"..\"9\" }\n\nIn an expression a term has no gross-up, and a term added with \" + \" ends in \"/ 2\". \" + \" and\n\" - \" between terms need a space on each side, so `a-b` is one id. An id that is also a number\nis read as the line. The text is at most 500 characters.\nExamples: `rate * balance`; `rate * avg(opening, closing)`; `sales / (1 - loss)`; `a * b - c`;\n`opening + additions / 2`; `avg(a, b) - c`; `units * 1.05`.\nPercent rules: a line whose unit is % enters as a fraction (10 means 0.1). The result is compared\nwith the line's printed figure as it stands, so a money result is not scaled. A difference of lines\nthat are all %, into a % line, is compared as fractions on both sides. A product of % lines into a\n% line cannot be written in percentage points; give it as a fraction (ARR055 then warns) or leave\n`calculation` out.\nChecked (ARR061): the result against the line's figure, within half a unit of the last printed digit\nof each term (`decimals` of the entry or of the table column). Wrong and not acknowledged by\n`discrepancy`: error; acknowledged: note. Not checked, and only warned: text outside the grammar,\na term with no figure, a division by a constant zero or by a line that is zero, a figure too large\nto work. A name that is not a lineItemId of the year is an error (ARR005).\nFull table of checks: validation/CHECKS.md."
+        },
+        {
+            "@id": "ies:quantityBasis",
+            "@type": "rdf:Property",
+            "rdfs:label": "quantity Basis",
+            "rdfs:comment": "On a QUANTITY row of energy: how the quantity was measured, when the document gives the same\nenergy on more than one basis. SCHEDULED - as scheduled in advance; DESPATCHED - as despatched;\nBILLED - as billed by the generator; METERED - as metered; NORMATIVE - as the Commission's norm gives it."
+        },
+        {
+            "@id": "ies:energyPoint",
+            "@type": "rdf:Property",
+            "rdfs:label": "energy Point",
+            "rdfs:comment": "On a QUANTITY row of energy: where in the chain from generator to consumer the quantity is measured,\nso that the stages of an energy balance and the loss between them can be read in order.\nDISTRIBUTION_NETWORK is a stage inside the licensee's network: the voltage level (energy input to 33 kV, 11 kV, LT) is then given by the breakdown's consumerClass of kind VOLTAGE_LEVEL."
+        },
+        {
+            "@id": "ies:billingBasis",
+            "@type": "rdf:Property",
+            "rdfs:label": "billing Basis",
+            "rdfs:comment": "On a TARIFF_CHARGE row: what the charge is billed on (the load or demand, or the energy in kWh or kVAh)."
+        },
+        {
+            "@id": "ies:slabMethod",
+            "@type": "rdf:Property",
+            "rdfs:label": "slab Method",
+            "rdfs:comment": "On a TARIFF_CHARGE row with slabs: TELESCOPIC - each slab's rate applies to the units in it; WHOLE_CONSUMPTION - the rate of the slab the total falls in applies to all units."
+        },
+        {
+            "@id": "ies:validFrom",
+            "@type": "rdf:Property",
+            "rdfs:label": "valid From",
+            "rdfs:comment": "First day the rate or charge applies, when it differs from the fiscal year's."
+        },
+        {
+            "@id": "ies:validTo",
+            "@type": "rdf:Property",
+            "rdfs:label": "valid To",
+            "rdfs:comment": "Last day the rate or charge applies, when it differs from the fiscal year's."
+        },
+        {
+            "@id": "ies:condition",
+            "@type": "rdf:Property",
+            "rdfs:label": "condition",
+            "rdfs:comment": "The condition a rebate, penalty or surcharge applies under, as a threshold on a measure (power factor below 90 %, load factor above 60 %, payment within 7 days)."
+        },
+        {
+            "@id": "ies:rateOf",
+            "@type": "rdf:Property",
+            "rdfs:label": "rate Of",
+            "rdfs:comment": "On a line whose figure is a rate (a percentage or a charge per unit) of another line (a fuel surcharge as a percentage of the energy charge; a loss as a percentage of energy input): the lineItemId of that other line, in this filing or in a related filing. The validator warns (ARR091) when no line of this filing has that id; for a line printed in another filing of the proceeding the warning is expected."
+        },
+        {
+            "@id": "ies:interSegmentTransfer",
+            "@type": "rdf:Property",
+            "rdfs:label": "inter Segment Transfer",
+            "rdfs:comment": "True on a line that is a charge from one business of the licensee to another (transmission charges paid to the licensee's own transmission business), so it is taken out when the businesses are added up."
+        },
+        {
+            "@id": "ies:subsidyStatus",
+            "@type": "rdf:Property",
+            "rdfs:label": "subsidy Status",
+            "rdfs:comment": "On a SUBSIDY row, whether the amount is announced by the government, received, owed from earlier years, or given beyond the announced amount."
+        },
+        {
+            "@id": "ies:paidBy",
+            "@type": "rdf:Property",
+            "rdfs:label": "paid By",
+            "rdfs:comment": "On a SUBSIDY row, the government or body that pays the subsidy, as the document names it."
+        },
+        {
+            "@id": "ies:subsidyScheme",
+            "@type": "rdf:Property",
+            "rdfs:label": "subsidy Scheme",
+            "rdfs:comment": "On a SUBSIDY row, the scheme or consumer group the subsidy is for, as the document names it."
+        },
+        {
+            "@id": "ies:carriedFrom",
+            "@type": "rdf:Property",
+            "rdfs:label": "carried From",
+            "rdfs:comment": "On an opening balance: the lineItemId of the closing balance it continues from the fiscal\nyear before, in an entry with the same amountBasis and statedBy. The two figures must agree."
+        },
+        {
+            "@id": "ies:shareOf",
+            "@type": "rdf:Property",
+            "rdfs:label": "share Of",
+            "rdfs:comment": "On a GAIN_LOSS_SHARING row: the lineItemId of the head whose controllable gain or loss\n(`deviation.controllableGainLoss`) it shares. The row's amount is `shareFraction` of that gain or loss."
+        },
+        {
+            "@id": "ies:pooledAcross",
+            "@type": "rdf:Property",
+            "rdfs:label": "pooled Across",
+            "rdfs:comment": "On a line whose breakdown holds the shares of every licensee of one pool (the Gujarat DISCOMs'\npower purchase, the Ahmedabad and Surat areas' common purchase), the licensees the pool is shared\namong, as the document names them. The entries then add to the pool total, so the line's own\n`amount` may be this licensee's share, or the pool total, and the check that the classes add to\nthe line (ARR041) is not made. ARR083 warns when the line's amount is neither the sum of the\nentries nor one of them. Use with `allocatedFromPool`, which names the pool."
+        },
+        {
+            "@id": "ies:memorandum",
+            "@type": "rdf:Property",
+            "rdfs:label": "memorandum",
+            "rdfs:comment": "True on a line printed for information that the document leaves out of its totals (a return on\ncapital employed the licensee computed on a query but did not claim). The line is not a component of\nany roll-up: it is not summed into its `componentOf` parent, and a `formula` that names it draws a\nwarning (ARR087). Absent or false is an ordinary line. A figure kept from an earlier order is not a\nmemorandum line: see `orderReference`."
+        },
+        {
+            "@id": "ies:printedAs",
+            "@type": "rdf:Property",
+            "rdfs:label": "printed As",
+            "rdfs:comment": "What the source cell printed, beside the reading in `amount` and `amountStatus`: BLANK (no mark),\nDASH (a dash), ZERO (0 or 0.00), NIL (the word nil), NA (NA, N.A., n/a). The reading is the mapper's\n(a dash may be NOT_APPLICABLE or zero); this field keeps the print so that it can be checked later.\nARR088 warns when the two contradict: ZERO with an amount that is not zero, or a mark with a figure."
+        },
+        {
+            "@id": "ies:allocatedFromPool",
+            "@type": "rdf:Property",
+            "rdfs:label": "allocated From Pool",
+            "rdfs:comment": "On a line whose amount is the licensee's share of a cost bought or incurred centrally for several licensees (a state power-purchase pool, a holding company's cost), the name of the pool as the document gives it. The shares of the licensees are carried as LICENSEE `scheduleRows` of the pooled line."
+        },
+        {
+            "@id": "ies:adjustsYear",
+            "@type": "rdf:Property",
+            "rdfs:label": "adjusts Year",
+            "rdfs:comment": "On an ADJUSTMENT row or a GAP row, the fiscal year whose true-up, gap or past cost this row recovers, returns or brings forward, when it is not this year's own."
+        },
+        {
+            "@id": "ies:controllableGainLoss",
+            "@type": "rdf:Property",
+            "rdfs:label": "controllable Gain Loss",
+            "rdfs:comment": "Gain or (loss) due to controllable factors, as printed. Leave out when the table has no\nsuch column; 0 for a dash meaning nil; null for a blank cell whose value is unknown.\nThe two parts add to the deviation, with either sign."
+        },
+        {
+            "@id": "ies:uncontrollableGainLoss",
+            "@type": "rdf:Property",
+            "rdfs:label": "uncontrollable Gain Loss",
+            "rdfs:comment": "Gain or (loss) due to uncontrollable factors, as printed; absent, 0 and null as for controllableGainLoss."
+        },
+        {
+            "@id": "ies:reason",
+            "@type": "rdf:Property",
+            "rdfs:label": "reason",
+            "rdfs:comment": "The reason for the deviation as printed."
+        },
+        {
+            "@id": "ies:classId",
+            "@type": "rdf:Property",
+            "rdfs:label": "class Id",
+            "rdfs:comment": "Identifier unique within the filing, kebab-case, referenced by breakdown entries and `parent`."
+        },
+        {
+            "@id": "schema:name",
+            "@type": "rdf:Property",
+            "rdfs:label": "name",
+            "rdfs:comment": "Name as printed in the main category-wise table."
+        },
+        {
+            "@id": "ies:kind",
+            "@type": "rdf:Property",
+            "rdfs:label": "kind",
+            "rdfs:comment": "CLASS - a consumer or tariff class, or a slab or load band of one\nVOLTAGE_LEVEL - a supply voltage level (EHT, HT, LT, 33 kV), alone or below a class\nDIVISION - a circle, division, zone or other area of the licensee that a figure is printed for (losses or\n  service standards by circle); its figures are those of the area, not of a consumer class\nGROUP - a heading that groups classes or levels and carries a subtotal (\"LT Category\")"
+        },
+        {
+            "@id": "ies:tariffCategoryCode",
+            "@type": "rdf:Property",
+            "rdfs:label": "tariff Category Code",
+            "rdfs:comment": "Tariff category code as printed (\"LMV-1\", \"HTMD-1\"); a row covering two codes holds both as printed (\"LMV-7 & LMV-8\")."
+        },
+        {
+            "@id": "ies:voltageLevel",
+            "@type": "rdf:Property",
+            "rdfs:label": "voltage Level",
+            "rdfs:comment": "Supply voltage as printed (e.g. 33kV, 11kV, LT, EHT), when the class or level states one."
+        },
+        {
+            "@id": "ies:qualifier",
+            "@type": "rdf:Property",
+            "rdfs:label": "qualifier",
+            "rdfs:comment": "What else defines the class as printed, such as a consumption slab, load band, phase or metering (\"Consumption <=50 units/month\", \"<100 kW\", \"Unmetered\")."
+        },
+        {
+            "@id": "ies:parent",
+            "@type": "rdf:Property",
+            "rdfs:label": "parent",
+            "rdfs:comment": "classId of the group or class this one sits under."
+        },
+        {
+            "@id": "ies:aliases",
+            "@type": "rdf:Property",
+            "rdfs:label": "aliases",
+            "rdfs:comment": "Other names the document prints for this class in other tables (\"RGP\", \"Residential\")."
+        },
+        {
+            "@id": "ies:consumerClass",
+            "@type": "rdf:Property",
+            "rdfs:label": "consumer Class",
+            "rdfs:comment": "classId of an entry in the filing's `consumerClasses`."
+        },
+        {
+            "@id": "ies:scheduleRow",
+            "@type": "rdf:Property",
+            "rdfs:label": "schedule Row",
+            "rdfs:comment": "rowId of an entry in the filing's `scheduleRows`."
+        },
+        {
+            "@id": "ies:periodRow",
+            "@type": "rdf:Property",
+            "rdfs:label": "period Row",
+            "rdfs:comment": "rowId of a scheduleRow of kind PERIOD (a season, a time-of-day block, a month) the figure holds for,\nbeside the class or row the entry names: the rate of a class in summer and in winter. Entries with a\nperiodRow are not summed into the line's figure."
+        },
+        {
+            "@id": "ies:componentType",
+            "@type": "rdf:Property",
+            "rdfs:label": "component Type",
+            "rdfs:comment": "TRUE_UP - reconciliation of a past year against the approved amounts\nPROVISIONAL_TRUE_UP - reconciliation of the current year on part-year actuals plus an estimate for the rest\nPERFORMANCE_REVIEW - annual or mid-term performance review of the current year\nARR - revenue requirement of the ensuing year\nMYT - revenue requirement for a multi-year control period\nBUSINESS_PLAN - business plan or capital investment plan for the control period\nTARIFF_PROPOSAL - proposal to revise retail or wheeling tariff"
+        },
+        {
+            "@id": "ies:componentYears",
+            "@type": "rdf:Property",
+            "rdfs:label": "component Years",
+            "rdfs:comment": "Fiscal years this part covers, as labelled in the filing's fiscalYears. A year carried by a related filing may be named too."
+        },
+        {
+            "@id": "ies:periodEntryId",
+            "@type": "rdf:Property",
+            "rdfs:label": "period Entry Id",
+            "rdfs:comment": "Identifier unique within the filing's `periodEntries`, kebab-case, referenced by `formula`."
+        },
+        {
+            "@id": "ies:label",
+            "@type": "rdf:Property",
+            "rdfs:label": "label",
+            "rdfs:comment": "The row as printed."
+        },
+        {
+            "@id": "ies:fromYear",
+            "@type": "rdf:Property",
+            "rdfs:label": "from Year",
+            "rdfs:comment": "First fiscal year the figure covers."
+        },
+        {
+            "@id": "ies:toYear",
+            "@type": "rdf:Property",
+            "rdfs:label": "to Year",
+            "rdfs:comment": "Last fiscal year the figure covers; the same as `fromYear` for a single year. Not before `fromYear` (ARR085)."
+        },
+        {
+            "@id": "ies:title",
+            "@type": "rdf:Property",
+            "rdfs:label": "title",
+            "rdfs:comment": "Title of the regulation with its year, as the document cites it."
+        },
+        {
+            "@id": "ies:appliesToYears",
+            "@type": "rdf:Property",
+            "rdfs:label": "applies To Years",
+            "rdfs:comment": "Fiscal years the regulation governs, when the filing falls under more than one regulation. A year may be one held by a payload of the same proceeding (see relatedFilings)."
+        },
+        {
+            "@id": "ies:normType",
+            "@type": "rdf:Property",
+            "rdfs:label": "norm Type",
+            "rdfs:comment": "Which norm. OTHER with `name` for one not listed. The unit must suit the type: a percentage for\nfactors, escalation, spares, spread, caps and rates; days or months for working-capital periods;\na ratio or percentage for the debt-equity ratio."
+        },
+        {
+            "@id": "ies:value",
+            "@type": "rdf:Property",
+            "rdfs:label": "value",
+            "rdfs:comment": "Value of the norm, in `unit` (percentage points for a percentage)."
+        },
+        {
+            "@id": "ies:unit",
+            "@type": "rdf:Property",
+            "rdfs:label": "unit",
+            "rdfs:comment": "Unit of the value, a code from units.json."
+        },
+        {
+            "@id": "ies:printedUnit",
+            "@type": "rdf:Property",
+            "rdfs:label": "printed Unit",
+            "rdfs:comment": "The unit as the document prints it, with unit OTHER."
+        },
+        {
+            "@id": "ies:basis",
+            "@type": "rdf:Property",
+            "rdfs:label": "basis",
+            "rdfs:comment": "What the norm applies to (the base it is a percentage or multiple of), in the document's words."
+        },
+        {
+            "@id": "ies:assetClass",
+            "@type": "rdf:Property",
+            "rdfs:label": "asset Class",
+            "rdfs:comment": "Class of asset the value is set for, when it differs by class."
+        },
+        {
+            "@id": "ies:tableId",
+            "@type": "rdf:Property",
+            "rdfs:label": "table Id",
+            "rdfs:comment": "Identifier of the table, unique within the filing. Use the number printed on the document."
+        },
+        {
+            "@id": "ies:documentType",
+            "@type": "rdf:Property",
+            "rdfs:label": "document Type",
+            "rdfs:comment": "Kind of the entry of `supportingDocuments` that prints this table, when the filing lists more than one document. Absent means the filing's main document."
+        },
+        {
+            "@id": "ies:filingReference",
+            "@type": "rdf:Property",
+            "rdfs:label": "filing Reference",
+            "rdfs:comment": "The `id` of the related ArrFiling payload."
+        },
+        {
+            "@id": "ies:relation",
+            "@type": "rdf:Property",
+            "rdfs:label": "relation",
+            "rdfs:comment": "PART_OF - this payload is one part of the related one (a wires or retail supply segment of\n  a combined filing; one licensee of a consolidated total)\nHAS_PART - the related payload is one part of this one\nSAME_PROCEEDING - both belong to one petition or one order (true-up and ARR payloads of\n  one case; the licensees decided in one joint order)\nSIBLING_ORDER - the related payload is another order of the same Commission, issued on the same date, for another licensee\nDEPENDS_ON - this payload relies on the related one's result (a distribution filing on the true-up of the State generator or transmission company)\nANSWERS - this payload holds the Commission's order on the related petition payload\nANSWERED_BY - the related payload holds the Commission's order on this petition payload\nREVISES - this payload replaces figures of the related, earlier one\nREVISED_BY - the related, later payload replaces figures of this one\nFOLLOWS - this payload is a later proceeding of the same licensee that carries the related\n  one forward (the true-up of a year whose ARR the related payload approved; an opening\n  gap taken from the related order)\nPRECEDES - the related payload is such a later proceeding"
+        },
+        {
+            "@id": "ies:url",
+            "@type": "rdf:Property",
+            "rdfs:label": "url",
+            "rdfs:comment": "Public address of the document."
+        },
+        {
+            "@id": "ies:sha256",
+            "@type": "rdf:Property",
+            "rdfs:label": "sha256",
+            "rdfs:comment": "SHA-256 hash of the document file, in hexadecimal."
+        },
+        {
+            "@id": "ies:rowId",
+            "@type": "rdf:Property",
+            "rdfs:label": "row Id",
+            "rdfs:comment": "Identifier unique within the filing, kebab-case, referenced by breakdown entries and `parent`."
+        },
+        {
+            "@id": "ies:sourceType",
+            "@type": "rdf:Property",
+            "rdfs:label": "source Type",
+            "rdfs:comment": "For a power source, who sells, or for a row that is not a seller, the arrangement\n(exchange, banking, deviation settlement). The term of the arrangement goes in `contractTerm`.\nSTATE_GENERATOR - the State generating company\nCENTRAL_GENERATOR - a central sector generating company\nINDEPENDENT_PRODUCER - an independent or joint-venture producer, captive or co-generation plant\nOWN_GENERATION - the licensee's own stations\nTRADER - bilateral purchase through a trading licensee\nPOWER_EXCHANGE - purchase or sale on a power exchange\nBANKING - energy banked with or returned by another utility\nDEVIATION_SETTLEMENT - deviation settlement (unscheduled interchange) charges\nOTHER_LICENSEE - another distribution licensee or the State bulk supplier"
+        },
+        {
+            "@id": "ies:dispatchStatus",
+            "@type": "rdf:Property",
+            "rdfs:label": "dispatch Status",
+            "rdfs:comment": "For a power source, whether the form treats it as must-run (taken whatever its price) or dispatched in merit order (the forms code this 1 and 2)."
+        },
+        {
+            "@id": "ies:energySource",
+            "@type": "rdf:Property",
+            "rdfs:label": "energy Source",
+            "rdfs:comment": "For a power source, the fuel or resource. BIOMASS includes bagasse co-generation; STORAGE covers battery and pumped storage; HYBRID a mix of renewable sources with or without storage."
+        },
+        {
+            "@id": "ies:contractTerm",
+            "@type": "rdf:Property",
+            "rdfs:label": "contract Term",
+            "rdfs:comment": "For a power source, the term of the purchase arrangement as the document classes it."
+        },
+        {
+            "@id": "ies:approvalReference",
+            "@type": "rdf:Property",
+            "rdfs:label": "approval Reference",
+            "rdfs:comment": "Order or approval the document cites for the row, such as the order approving the power purchase agreement or the capital scheme. Absent means the document cites none."
+        },
+        {
+            "@id": "ies:lender",
+            "@type": "rdf:Property",
+            "rdfs:label": "lender",
+            "rdfs:comment": "For a loan, the lender as printed."
+        },
+        {
+            "@id": "ies:startTime",
+            "@type": "rdf:Property",
+            "rdfs:label": "start Time",
+            "rdfs:comment": "Start of the stretch as hh:mm on the 24-hour clock."
+        },
+        {
+            "@id": "ies:endTime",
+            "@type": "rdf:Property",
+            "rdfs:label": "end Time",
+            "rdfs:comment": "End of the stretch as hh:mm on the 24-hour clock; 24:00 for midnight at the end of the day. An end before the start means the stretch runs past midnight."
+        },
+        {
+            "@id": "ies:directiveId",
+            "@type": "rdf:Property",
+            "rdfs:label": "directive Id",
+            "rdfs:comment": "Identifier unique within the filing. Use the number the document gives the directive."
+        },
+        {
+            "@id": "ies:directiveText",
+            "@type": "rdf:Property",
+            "rdfs:label": "directive Text",
+            "rdfs:comment": "The directive as printed, or its heading where the text is long."
+        },
+        {
+            "@id": "ies:complianceStatus",
+            "@type": "rdf:Property",
+            "rdfs:label": "compliance Status",
+            "rdfs:comment": "State of compliance as the document gives it, the licensee's in a petition, the Commission's finding in an order.\nIN_PROGRESS - action is under way and no part is yet reported complete\nNOT_DUE - the time given has not run out\nDROPPED - the Commission has closed or withdrawn the directive\nAbsent means the document does not say."
+        },
+        {
+            "@id": "ies:reply",
+            "@type": "rdf:Property",
+            "rdfs:label": "reply",
+            "rdfs:comment": "The licensee's statement of compliance, as printed or summarised."
+        },
+        {
+            "@id": "ies:commissionRemark",
+            "@type": "rdf:Property",
+            "rdfs:label": "commission Remark",
+            "rdfs:comment": "The Commission's observation or fresh direction on the reply, in an order."
+        },
+        {
+            "@id": "ies:givenBy",
+            "@type": "rdf:Property",
+            "rdfs:label": "given By",
+            "rdfs:comment": "Who gave the reason. STAKEHOLDER covers objectors and commentators in a public hearing; CONSUMER_REPRESENTATIVE the consumer-representative body where the order names it."
+        },
+        {
+            "@id": "ies:reasoningText",
+            "@type": "rdf:Property",
+            "rdfs:label": "reasoning Text",
+            "rdfs:comment": "The reason as printed, shortened only by leaving out whole sentences that do not bear on the line."
+        },
+        {
+            "@id": "ies:sourceParagraph",
+            "@type": "rdf:Property",
+            "rdfs:label": "source Paragraph",
+            "rdfs:comment": "Paragraph number the text is printed under, as printed (\"para 4.7\"). Where the order numbers sections and not paragraphs, give the section number and say so (\"section 5.2.3\"); where it numbers neither, give the heading, then the page in `sourcePage`."
+        },
+        {
+            "@id": "ies:treatment",
+            "@type": "rdf:Property",
+            "rdfs:label": "treatment",
+            "rdfs:comment": "ACCEPTED - allowed as claimed\nPROVISIONALLY_ACCEPTED - allowed for now, subject to a condition the order states (prudence check, true-up)\nMODIFIED - allowed at a different amount or on a changed basis\nDISALLOWED - not allowed\nDEFERRED - left for a later order or true-up\nNOT_REVIEWED - the order says nothing about the line"
+        },
+        {
+            "@id": "ies:disallowedAmount",
+            "@type": "rdf:Property",
+            "rdfs:label": "disallowed Amount",
+            "rdfs:comment": "Amount the Commission did not allow, in the filing's unitScale and not negative. Not set when the treatment is ACCEPTED (ARR079). Where the same fiscal year has one claimed (PROPOSED, or TRUED_UP stated by the LICENSEE) and one approved (APPROVED, or TRUED_UP stated by the COMMISSION) entry of this line, it should equal claimed less approved within rounding (ARR082)."
+        }
+    ]
+}

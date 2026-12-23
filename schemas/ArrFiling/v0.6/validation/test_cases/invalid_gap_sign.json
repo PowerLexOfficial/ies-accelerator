@@ -1,0 +1,66 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/GAP-NOSIGN",
+  "filingId": "BETA/ARR/GAP-NOSIGN",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2024-25",
+      "amountBasis": "APPROVED",
+      "lineItems": [
+        {
+          "lineItemId": "opening-gap",
+          "category": "GAP",
+          "head": "Opening Gap",
+          "amount": -30,
+          "concept": "opening-revenue-gap",
+          "subCategory": "REVENUE_GAP",
+          "signConvention": "SURPLUS_POSITIVE",
+          "sourceTable": "Table 5.1"
+        },
+        {
+          "lineItemId": "gap-for-year",
+          "category": "GAP",
+          "head": "Gap For Year",
+          "amount": 60,
+          "concept": "revenue-gap",
+          "subCategory": "REVENUE_GAP",
+          "sourceTable": "Table 5.1"
+        },
+        {
+          "lineItemId": "carrying-cost-on-gap",
+          "category": "ADJUSTMENT",
+          "head": "Carrying Cost On Gap",
+          "amount": 10,
+          "concept": "carrying-cost",
+          "subCategory": "CARRYING_COST",
+          "signConvention": "DEFICIT_POSITIVE",
+          "sourceTable": "Table 5.1"
+        },
+        {
+          "lineItemId": "closing-gap",
+          "category": "GAP",
+          "head": "Closing Gap",
+          "amount": 40,
+          "concept": "closing-revenue-gap",
+          "subCategory": "REVENUE_GAP",
+          "signConvention": "DEFICIT_POSITIVE",
+          "sourceTable": "Table 5.1"
+        }
+      ],
+      "decimals": 2
+    }
+  ],
+  "sourceTables": [
+    {
+      "tableId": "Table 5.1",
+      "title": "Revenue gap and carrying cost (Rs. Cr.)"
+    }
+  ]
+}

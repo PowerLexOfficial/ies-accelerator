@@ -1,0 +1,77 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/R7/2025-26",
+  "filingId": "BETA/ARR/R7/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "status": "NOT_DETERMINED",
+  "consumerClasses": [
+    {
+      "classId": "dom",
+      "name": "Domestic",
+      "kind": "CLASS"
+    }
+  ],
+  "sourceTables": [
+    {
+      "tableId": "T1",
+      "title": "Revenue by class",
+      "sourcePage": "181"
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "PROPOSED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "revenue",
+          "category": "FIXED",
+          "head": "Revenue",
+          "amount": 5.0,
+          "sourceTable": "T1",
+          "footnote": "(S) Estimated for the second half of the year",
+          "aggregation": "SUM",
+          "breakdown": [
+            {
+              "consumerClass": "dom",
+              "amount": 5.0,
+              "sourceTable": "T1",
+              "sourcePage": "182",
+              "footnote": "(A) Actual"
+            }
+          ]
+        },
+        {
+          "lineItemId": "energy-input",
+          "category": "QUANTITY",
+          "head": "Energy input (MkVAh)",
+          "amount": null,
+          "subCategory": "ENERGY",
+          "quantity": {
+            "value": 12.5,
+            "unit": "MkVAh"
+          }
+        },
+        {
+          "lineItemId": "loss",
+          "category": "QUANTITY",
+          "head": "Loss as per cent of input",
+          "amount": null,
+          "subCategory": "PERFORMANCE",
+          "quantity": {
+            "value": 8.5,
+            "unit": "%"
+          },
+          "rateOf": "energy-input"
+        }
+      ]
+    }
+  ]
+}

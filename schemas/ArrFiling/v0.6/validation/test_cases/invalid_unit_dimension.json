@@ -1,0 +1,31 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "filingId": "ABRC/ARR/XXDCL/ANNUAL/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "PROPOSED",
+      "lineItems": [
+        {
+          "lineItemId": "distribution-loss",
+          "serialNumber": 1,
+          "category": "QUANTITY",
+          "subCategory": "PERFORMANCE",
+          "head": "distribution-loss",
+          "amount": null,
+          "quantity": {
+            "value": 1432.5,
+            "unit": "MU"
+          }
+        }
+      ]
+    }
+  ]
+}

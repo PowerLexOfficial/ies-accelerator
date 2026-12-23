@@ -1,0 +1,68 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/POOL/2025-26",
+  "filingId": "BETA/ARR/POOL/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "scheduleRows": [
+    {
+      "rowId": "alpha",
+      "name": "ALPHA",
+      "kind": "LICENSEE"
+    },
+    {
+      "rowId": "beta",
+      "name": "BETA",
+      "kind": "LICENSEE"
+    },
+    {
+      "rowId": "gamma",
+      "name": "GAMMA",
+      "kind": "LICENSEE"
+    },
+    {
+      "rowId": "delta",
+      "name": "DELTA",
+      "kind": "LICENSEE"
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "category": "VARIABLE",
+          "head": "Power Purchase Cost",
+          "amount": 30,
+          "subCategory": "POWER_PURCHASE",
+          "breakdown": [
+            {
+              "scheduleRow": "alpha",
+              "amount": 30
+            },
+            {
+              "scheduleRow": "beta",
+              "amount": 20
+            },
+            {
+              "scheduleRow": "gamma",
+              "amount": 25
+            },
+            {
+              "scheduleRow": "delta",
+              "amount": 25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

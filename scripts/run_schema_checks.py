@@ -99,6 +99,21 @@ def main() -> int:
                 "-B",
                 str(SCHEMAS / "MeterDataRequest" / "v0.6" / "validation" / "test_runner.py"),
             ),
+            (
+                sys.executable,
+                "-X",
+                "utf8",
+                "-B",
+                str(SCHEMAS / "ArrFiling" / "v0.6" / "validation" / "validator.py"),
+                str(SCHEMAS / "ArrFiling" / "v0.6" / "examples"),
+            ),
+            (
+                sys.executable,
+                "-X",
+                "utf8",
+                "-B",
+                str(SCHEMAS / "ArrFiling" / "v0.6" / "validation" / "test_runner.py"),
+            ),
         )
     )
 

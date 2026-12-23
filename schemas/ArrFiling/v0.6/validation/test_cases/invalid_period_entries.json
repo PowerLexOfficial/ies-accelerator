@@ -1,0 +1,63 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/REVIEW/2025-26",
+  "filingId": "BETA/ARR/REVIEW/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "periodEntries": [
+    {
+      "periodEntryId": "approved-gap",
+      "label": "Approved gap",
+      "fromYear": "FY 2025-26",
+      "toYear": "FY 2029-30",
+      "amount": -44480.0,
+      "decimals": 0
+    },
+    {
+      "periodEntryId": "capex",
+      "label": "Capitalisation",
+      "fromYear": "FY 2025-26",
+      "toYear": "FY 2029-30",
+      "amount": 30350.0,
+      "decimals": 0
+    },
+    {
+      "periodEntryId": "power-purchase",
+      "label": "Power purchase",
+      "fromYear": "FY 2025-26",
+      "toYear": "FY 2029-30",
+      "amount": 50822.0,
+      "decimals": 0
+    },
+    {
+      "periodEntryId": "revised-gap",
+      "label": "Revised gap",
+      "fromYear": "FY 2025-26",
+      "toYear": "FY 2029-30",
+      "amount": 36000.0,
+      "decimals": 0,
+      "formula": "approved-gap + capex + power-purchase",
+      "signConvention": "DEFICIT_POSITIVE"
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 10.0
+        }
+      ]
+    }
+  ]
+}

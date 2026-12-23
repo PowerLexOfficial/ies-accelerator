@@ -127,7 +127,7 @@ def main():
             ("schemas/MeterData/v0.6/README.md", "Detailed technical specification for the updated MeterData v0.6 dual-representation schemas."),
             ("schemas/MeterDataRequest/v0.6/README.md", "Field definitions and compilation guidelines for MeterDataRequest v0.6."),
             ("schemas/MeterDataRequestCredential/v0.6/README.md", "W3C Verifiable Credential wrapping a MeterDataRequest, enabling secure authorized requests."),
-            ("schemas/ArrFiling/v0.5/README.md", "Detailed schema fields and validation steps for Annual Revenue Requirement filings v0.5.")
+            ("schemas/ArrFiling/v0.6/README.md", "Detailed schema fields and validation steps for Annual Revenue Requirement filings v0.6.")
         ],
         "usecases": [
             ("use-cases/README.md", "Snapshot index of the IES Use Case Guides — each follows the IES Documentation Template."),

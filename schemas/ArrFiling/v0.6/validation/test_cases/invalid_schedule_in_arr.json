@@ -1,0 +1,1143 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "abrc-xxdcl-arr-fy2026-27-schedules",
+  "filingId": "ABRC/ARR/XXDCL/2026-27/SCHEDULES",
+  "filingDate": "2025-12-05",
+  "filingDueDate": "2025-11-30",
+  "filingType": "ANNUAL",
+  "filingComponents": [
+    {
+      "componentType": "ARR",
+      "componentYears": [
+        "FY 2026-27"
+      ]
+    },
+    {
+      "componentType": "TARIFF_PROPOSAL",
+      "componentYears": [
+        "FY 2026-27"
+      ]
+    }
+  ],
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "businessSegment": "COMBINED",
+  "regulations": [
+    {
+      "title": "ABERC (Multi Year Tariff) Regulations, 2024"
+    }
+  ],
+  "supportingDocuments": [
+    {
+      "documentType": "RESOURCE_ADEQUACY_PLAN",
+      "title": "Resource adequacy plan FY 2026-27 to FY 2035-36"
+    }
+  ],
+  "sourceTables": [
+    {
+      "tableId": "Form PP-1",
+      "title": "Power purchase by source"
+    },
+    {
+      "tableId": "Form C-1",
+      "title": "Capital expenditure and work in progress"
+    },
+    {
+      "tableId": "Form C-2",
+      "title": "Fixed assets and depreciation"
+    },
+    {
+      "tableId": "Form L-1",
+      "title": "Loans, interest and equity"
+    },
+    {
+      "tableId": "Form R-3",
+      "title": "Arrears of revenue"
+    },
+    {
+      "tableId": "Tariff schedule",
+      "title": "Proposed tariff schedule"
+    },
+    {
+      "tableId": "Form RPO",
+      "title": "Renewable purchase obligation and performance"
+    }
+  ],
+  "consumerClasses": [
+    {
+      "classId": "domestic",
+      "name": "Domestic",
+      "kind": "CLASS",
+      "tariffCategoryCode": "LT-1"
+    },
+    {
+      "classId": "domestic-0-100",
+      "name": "0 to 100 units",
+      "kind": "CLASS",
+      "parent": "domestic",
+      "qualifier": "0-100 units/month"
+    },
+    {
+      "classId": "domestic-above-100",
+      "name": "Above 100 units",
+      "kind": "CLASS",
+      "parent": "domestic",
+      "qualifier": ">100 units/month"
+    },
+    {
+      "classId": "ht-industry",
+      "name": "HT industry",
+      "kind": "CLASS",
+      "tariffCategoryCode": "HT-1",
+      "voltageLevel": "11 kV"
+    },
+    {
+      "classId": "government",
+      "name": "Government departments and local bodies",
+      "kind": "CLASS"
+    }
+  ],
+  "scheduleRows": [
+    {
+      "rowId": "state-stations",
+      "name": "State generating stations",
+      "kind": "GROUP"
+    },
+    {
+      "rowId": "stn-a",
+      "name": "Station A (thermal)",
+      "kind": "POWER_SOURCE",
+      "parent": "state-stations",
+      "sourceType": "STATE_GENERATOR",
+      "energySource": "COAL",
+      "contractTerm": "LONG_TERM",
+      "approvalReference": "Order dated 12 June 2018 in Petition No. 14/2018"
+    },
+    {
+      "rowId": "stn-b",
+      "name": "Station B (hydro)",
+      "kind": "POWER_SOURCE",
+      "parent": "state-stations",
+      "sourceType": "STATE_GENERATOR",
+      "energySource": "HYDRO",
+      "contractTerm": "LONG_TERM",
+      "approvalReference": "Order dated 12 June 2018 in Petition No. 14/2018"
+    },
+    {
+      "rowId": "central-stations",
+      "name": "Central generating stations",
+      "kind": "GROUP"
+    },
+    {
+      "rowId": "stn-c",
+      "name": "Station C (thermal)",
+      "kind": "POWER_SOURCE",
+      "parent": "central-stations",
+      "sourceType": "CENTRAL_GENERATOR",
+      "energySource": "COAL",
+      "contractTerm": "LONG_TERM"
+    },
+    {
+      "rowId": "stn-n",
+      "name": "Station N (nuclear)",
+      "kind": "POWER_SOURCE",
+      "parent": "central-stations",
+      "sourceType": "CENTRAL_GENERATOR",
+      "energySource": "NUCLEAR",
+      "contractTerm": "LONG_TERM"
+    },
+    {
+      "rowId": "solar-park",
+      "name": "Solar park (bid)",
+      "kind": "POWER_SOURCE",
+      "sourceType": "INDEPENDENT_PRODUCER",
+      "energySource": "SOLAR",
+      "contractTerm": "LONG_TERM",
+      "approvalReference": "Order dated 03 March 2023 in Petition No. 5/2023"
+    },
+    {
+      "rowId": "storage",
+      "name": "Battery energy storage",
+      "kind": "POWER_SOURCE",
+      "sourceType": "INDEPENDENT_PRODUCER",
+      "energySource": "STORAGE",
+      "contractTerm": "LONG_TERM"
+    },
+    {
+      "rowId": "exchange",
+      "name": "Power exchange",
+      "kind": "POWER_SOURCE",
+      "sourceType": "POWER_EXCHANGE",
+      "contractTerm": "SHORT_TERM"
+    },
+    {
+      "rowId": "loss-reduction",
+      "name": "Loss reduction works",
+      "kind": "CAPITAL_SCHEME",
+      "approvalReference": "Capital investment plan order dated 20 January 2026"
+    },
+    {
+      "rowId": "smart-metering",
+      "name": "Smart metering",
+      "kind": "CAPITAL_SCHEME",
+      "approvalReference": "Capital investment plan order dated 20 January 2026"
+    },
+    {
+      "rowId": "system-strengthening-33kv",
+      "name": "System strengthening, 33 kV",
+      "kind": "CAPITAL_SCHEME",
+      "voltageLevel": "33 kV"
+    },
+    {
+      "rowId": "system-strengthening-11kv",
+      "name": "System strengthening, 11 kV and LT",
+      "kind": "CAPITAL_SCHEME",
+      "voltageLevel": "11 kV"
+    },
+    {
+      "rowId": "lines-and-cables",
+      "name": "Lines and cable network",
+      "kind": "ASSET_CLASS"
+    },
+    {
+      "rowId": "meters",
+      "name": "Meters",
+      "kind": "ASSET_CLASS"
+    },
+    {
+      "rowId": "buildings",
+      "name": "Buildings and civil works",
+      "kind": "ASSET_CLASS"
+    },
+    {
+      "rowId": "loan-1",
+      "name": "Term loan 1",
+      "kind": "LOAN",
+      "lender": "Lender One"
+    },
+    {
+      "rowId": "loan-2",
+      "name": "Term loan 2",
+      "kind": "LOAN",
+      "lender": "Lender Two"
+    }
+  ],
+  "directives": [
+    {
+      "directiveId": "Directive 6.2",
+      "directiveText": "Complete metering of all 11 kV feeders and report feeder-wise losses.",
+      "orderReference": "Tariff Order dated 28 March 2025",
+      "complianceStatus": "PARTLY_COMPLIED",
+      "reply": "Meters are installed on 82% of feeders; the rest will be completed by September 2026."
+    },
+    {
+      "directiveId": "Directive 6.5",
+      "directiveText": "File the resource adequacy plan with the next petition.",
+      "orderReference": "Tariff Order dated 28 March 2025",
+      "complianceStatus": "COMPLIED",
+      "reply": "The plan is filed with this petition."
+    }
+  ],
+  "notes": [
+    "Illustrative figures; not taken from any filing."
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2026-27",
+      "yearType": "ENSUING_YEAR",
+      "amountBasis": "PROPOSED",
+      "statedBy": "LICENSEE",
+      "decimals": 0,
+      "lineItems": [
+        {
+          "lineItemId": "energy-purchase",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "Energy purchased",
+          "amount": null,
+          "quantity": {
+            "value": 10000,
+            "unit": "MU"
+          },
+          "breakdown": [
+            {
+              "scheduleRow": "state-stations",
+              "quantity": {
+                "value": 5000,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "central-stations",
+              "quantity": {
+                "value": 3500,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "stn-a",
+              "quantity": {
+                "value": 4000,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "stn-b",
+              "quantity": {
+                "value": 1000,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "stn-c",
+              "quantity": {
+                "value": 3000,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "stn-n",
+              "quantity": {
+                "value": 500,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "solar-park",
+              "quantity": {
+                "value": 1200,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "storage",
+              "quantity": {
+                "value": 100,
+                "unit": "MU"
+              }
+            },
+            {
+              "scheduleRow": "exchange",
+              "quantity": {
+                "value": 200,
+                "unit": "MU"
+              }
+            }
+          ],
+          "sourceTable": "Form PP-1"
+        },
+        {
+          "lineItemId": "power-purchase-fixed-charges",
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Fixed charges",
+          "amount": 1090,
+          "breakdown": [
+            {
+              "scheduleRow": "state-stations",
+              "amount": 610
+            },
+            {
+              "scheduleRow": "central-stations",
+              "amount": 420
+            },
+            {
+              "scheduleRow": "stn-a",
+              "amount": 520
+            },
+            {
+              "scheduleRow": "stn-b",
+              "amount": 90
+            },
+            {
+              "scheduleRow": "stn-c",
+              "amount": 420
+            },
+            {
+              "scheduleRow": "stn-n",
+              "amount": 0
+            },
+            {
+              "scheduleRow": "solar-park",
+              "amount": 0
+            },
+            {
+              "scheduleRow": "storage",
+              "amount": 60
+            },
+            {
+              "scheduleRow": "exchange",
+              "amount": 0
+            }
+          ],
+          "sourceTable": "Form PP-1"
+        },
+        {
+          "lineItemId": "power-purchase-variable-charges",
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Variable charges",
+          "amount": 2859,
+          "breakdown": [
+            {
+              "scheduleRow": "state-stations",
+              "amount": 1200
+            },
+            {
+              "scheduleRow": "central-stations",
+              "amount": 1225
+            },
+            {
+              "scheduleRow": "stn-a",
+              "amount": 1200
+            },
+            {
+              "scheduleRow": "stn-b",
+              "amount": 0
+            },
+            {
+              "scheduleRow": "stn-c",
+              "amount": 1050
+            },
+            {
+              "scheduleRow": "stn-n",
+              "amount": 175
+            },
+            {
+              "scheduleRow": "solar-park",
+              "amount": 324
+            },
+            {
+              "scheduleRow": "storage",
+              "amount": 0
+            },
+            {
+              "scheduleRow": "exchange",
+              "amount": 110
+            }
+          ],
+          "sourceTable": "Form PP-1"
+        },
+        {
+          "lineItemId": "power-purchase-cost",
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Total power purchase cost",
+          "amount": 3949,
+          "concept": "power-purchase-cost",
+          "breakdown": [
+            {
+              "scheduleRow": "state-stations",
+              "amount": 1810
+            },
+            {
+              "scheduleRow": "central-stations",
+              "amount": 1645
+            },
+            {
+              "scheduleRow": "stn-a",
+              "amount": 1720
+            },
+            {
+              "scheduleRow": "stn-b",
+              "amount": 90
+            },
+            {
+              "scheduleRow": "stn-c",
+              "amount": 1470
+            },
+            {
+              "scheduleRow": "stn-n",
+              "amount": 175
+            },
+            {
+              "scheduleRow": "solar-park",
+              "amount": 324
+            },
+            {
+              "scheduleRow": "storage",
+              "amount": 60
+            },
+            {
+              "scheduleRow": "exchange",
+              "amount": 110
+            }
+          ],
+          "sourceTable": "Form PP-1"
+        },
+        {
+          "lineItemId": "power-purchase-variable-cost-per-unit",
+          "category": "QUANTITY",
+          "subCategory": "RATE",
+          "head": "Variable charge per unit",
+          "amount": null,
+          "quantity": {
+            "value": 2.86,
+            "unit": "INR/kWh"
+          },
+          "breakdown": [
+            {
+              "scheduleRow": "stn-a",
+              "quantity": {
+                "value": 3.0,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "stn-b",
+              "quantity": {
+                "value": 0.0,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "stn-c",
+              "quantity": {
+                "value": 3.5,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "stn-n",
+              "quantity": {
+                "value": 3.5,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "solar-park",
+              "quantity": {
+                "value": 2.7,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "storage",
+              "quantity": {
+                "value": 0.0,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "scheduleRow": "exchange",
+              "quantity": {
+                "value": 5.5,
+                "unit": "INR/kWh"
+              }
+            }
+          ],
+          "sourceTable": "Form PP-1"
+        },
+        {
+          "lineItemId": "cwip-opening",
+          "category": "SCHEDULE",
+          "subCategory": "WORK_IN_PROGRESS",
+          "head": "Opening capital work in progress",
+          "amount": 300,
+          "sourceTable": "Form C-1"
+        },
+        {
+          "lineItemId": "capital-expenditure",
+          "category": "SCHEDULE",
+          "subCategory": "CAPITAL_EXPENDITURE",
+          "head": "Capital expenditure during the year",
+          "amount": 800,
+          "breakdown": [
+            {
+              "scheduleRow": "loss-reduction",
+              "amount": 250
+            },
+            {
+              "scheduleRow": "smart-metering",
+              "amount": 300
+            },
+            {
+              "scheduleRow": "system-strengthening-33kv",
+              "amount": 150
+            },
+            {
+              "scheduleRow": "system-strengthening-11kv",
+              "amount": 100
+            }
+          ],
+          "sourceTable": "Form C-1"
+        },
+        {
+          "lineItemId": "cwip-capitalised",
+          "category": "SCHEDULE",
+          "subCategory": "WORK_IN_PROGRESS",
+          "head": "Transferred to fixed assets",
+          "amount": 700,
+          "breakdown": [
+            {
+              "scheduleRow": "loss-reduction",
+              "amount": 200
+            },
+            {
+              "scheduleRow": "smart-metering",
+              "amount": 280
+            },
+            {
+              "scheduleRow": "system-strengthening-33kv",
+              "amount": 120
+            },
+            {
+              "scheduleRow": "system-strengthening-11kv",
+              "amount": 100
+            }
+          ],
+          "sourceTable": "Form C-1"
+        },
+        {
+          "lineItemId": "cwip-closing",
+          "category": "SCHEDULE",
+          "subCategory": "WORK_IN_PROGRESS",
+          "head": "Closing capital work in progress",
+          "amount": 400,
+          "formula": "cwip-opening + capital-expenditure - cwip-capitalised",
+          "sourceTable": "Form C-1"
+        },
+        {
+          "lineItemId": "gfa-opening",
+          "category": "SCHEDULE",
+          "subCategory": "FIXED_ASSETS",
+          "head": "Opening gross fixed assets",
+          "amount": 9000,
+          "breakdown": [
+            {
+              "scheduleRow": "lines-and-cables",
+              "amount": 6500
+            },
+            {
+              "scheduleRow": "meters",
+              "amount": 1500
+            },
+            {
+              "scheduleRow": "buildings",
+              "amount": 1000
+            }
+          ],
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "gfa-additions",
+          "category": "SCHEDULE",
+          "subCategory": "FIXED_ASSETS",
+          "head": "Additions during the year",
+          "amount": 700,
+          "breakdown": [
+            {
+              "scheduleRow": "lines-and-cables",
+              "amount": 400
+            },
+            {
+              "scheduleRow": "meters",
+              "amount": 280
+            },
+            {
+              "scheduleRow": "buildings",
+              "amount": 20
+            }
+          ],
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "gfa-retirements",
+          "category": "SCHEDULE",
+          "subCategory": "FIXED_ASSETS",
+          "head": "Retirements",
+          "amount": 50,
+          "breakdown": [
+            {
+              "scheduleRow": "lines-and-cables",
+              "amount": 10
+            },
+            {
+              "scheduleRow": "meters",
+              "amount": 40
+            },
+            {
+              "scheduleRow": "buildings",
+              "amount": 0
+            }
+          ],
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "gfa-closing",
+          "category": "SCHEDULE",
+          "subCategory": "FIXED_ASSETS",
+          "head": "Closing gross fixed assets",
+          "amount": 9650,
+          "formula": "gfa-opening + gfa-additions - gfa-retirements",
+          "breakdown": [
+            {
+              "scheduleRow": "lines-and-cables",
+              "amount": 6890
+            },
+            {
+              "scheduleRow": "meters",
+              "amount": 1740
+            },
+            {
+              "scheduleRow": "buildings",
+              "amount": 1020
+            }
+          ],
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "capital-grants-and-contributions",
+          "category": "SCHEDULE",
+          "subCategory": "CAPITAL_CONTRIBUTION",
+          "head": "Consumer contribution and grants towards additions",
+          "amount": 210,
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "depreciation",
+          "category": "FIXED",
+          "subCategory": "DEPRECIATION",
+          "head": "Depreciation",
+          "amount": 470,
+          "concept": "depreciation",
+          "breakdown": [
+            {
+              "scheduleRow": "lines-and-cables",
+              "amount": 340
+            },
+            {
+              "scheduleRow": "meters",
+              "amount": 100
+            },
+            {
+              "scheduleRow": "buildings",
+              "amount": 30
+            }
+          ],
+          "sourceTable": "Form C-2"
+        },
+        {
+          "lineItemId": "loan-opening",
+          "category": "SCHEDULE",
+          "subCategory": "LOAN",
+          "head": "Opening balance",
+          "amount": 4000,
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "amount": 2500
+            },
+            {
+              "scheduleRow": "loan-2",
+              "amount": 1500
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "loan-addition",
+          "category": "SCHEDULE",
+          "subCategory": "LOAN",
+          "head": "Addition during the year",
+          "amount": 343,
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "amount": 343
+            },
+            {
+              "scheduleRow": "loan-2",
+              "amount": 0
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "loan-repayment",
+          "category": "SCHEDULE",
+          "subCategory": "LOAN",
+          "head": "Repayment",
+          "amount": 470,
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "amount": 270
+            },
+            {
+              "scheduleRow": "loan-2",
+              "amount": 200
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "loan-closing",
+          "category": "SCHEDULE",
+          "subCategory": "LOAN",
+          "head": "Closing balance",
+          "amount": 3873,
+          "formula": "loan-opening + loan-addition - loan-repayment",
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "amount": 2573
+            },
+            {
+              "scheduleRow": "loan-2",
+              "amount": 1300
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "loan-interest-rate",
+          "category": "QUANTITY",
+          "subCategory": "RATE",
+          "head": "Rate of interest",
+          "amount": null,
+          "quantity": {
+            "value": 9.6,
+            "unit": "%"
+          },
+          "aggregation": "WEIGHTED_AVERAGE",
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "quantity": {
+                "value": 9.4,
+                "unit": "%"
+              }
+            },
+            {
+              "scheduleRow": "loan-2",
+              "quantity": {
+                "value": 10.0,
+                "unit": "%"
+              }
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "interest-finance",
+          "category": "FIXED",
+          "subCategory": "INTEREST",
+          "head": "Interest on loan",
+          "amount": 378,
+          "concept": "interest-on-loans",
+          "breakdown": [
+            {
+              "scheduleRow": "loan-1",
+              "amount": 238
+            },
+            {
+              "scheduleRow": "loan-2",
+              "amount": 140
+            }
+          ],
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "equity-opening",
+          "category": "SCHEDULE",
+          "subCategory": "EQUITY",
+          "head": "Opening equity",
+          "amount": 2700,
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "equity-addition",
+          "category": "SCHEDULE",
+          "subCategory": "EQUITY",
+          "head": "Equity addition",
+          "amount": 147,
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "equity-closing",
+          "category": "SCHEDULE",
+          "subCategory": "EQUITY",
+          "head": "Closing equity",
+          "amount": 2847,
+          "formula": "equity-opening + equity-addition",
+          "sourceTable": "Form L-1"
+        },
+        {
+          "lineItemId": "receivables-opening",
+          "category": "SCHEDULE",
+          "subCategory": "RECEIVABLES",
+          "head": "Opening arrears",
+          "amount": 1500,
+          "aggregation": "PARTIAL",
+          "breakdown": [
+            {
+              "consumerClass": "government",
+              "amount": 620
+            }
+          ],
+          "sourceTable": "Form R-3"
+        },
+        {
+          "lineItemId": "receivables-billed",
+          "category": "SCHEDULE",
+          "subCategory": "RECEIVABLES",
+          "head": "Billed during the year",
+          "amount": 7400,
+          "aggregation": "PARTIAL",
+          "breakdown": [
+            {
+              "consumerClass": "government",
+              "amount": 410
+            }
+          ],
+          "sourceTable": "Form R-3"
+        },
+        {
+          "lineItemId": "receivables-collected",
+          "category": "SCHEDULE",
+          "subCategory": "RECEIVABLES",
+          "head": "Collected during the year",
+          "amount": 7250,
+          "aggregation": "PARTIAL",
+          "breakdown": [
+            {
+              "consumerClass": "government",
+              "amount": 330
+            }
+          ],
+          "sourceTable": "Form R-3"
+        },
+        {
+          "lineItemId": "receivables-closing",
+          "category": "SCHEDULE",
+          "subCategory": "RECEIVABLES",
+          "head": "Closing arrears",
+          "amount": 1650,
+          "aggregation": "PARTIAL",
+          "formula": "receivables-opening + receivables-billed - receivables-collected",
+          "breakdown": [
+            {
+              "consumerClass": "government",
+              "amount": 700
+            }
+          ],
+          "sourceTable": "Form R-3"
+        },
+        {
+          "lineItemId": "tariff-fixed-charge",
+          "category": "QUANTITY",
+          "subCategory": "TARIFF_CHARGE",
+          "head": "Fixed charge",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "chargeType": "FIXED_CHARGE",
+          "breakdown": [
+            {
+              "consumerClass": "domestic-0-100",
+              "quantity": {
+                "value": 40,
+                "unit": "INR/kW/month"
+              }
+            },
+            {
+              "consumerClass": "domestic-above-100",
+              "quantity": {
+                "value": 75,
+                "unit": "INR/kW/month"
+              }
+            }
+          ],
+          "sourceTable": "Tariff schedule"
+        },
+        {
+          "lineItemId": "tariff-demand-charge",
+          "category": "QUANTITY",
+          "subCategory": "TARIFF_CHARGE",
+          "head": "Demand charge",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "chargeType": "DEMAND_CHARGE",
+          "breakdown": [
+            {
+              "consumerClass": "ht-industry",
+              "quantity": {
+                "value": 350,
+                "unit": "INR/kVA/month"
+              }
+            }
+          ],
+          "sourceTable": "Tariff schedule"
+        },
+        {
+          "lineItemId": "tariff-energy-charge",
+          "category": "QUANTITY",
+          "subCategory": "TARIFF_CHARGE",
+          "head": "Energy charge",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "chargeType": "ENERGY_CHARGE",
+          "breakdown": [
+            {
+              "consumerClass": "domestic-0-100",
+              "quantity": {
+                "value": 3.5,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "consumerClass": "domestic-above-100",
+              "quantity": {
+                "value": 5.8,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "consumerClass": "ht-industry",
+              "quantity": {
+                "value": 7.2,
+                "unit": "INR/kWh"
+              }
+            }
+          ],
+          "sourceTable": "Tariff schedule"
+        },
+        {
+          "lineItemId": "tariff-tod-peak-charge",
+          "category": "QUANTITY",
+          "subCategory": "TARIFF_CHARGE",
+          "head": "Time-of-day charge, peak hours",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "chargeType": "TIME_OF_DAY",
+          "timeBands": [
+            {
+              "startTime": "06:00",
+              "endTime": "09:00"
+            },
+            {
+              "startTime": "18:00",
+              "endTime": "22:00"
+            }
+          ],
+          "breakdown": [
+            {
+              "consumerClass": "ht-industry",
+              "quantity": {
+                "value": 1.1,
+                "unit": "INR/kWh"
+              }
+            }
+          ],
+          "sourceTable": "Tariff schedule"
+        },
+        {
+          "lineItemId": "tariff-tod-off-peak-rebate",
+          "category": "QUANTITY",
+          "subCategory": "TARIFF_CHARGE",
+          "head": "Time-of-day rebate, night hours",
+          "amount": null,
+          "amountStatus": "NOT_APPLICABLE",
+          "chargeType": "TIME_OF_DAY",
+          "effect": "DEDUCT",
+          "timeBands": [
+            {
+              "startTime": "22:00",
+              "endTime": "06:00"
+            }
+          ],
+          "breakdown": [
+            {
+              "consumerClass": "ht-industry",
+              "quantity": {
+                "value": 0.75,
+                "unit": "INR/kWh"
+              }
+            }
+          ],
+          "sourceTable": "Tariff schedule"
+        },
+        {
+          "lineItemId": "rpo-obligation",
+          "category": "QUANTITY",
+          "subCategory": "RENEWABLE_PURCHASE_OBLIGATION",
+          "head": "Renewable purchase obligation",
+          "amount": null,
+          "quantity": {
+            "value": 1500,
+            "unit": "MU"
+          },
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "rpo-met",
+          "category": "QUANTITY",
+          "subCategory": "RENEWABLE_PURCHASE_OBLIGATION",
+          "head": "Renewable energy purchased",
+          "amount": null,
+          "quantity": {
+            "value": 1200,
+            "unit": "MU"
+          },
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "rpo-shortfall",
+          "category": "QUANTITY",
+          "subCategory": "RENEWABLE_PURCHASE_OBLIGATION",
+          "head": "Shortfall",
+          "amount": null,
+          "quantity": {
+            "value": 300,
+            "unit": "MU"
+          },
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "rooftop-solar-capacity",
+          "category": "QUANTITY",
+          "subCategory": "DISTRIBUTED_GENERATION",
+          "head": "Rooftop solar connected",
+          "amount": null,
+          "quantity": {
+            "value": 250,
+            "unit": "MW"
+          },
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "saifi",
+          "category": "QUANTITY",
+          "subCategory": "SERVICE_STANDARD",
+          "head": "System average interruption frequency index",
+          "amount": null,
+          "quantity": {
+            "value": 12.4,
+            "unit": "interruptions/consumer"
+          },
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "dsm-programme-cost",
+          "category": "FIXED",
+          "subCategory": "DEMAND_SIDE_MANAGEMENT",
+          "head": "Demand-side management programmes",
+          "amount": 6,
+          "sourceTable": "Form RPO"
+        },
+        {
+          "lineItemId": "net-arr",
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Aggregate revenue requirement",
+          "amount": 5603,
+          "formula": "power-purchase-cost + depreciation + interest-finance + dsm-programme-cost + capital-expenditure"
+        }
+      ]
+    }
+  ]
+}

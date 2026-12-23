@@ -1,0 +1,209 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "ALPHA/ARR/2024-25",
+  "filingId": "ALPHA/ARR/2024-25",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "filingMonth": "2025-11",
+  "relatedFilings": [
+    {
+      "filingReference": "X/1",
+      "relation": "FOLLOWS"
+    }
+  ],
+  "consumerClasses": [
+    {
+      "classId": "north",
+      "name": "North Circle",
+      "kind": "DIVISION"
+    },
+    {
+      "classId": "south",
+      "name": "South Circle",
+      "kind": "DIVISION"
+    }
+  ],
+  "scheduleRows": [
+    {
+      "rowId": "stn-a",
+      "name": "Station A",
+      "kind": "POWER_SOURCE",
+      "decimals": 0
+    },
+    {
+      "rowId": "stn-b",
+      "name": "Station B",
+      "kind": "POWER_SOURCE",
+      "decimals": 0
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "yearType": "ENSUING_YEAR",
+      "amountBasis": "PROPOSED",
+      "statedBy": "LICENSEE",
+      "decimals": 2,
+      "orderReference": "Tariff Order dated 01 July 2025",
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 4.0,
+          "subCategory": "O_AND_M",
+          "componentOf": "om-total",
+          "grossOrNetOfCapitalisation": "GROSS",
+          "sourcePage": "p. 12"
+        },
+        {
+          "lineItemId": "admin-cost",
+          "category": "FIXED",
+          "head": "Admin Cost",
+          "amount": 2.0,
+          "subCategory": "O_AND_M",
+          "componentOf": "om-total",
+          "grossOrNetOfCapitalisation": "GROSS"
+        },
+        {
+          "lineItemId": "om-total",
+          "category": "SUB_TOTAL",
+          "head": "Om Total",
+          "amount": 6.0,
+          "subCategory": "TOTAL",
+          "formula": "employee-cost + admin-cost",
+          "includes": [
+            "Pension and gratuity"
+          ]
+        },
+        {
+          "lineItemId": "pre-vesting-expenses",
+          "category": "FIXED",
+          "head": "Pre Vesting Expenses",
+          "amount": 1.5,
+          "subCategory": "PRE_VESTING",
+          "concept": "pre-vesting-expenses",
+          "orderReference": "Order dated 02 July 2026, para 5.2"
+        },
+        {
+          "lineItemId": "loss-on-retirement-of-assets",
+          "category": "FIXED",
+          "head": "Loss On Retirement Of Assets",
+          "amount": 0.8,
+          "subCategory": "LOSS_ON_RETIREMENT",
+          "concept": "loss-on-retirement-of-assets"
+        },
+        {
+          "lineItemId": "opening-gap",
+          "category": "GAP",
+          "head": "Opening Gap",
+          "amount": 12.5,
+          "subCategory": "REVENUE_GAP",
+          "sameMoneyAs": {
+            "filingReference": "ALPHA/ARR/2024-25",
+            "lineItemId": "closing-gap",
+            "fiscalYear": "FY 2023-24"
+          }
+        },
+        {
+          "lineItemId": "units-sold",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "units-sold",
+          "amount": null,
+          "aggregation": "NONE",
+          "quantity": {
+            "value": 12.5,
+            "unit": "MU"
+          },
+          "breakdown": [
+            {
+              "consumerClass": "north",
+              "quantity": {
+                "value": 12.5,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "south",
+              "quantity": {
+                "value": 20.5,
+                "unit": "MU"
+              }
+            }
+          ]
+        },
+        {
+          "lineItemId": "rate",
+          "category": "QUANTITY",
+          "subCategory": "RATE",
+          "head": "rate",
+          "amount": null,
+          "aggregation": "NONE",
+          "quantity": {
+            "value": 5.2,
+            "unit": "INR/kWh"
+          },
+          "breakdown": [
+            {
+              "consumerClass": "north",
+              "quantity": {
+                "value": 5.2,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "consumerClass": "south",
+              "quantity": {
+                "value": 4.1,
+                "unit": "INR/kWh"
+              }
+            }
+          ]
+        },
+        {
+          "lineItemId": "revenue",
+          "category": "REVENUE",
+          "head": "Revenue",
+          "amount": 14.9,
+          "subCategory": "TARIFF_REVENUE",
+          "breakdown": [
+            {
+              "consumerClass": "north",
+              "amount": 6.5,
+              "calculation": "units-sold * rate * 0.1"
+            },
+            {
+              "consumerClass": "south",
+              "amount": 8.4,
+              "calculation": "units-sold * rate * 0.1"
+            }
+          ],
+          "aggregation": "SUM"
+        },
+        {
+          "lineItemId": "power-purchase",
+          "category": "VARIABLE",
+          "head": "Power Purchase",
+          "amount": 6.4,
+          "subCategory": "POWER_PURCHASE",
+          "breakdown": [
+            {
+              "scheduleRow": "stn-a",
+              "amount": 3
+            },
+            {
+              "scheduleRow": "stn-b",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

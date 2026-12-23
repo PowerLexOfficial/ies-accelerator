@@ -1,0 +1,2790 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "schema": "https://schema.org/",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "deg": "https://schema.nfh.global/deg/EnergyCredential/v2.0/",
+        "ies": "https://india-energy-stack.github.io/ies-accelerator/schemas/ies#",
+        "ArrFiling": {
+            "@id": "ies:ArrFiling",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "@context": {
+                    "@id": "ies:@context",
+                    "@type": "xsd:string"
+                },
+                "objectType": {
+                    "@id": "ies:objectType",
+                    "@type": "xsd:string"
+                },
+                "id": {
+                    "@id": "ies:id",
+                    "@type": "xsd:string"
+                },
+                "filingId": {
+                    "@id": "ies:filingId",
+                    "@type": "xsd:string"
+                },
+                "filingDate": {
+                    "@id": "ies:filingDate",
+                    "@type": "xsd:date"
+                },
+                "filingMonth": {
+                    "@id": "ies:filingMonth",
+                    "@type": "xsd:string"
+                },
+                "filingDueDate": {
+                    "@id": "ies:filingDueDate",
+                    "@type": "xsd:date"
+                },
+                "filingType": {
+                    "@id": "ies:filingType",
+                    "@type": "xsd:string"
+                },
+                "filingComponents": {
+                    "@id": "ies:filingComponents",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "componentType": {
+                            "@id": "ies:componentType",
+                            "@type": "xsd:string"
+                        },
+                        "componentYears": {
+                            "@id": "ies:componentYears",
+                            "@type": "@id",
+                            "@container": "@set"
+                        }
+                    }
+                },
+                "businessSegment": {
+                    "@id": "ies:businessSegment",
+                    "@type": "xsd:string"
+                },
+                "licenseeType": {
+                    "@id": "ies:licenseeType",
+                    "@type": "xsd:string"
+                },
+                "accountsBasis": {
+                    "@id": "ies:accountsBasis",
+                    "@type": "xsd:string"
+                },
+                "commissionCovers": {
+                    "@id": "ies:commissionCovers",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "successorOf": {
+                    "@id": "ies:successorOf",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "licenceArea": {
+                    "@id": "ies:licenceArea",
+                    "@type": "xsd:string"
+                },
+                "consolidatedLicensees": {
+                    "@id": "ies:consolidatedLicensees",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "caseNumbers": {
+                    "@id": "ies:caseNumbers",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "regulations": {
+                    "@id": "ies:regulations",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "title": {
+                            "@id": "ies:title",
+                            "@type": "xsd:string"
+                        },
+                        "appliesToYears": {
+                            "@id": "ies:appliesToYears",
+                            "@type": "@id",
+                            "@container": "@set"
+                        }
+                    }
+                },
+                "norms": {
+                    "@id": "ies:norms",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "normType": {
+                            "@id": "ies:normType",
+                            "@type": "xsd:string"
+                        },
+                        "name": {
+                            "@id": "schema:name",
+                            "@type": "xsd:string"
+                        },
+                        "value": {
+                            "@id": "ies:value",
+                            "@type": "xsd:decimal"
+                        },
+                        "unit": {
+                            "@id": "ies:unit",
+                            "@type": "@id"
+                        },
+                        "printedUnit": {
+                            "@id": "ies:printedUnit",
+                            "@type": "xsd:string"
+                        },
+                        "basis": {
+                            "@id": "ies:basis",
+                            "@type": "xsd:string"
+                        },
+                        "appliesToYears": {
+                            "@id": "ies:appliesToYears",
+                            "@type": "@id",
+                            "@container": "@set"
+                        },
+                        "voltageLevel": {
+                            "@id": "ies:voltageLevel",
+                            "@type": "xsd:string"
+                        },
+                        "assetClass": {
+                            "@id": "ies:assetClass",
+                            "@type": "xsd:string"
+                        },
+                        "regulationClause": {
+                            "@id": "ies:regulationClause",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "orderDate": {
+                    "@id": "ies:orderDate",
+                    "@type": "xsd:date"
+                },
+                "supportingDocuments": {
+                    "@id": "ies:supportingDocuments",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "documentType": {
+                            "@id": "ies:documentType",
+                            "@type": "xsd:string"
+                        },
+                        "title": {
+                            "@id": "ies:title",
+                            "@type": "xsd:string"
+                        },
+                        "url": {
+                            "@id": "ies:url",
+                            "@type": "@id"
+                        },
+                        "sha256": {
+                            "@id": "ies:sha256",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "sourceTables": {
+                    "@id": "ies:sourceTables",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "tableId": {
+                            "@id": "ies:tableId",
+                            "@type": "xsd:string"
+                        },
+                        "title": {
+                            "@id": "ies:title",
+                            "@type": "xsd:string"
+                        },
+                        "sourcePage": {
+                            "@id": "ies:sourcePage",
+                            "@type": "xsd:string"
+                        },
+                        "documentType": {
+                            "@id": "ies:documentType",
+                            "@type": "xsd:string"
+                        },
+                        "signConvention": {
+                            "@id": "ies:signConvention",
+                            "@type": "xsd:string"
+                        },
+                        "printedUnit": {
+                            "@id": "ies:printedUnit",
+                            "@type": "xsd:string"
+                        },
+                        "unitScale": {
+                            "@id": "ies:unitScale",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "relatedFilings": {
+                    "@id": "ies:relatedFilings",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "filingReference": {
+                            "@id": "ies:filingReference",
+                            "@type": "xsd:string"
+                        },
+                        "relation": {
+                            "@id": "ies:relation",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "consumerClasses": {
+                    "@id": "ies:consumerClasses",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "classId": {
+                            "@id": "ies:classId",
+                            "@type": "xsd:string"
+                        },
+                        "name": {
+                            "@id": "schema:name",
+                            "@type": "xsd:string"
+                        },
+                        "kind": {
+                            "@id": "ies:kind",
+                            "@type": "xsd:string"
+                        },
+                        "tariffCategoryCode": {
+                            "@id": "ies:tariffCategoryCode",
+                            "@type": "xsd:string"
+                        },
+                        "voltageLevel": {
+                            "@id": "ies:voltageLevel",
+                            "@type": "xsd:string"
+                        },
+                        "qualifier": {
+                            "@id": "ies:qualifier",
+                            "@type": "xsd:string"
+                        },
+                        "parent": {
+                            "@id": "ies:parent",
+                            "@type": "xsd:string"
+                        },
+                        "aliases": {
+                            "@id": "ies:aliases",
+                            "@type": "@id",
+                            "@container": "@set"
+                        }
+                    }
+                },
+                "scheduleRows": {
+                    "@id": "ies:scheduleRows",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "rowId": {
+                            "@id": "ies:rowId",
+                            "@type": "xsd:string"
+                        },
+                        "name": {
+                            "@id": "schema:name",
+                            "@type": "xsd:string"
+                        },
+                        "kind": {
+                            "@id": "ies:kind",
+                            "@type": "xsd:string"
+                        },
+                        "parent": {
+                            "@id": "ies:parent",
+                            "@type": "xsd:string"
+                        },
+                        "sourceType": {
+                            "@id": "ies:sourceType",
+                            "@type": "xsd:string"
+                        },
+                        "timeBands": {
+                            "@id": "ies:timeBands",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "startTime": {
+                                    "@id": "ies:startTime",
+                                    "@type": "xsd:string"
+                                },
+                                "endTime": {
+                                    "@id": "ies:endTime",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "dispatchStatus": {
+                            "@id": "ies:dispatchStatus",
+                            "@type": "xsd:string"
+                        },
+                        "energySource": {
+                            "@id": "ies:energySource",
+                            "@type": "xsd:string"
+                        },
+                        "contractTerm": {
+                            "@id": "ies:contractTerm",
+                            "@type": "xsd:string"
+                        },
+                        "approvalReference": {
+                            "@id": "ies:approvalReference",
+                            "@type": "xsd:string"
+                        },
+                        "voltageLevel": {
+                            "@id": "ies:voltageLevel",
+                            "@type": "xsd:string"
+                        },
+                        "lender": {
+                            "@id": "ies:lender",
+                            "@type": "xsd:string"
+                        },
+                        "aliases": {
+                            "@id": "ies:aliases",
+                            "@type": "@id",
+                            "@container": "@set"
+                        },
+                        "decimals": {
+                            "@id": "ies:decimals",
+                            "@type": "xsd:integer"
+                        }
+                    }
+                },
+                "periodEntries": {
+                    "@id": "ies:periodEntries",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "periodEntryId": {
+                            "@id": "ies:periodEntryId",
+                            "@type": "xsd:string"
+                        },
+                        "label": {
+                            "@id": "ies:label",
+                            "@type": "xsd:string"
+                        },
+                        "fromYear": {
+                            "@id": "ies:fromYear",
+                            "@type": "xsd:string"
+                        },
+                        "toYear": {
+                            "@id": "ies:toYear",
+                            "@type": "xsd:string"
+                        },
+                        "concept": {
+                            "@id": "ies:concept",
+                            "@type": "xsd:string"
+                        },
+                        "amount": {
+                            "@id": "ies:amount",
+                            "@type": "xsd:string"
+                        },
+                        "amountStatus": {
+                            "@id": "ies:amountStatus",
+                            "@type": "xsd:string"
+                        },
+                        "amountBasis": {
+                            "@id": "ies:amountBasis",
+                            "@type": "xsd:string"
+                        },
+                        "statedBy": {
+                            "@id": "ies:statedBy",
+                            "@type": "xsd:string"
+                        },
+                        "formula": {
+                            "@id": "ies:formula",
+                            "@type": "xsd:string"
+                        },
+                        "signConvention": {
+                            "@id": "ies:signConvention",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        },
+                        "serialNumber": {
+                            "@id": "ies:serialNumber",
+                            "@type": "xsd:string"
+                        },
+                        "decimals": {
+                            "@id": "ies:decimals",
+                            "@type": "xsd:integer"
+                        },
+                        "discrepancy": {
+                            "@id": "ies:discrepancy",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "directives": {
+                    "@id": "ies:directives",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "directiveId": {
+                            "@id": "ies:directiveId",
+                            "@type": "xsd:string"
+                        },
+                        "directiveText": {
+                            "@id": "ies:directiveText",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "complianceStatus": {
+                            "@id": "ies:complianceStatus",
+                            "@type": "xsd:string"
+                        },
+                        "reply": {
+                            "@id": "ies:reply",
+                            "@type": "xsd:string"
+                        },
+                        "commissionRemark": {
+                            "@id": "ies:commissionRemark",
+                            "@type": "xsd:string"
+                        },
+                        "sourcePage": {
+                            "@id": "ies:sourcePage",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "licensee": {
+                    "@id": "ies:licensee",
+                    "@type": "xsd:string"
+                },
+                "licenseeId": {
+                    "@id": "ies:licenseeId",
+                    "@type": "xsd:string"
+                },
+                "licenseeCode": {
+                    "@id": "ies:licenseeCode",
+                    "@type": "xsd:string"
+                },
+                "stateProvince": {
+                    "@id": "ies:stateProvince",
+                    "@type": "xsd:string"
+                },
+                "regulatoryCommission": {
+                    "@id": "ies:regulatoryCommission",
+                    "@type": "xsd:string"
+                },
+                "regulatoryCommissionId": {
+                    "@id": "ies:regulatoryCommissionId",
+                    "@type": "xsd:string"
+                },
+                "controlPeriodStart": {
+                    "@id": "ies:controlPeriodStart",
+                    "@type": "xsd:string"
+                },
+                "controlPeriodEnd": {
+                    "@id": "ies:controlPeriodEnd",
+                    "@type": "xsd:string"
+                },
+                "currency": {
+                    "@id": "ies:currency",
+                    "@type": "xsd:string"
+                },
+                "unitScale": {
+                    "@id": "ies:unitScale",
+                    "@type": "xsd:string"
+                },
+                "status": {
+                    "@id": "ies:status",
+                    "@type": "xsd:string"
+                },
+                "formReference": {
+                    "@id": "ies:formReference",
+                    "@type": "xsd:string"
+                },
+                "notes": {
+                    "@id": "ies:notes",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "fiscalYears": {
+                    "@id": "ies:fiscalYears",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "fiscalYear": {
+                            "@id": "ies:fiscalYear",
+                            "@type": "xsd:string"
+                        },
+                        "yearType": {
+                            "@id": "ies:yearType",
+                            "@type": "xsd:string"
+                        },
+                        "amountBasis": {
+                            "@id": "ies:amountBasis",
+                            "@type": "xsd:string"
+                        },
+                        "statedBy": {
+                            "@id": "ies:statedBy",
+                            "@type": "xsd:string"
+                        },
+                        "assumption": {
+                            "@id": "ies:assumption",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "columnLabel": {
+                            "@id": "ies:columnLabel",
+                            "@type": "xsd:string"
+                        },
+                        "tableColumns": {
+                            "@id": "ies:tableColumns",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "sourceTable": {
+                                    "@id": "ies:sourceTable",
+                                    "@type": "xsd:string"
+                                },
+                                "columnLabel": {
+                                    "@id": "ies:columnLabel",
+                                    "@type": "xsd:string"
+                                },
+                                "decimals": {
+                                    "@id": "ies:decimals",
+                                    "@type": "xsd:integer"
+                                }
+                            }
+                        },
+                        "comparedWith": {
+                            "@id": "ies:comparedWith",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "amountBasis": {
+                                    "@id": "ies:amountBasis",
+                                    "@type": "xsd:string"
+                                },
+                                "statedBy": {
+                                    "@id": "ies:statedBy",
+                                    "@type": "xsd:string"
+                                },
+                                "orderReference": {
+                                    "@id": "ies:orderReference",
+                                    "@type": "xsd:string"
+                                },
+                                "periodStart": {
+                                    "@id": "ies:periodStart",
+                                    "@type": "xsd:date"
+                                },
+                                "periodEnd": {
+                                    "@id": "ies:periodEnd",
+                                    "@type": "xsd:date"
+                                }
+                            }
+                        },
+                        "supersedes": {
+                            "@id": "ies:supersedes",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "amountBasis": {
+                                    "@id": "ies:amountBasis",
+                                    "@type": "xsd:string"
+                                },
+                                "statedBy": {
+                                    "@id": "ies:statedBy",
+                                    "@type": "xsd:string"
+                                },
+                                "orderReference": {
+                                    "@id": "ies:orderReference",
+                                    "@type": "xsd:string"
+                                },
+                                "periodStart": {
+                                    "@id": "ies:periodStart",
+                                    "@type": "xsd:date"
+                                },
+                                "periodEnd": {
+                                    "@id": "ies:periodEnd",
+                                    "@type": "xsd:date"
+                                }
+                            }
+                        },
+                        "periodStart": {
+                            "@id": "ies:periodStart",
+                            "@type": "xsd:date"
+                        },
+                        "periodEnd": {
+                            "@id": "ies:periodEnd",
+                            "@type": "xsd:date"
+                        },
+                        "decimals": {
+                            "@id": "ies:decimals",
+                            "@type": "xsd:integer"
+                        },
+                        "lineItems": {
+                            "@id": "ies:lineItems",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "lineItemId": {
+                                    "@id": "ies:lineItemId",
+                                    "@type": "xsd:string"
+                                },
+                                "serialNumber": {
+                                    "@id": "ies:serialNumber",
+                                    "@type": "xsd:string"
+                                },
+                                "concept": {
+                                    "@id": "ies:concept",
+                                    "@type": "xsd:string"
+                                },
+                                "category": {
+                                    "@id": "ies:category",
+                                    "@type": "xsd:string"
+                                },
+                                "subCategory": {
+                                    "@id": "ies:subCategory",
+                                    "@type": "xsd:string"
+                                },
+                                "head": {
+                                    "@id": "ies:head",
+                                    "@type": "xsd:string"
+                                },
+                                "particulars": {
+                                    "@id": "ies:particulars",
+                                    "@type": "xsd:string"
+                                },
+                                "amount": {
+                                    "@id": "ies:amount",
+                                    "@type": "xsd:string"
+                                },
+                                "effect": {
+                                    "@id": "ies:effect",
+                                    "@type": "xsd:string"
+                                },
+                                "signConvention": {
+                                    "@id": "ies:signConvention",
+                                    "@type": "xsd:string"
+                                },
+                                "amountStatus": {
+                                    "@id": "ies:amountStatus",
+                                    "@type": "xsd:string"
+                                },
+                                "includedIn": {
+                                    "@id": "ies:includedIn",
+                                    "@type": "xsd:string"
+                                },
+                                "includes": {
+                                    "@id": "ies:includes",
+                                    "@type": "@id",
+                                    "@container": "@set"
+                                },
+                                "grossOrNetOfCapitalisation": {
+                                    "@id": "ies:grossOrNetOfCapitalisation",
+                                    "@type": "xsd:string"
+                                },
+                                "orderReference": {
+                                    "@id": "ies:orderReference",
+                                    "@type": "xsd:string"
+                                },
+                                "sameMoneyAs": {
+                                    "@id": "ies:sameMoneyAs",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "filingReference": {
+                                            "@id": "ies:filingReference",
+                                            "@type": "xsd:string"
+                                        },
+                                        "lineItemId": {
+                                            "@id": "ies:lineItemId",
+                                            "@type": "xsd:string"
+                                        },
+                                        "fiscalYear": {
+                                            "@id": "ies:fiscalYear",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "commissionReview": {
+                                    "@id": "ies:commissionReview",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "treatment": {
+                                            "@id": "ies:treatment",
+                                            "@type": "xsd:string"
+                                        },
+                                        "reason": {
+                                            "@id": "ies:reason",
+                                            "@type": "xsd:string"
+                                        },
+                                        "disallowedAmount": {
+                                            "@id": "ies:disallowedAmount",
+                                            "@type": "xsd:decimal"
+                                        },
+                                        "orderReference": {
+                                            "@id": "ies:orderReference",
+                                            "@type": "xsd:string"
+                                        },
+                                        "directiveId": {
+                                            "@id": "ies:directiveId",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "reasoning": {
+                                    "@id": "ies:reasoning",
+                                    "@type": "@id",
+                                    "@container": "@set",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "givenBy": {
+                                            "@id": "ies:givenBy",
+                                            "@type": "xsd:string"
+                                        },
+                                        "kind": {
+                                            "@id": "ies:kind",
+                                            "@type": "xsd:string"
+                                        },
+                                        "reasoningText": {
+                                            "@id": "ies:reasoningText",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourceParagraph": {
+                                            "@id": "ies:sourceParagraph",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourceTable": {
+                                            "@id": "ies:sourceTable",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourcePage": {
+                                            "@id": "ies:sourcePage",
+                                            "@type": "xsd:string"
+                                        },
+                                        "orderReference": {
+                                            "@id": "ies:orderReference",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "quantity": {
+                                    "@id": "ies:quantity",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "value": {
+                                            "@id": "ies:value",
+                                            "@type": "xsd:string"
+                                        },
+                                        "unit": {
+                                            "@id": "ies:unit",
+                                            "@type": "@id"
+                                        },
+                                        "printedUnit": {
+                                            "@id": "ies:printedUnit",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "breakdown": {
+                                    "@id": "ies:breakdown",
+                                    "@type": "@id",
+                                    "@container": "@set",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "consumerClass": {
+                                            "@id": "ies:consumerClass",
+                                            "@type": "xsd:string"
+                                        },
+                                        "scheduleRow": {
+                                            "@id": "ies:scheduleRow",
+                                            "@type": "xsd:string"
+                                        },
+                                        "periodRow": {
+                                            "@id": "ies:periodRow",
+                                            "@type": "xsd:string"
+                                        },
+                                        "amount": {
+                                            "@id": "ies:amount",
+                                            "@type": "xsd:string"
+                                        },
+                                        "quantity": {
+                                            "@id": "ies:quantity",
+                                            "@type": "@id",
+                                            "@context": {
+                                                "@version": 1.1,
+                                                "@protected": true,
+                                                "value": {
+                                                    "@id": "ies:value",
+                                                    "@type": "xsd:string"
+                                                },
+                                                "unit": {
+                                                    "@id": "ies:unit",
+                                                    "@type": "@id"
+                                                },
+                                                "printedUnit": {
+                                                    "@id": "ies:printedUnit",
+                                                    "@type": "xsd:string"
+                                                }
+                                            }
+                                        },
+                                        "effect": {
+                                            "@id": "ies:effect",
+                                            "@type": "xsd:string"
+                                        },
+                                        "amountStatus": {
+                                            "@id": "ies:amountStatus",
+                                            "@type": "xsd:string"
+                                        },
+                                        "serialNumber": {
+                                            "@id": "ies:serialNumber",
+                                            "@type": "xsd:string"
+                                        },
+                                        "printedAs": {
+                                            "@id": "ies:printedAs",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourceTable": {
+                                            "@id": "ies:sourceTable",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourcePage": {
+                                            "@id": "ies:sourcePage",
+                                            "@type": "xsd:string"
+                                        },
+                                        "discrepancy": {
+                                            "@id": "ies:discrepancy",
+                                            "@type": "xsd:string"
+                                        },
+                                        "footnote": {
+                                            "@id": "ies:footnote",
+                                            "@type": "xsd:string"
+                                        },
+                                        "calculation": {
+                                            "@id": "ies:calculation",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "aggregation": {
+                                    "@id": "ies:aggregation",
+                                    "@type": "xsd:string"
+                                },
+                                "chargeType": {
+                                    "@id": "ies:chargeType",
+                                    "@type": "xsd:string"
+                                },
+                                "timeBands": {
+                                    "@id": "ies:timeBands",
+                                    "@type": "@id",
+                                    "@container": "@set",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "startTime": {
+                                            "@id": "ies:startTime",
+                                            "@type": "xsd:string"
+                                        },
+                                        "endTime": {
+                                            "@id": "ies:endTime",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "sourcePage": {
+                                    "@id": "ies:sourcePage",
+                                    "@type": "xsd:string"
+                                },
+                                "sourceTable": {
+                                    "@id": "ies:sourceTable",
+                                    "@type": "xsd:string"
+                                },
+                                "discrepancy": {
+                                    "@id": "ies:discrepancy",
+                                    "@type": "xsd:string"
+                                },
+                                "footnote": {
+                                    "@id": "ies:footnote",
+                                    "@type": "xsd:string"
+                                },
+                                "deviation": {
+                                    "@id": "ies:deviation",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "amount": {
+                                            "@id": "ies:amount",
+                                            "@type": "xsd:string"
+                                        },
+                                        "controllableGainLoss": {
+                                            "@id": "ies:controllableGainLoss",
+                                            "@type": "xsd:string"
+                                        },
+                                        "uncontrollableGainLoss": {
+                                            "@id": "ies:uncontrollableGainLoss",
+                                            "@type": "xsd:string"
+                                        },
+                                        "reason": {
+                                            "@id": "ies:reason",
+                                            "@type": "xsd:string"
+                                        },
+                                        "sourceTable": {
+                                            "@id": "ies:sourceTable",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "controllability": {
+                                    "@id": "ies:controllability",
+                                    "@type": "xsd:string"
+                                },
+                                "shareFraction": {
+                                    "@id": "ies:shareFraction",
+                                    "@type": "xsd:string"
+                                },
+                                "sharedWith": {
+                                    "@id": "ies:sharedWith",
+                                    "@type": "xsd:string"
+                                },
+                                "regulationClause": {
+                                    "@id": "ies:regulationClause",
+                                    "@type": "xsd:string"
+                                },
+                                "formReference": {
+                                    "@id": "ies:formReference",
+                                    "@type": "xsd:string"
+                                },
+                                "componentOf": {
+                                    "@id": "ies:componentOf",
+                                    "@type": "xsd:string"
+                                },
+                                "formula": {
+                                    "@id": "ies:formula",
+                                    "@type": "xsd:string"
+                                },
+                                "calculation": {
+                                    "@id": "ies:calculation",
+                                    "@type": "xsd:string"
+                                },
+                                "quantityBasis": {
+                                    "@id": "ies:quantityBasis",
+                                    "@type": "xsd:string"
+                                },
+                                "energyPoint": {
+                                    "@id": "ies:energyPoint",
+                                    "@type": "xsd:string"
+                                },
+                                "billingBasis": {
+                                    "@id": "ies:billingBasis",
+                                    "@type": "xsd:string"
+                                },
+                                "slabMethod": {
+                                    "@id": "ies:slabMethod",
+                                    "@type": "xsd:string"
+                                },
+                                "validFrom": {
+                                    "@id": "ies:validFrom",
+                                    "@type": "xsd:date"
+                                },
+                                "validTo": {
+                                    "@id": "ies:validTo",
+                                    "@type": "xsd:date"
+                                },
+                                "condition": {
+                                    "@id": "ies:condition",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "metric": {
+                                            "@id": "ies:metric",
+                                            "@type": "xsd:string"
+                                        },
+                                        "operator": {
+                                            "@id": "ies:operator",
+                                            "@type": "xsd:string"
+                                        },
+                                        "threshold": {
+                                            "@id": "ies:threshold",
+                                            "@type": "xsd:decimal"
+                                        },
+                                        "unit": {
+                                            "@id": "ies:unit",
+                                            "@type": "@id"
+                                        }
+                                    }
+                                },
+                                "rateOf": {
+                                    "@id": "ies:rateOf",
+                                    "@type": "xsd:string"
+                                },
+                                "businessSegment": {
+                                    "@id": "ies:businessSegment",
+                                    "@type": "xsd:string"
+                                },
+                                "interSegmentTransfer": {
+                                    "@id": "ies:interSegmentTransfer",
+                                    "@type": "xsd:boolean"
+                                },
+                                "subsidyStatus": {
+                                    "@id": "ies:subsidyStatus",
+                                    "@type": "xsd:string"
+                                },
+                                "paidBy": {
+                                    "@id": "ies:paidBy",
+                                    "@type": "xsd:string"
+                                },
+                                "subsidyScheme": {
+                                    "@id": "ies:subsidyScheme",
+                                    "@type": "xsd:string"
+                                },
+                                "carriedFrom": {
+                                    "@id": "ies:carriedFrom",
+                                    "@type": "xsd:string"
+                                },
+                                "shareOf": {
+                                    "@id": "ies:shareOf",
+                                    "@type": "xsd:string"
+                                },
+                                "pooledAcross": {
+                                    "@id": "ies:pooledAcross",
+                                    "@type": "@id",
+                                    "@container": "@set"
+                                },
+                                "memorandum": {
+                                    "@id": "ies:memorandum",
+                                    "@type": "xsd:boolean"
+                                },
+                                "printedAs": {
+                                    "@id": "ies:printedAs",
+                                    "@type": "xsd:string"
+                                },
+                                "allocatedFromPool": {
+                                    "@id": "ies:allocatedFromPool",
+                                    "@type": "xsd:string"
+                                },
+                                "adjustsYear": {
+                                    "@id": "ies:adjustsYear",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "ArrFiscalYear": {
+            "@id": "ies:ArrFiscalYear",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "fiscalYear": {
+                    "@id": "ies:fiscalYear",
+                    "@type": "xsd:string"
+                },
+                "yearType": {
+                    "@id": "ies:yearType",
+                    "@type": "xsd:string"
+                },
+                "amountBasis": {
+                    "@id": "ies:amountBasis",
+                    "@type": "xsd:string"
+                },
+                "statedBy": {
+                    "@id": "ies:statedBy",
+                    "@type": "xsd:string"
+                },
+                "assumption": {
+                    "@id": "ies:assumption",
+                    "@type": "xsd:string"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "columnLabel": {
+                    "@id": "ies:columnLabel",
+                    "@type": "xsd:string"
+                },
+                "tableColumns": {
+                    "@id": "ies:tableColumns",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        },
+                        "columnLabel": {
+                            "@id": "ies:columnLabel",
+                            "@type": "xsd:string"
+                        },
+                        "decimals": {
+                            "@id": "ies:decimals",
+                            "@type": "xsd:integer"
+                        }
+                    }
+                },
+                "comparedWith": {
+                    "@id": "ies:comparedWith",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "amountBasis": {
+                            "@id": "ies:amountBasis",
+                            "@type": "xsd:string"
+                        },
+                        "statedBy": {
+                            "@id": "ies:statedBy",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "periodStart": {
+                            "@id": "ies:periodStart",
+                            "@type": "xsd:date"
+                        },
+                        "periodEnd": {
+                            "@id": "ies:periodEnd",
+                            "@type": "xsd:date"
+                        }
+                    }
+                },
+                "supersedes": {
+                    "@id": "ies:supersedes",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "amountBasis": {
+                            "@id": "ies:amountBasis",
+                            "@type": "xsd:string"
+                        },
+                        "statedBy": {
+                            "@id": "ies:statedBy",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "periodStart": {
+                            "@id": "ies:periodStart",
+                            "@type": "xsd:date"
+                        },
+                        "periodEnd": {
+                            "@id": "ies:periodEnd",
+                            "@type": "xsd:date"
+                        }
+                    }
+                },
+                "periodStart": {
+                    "@id": "ies:periodStart",
+                    "@type": "xsd:date"
+                },
+                "periodEnd": {
+                    "@id": "ies:periodEnd",
+                    "@type": "xsd:date"
+                },
+                "decimals": {
+                    "@id": "ies:decimals",
+                    "@type": "xsd:integer"
+                },
+                "lineItems": {
+                    "@id": "ies:lineItems",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "lineItemId": {
+                            "@id": "ies:lineItemId",
+                            "@type": "xsd:string"
+                        },
+                        "serialNumber": {
+                            "@id": "ies:serialNumber",
+                            "@type": "xsd:string"
+                        },
+                        "concept": {
+                            "@id": "ies:concept",
+                            "@type": "xsd:string"
+                        },
+                        "category": {
+                            "@id": "ies:category",
+                            "@type": "xsd:string"
+                        },
+                        "subCategory": {
+                            "@id": "ies:subCategory",
+                            "@type": "xsd:string"
+                        },
+                        "head": {
+                            "@id": "ies:head",
+                            "@type": "xsd:string"
+                        },
+                        "particulars": {
+                            "@id": "ies:particulars",
+                            "@type": "xsd:string"
+                        },
+                        "amount": {
+                            "@id": "ies:amount",
+                            "@type": "xsd:string"
+                        },
+                        "effect": {
+                            "@id": "ies:effect",
+                            "@type": "xsd:string"
+                        },
+                        "signConvention": {
+                            "@id": "ies:signConvention",
+                            "@type": "xsd:string"
+                        },
+                        "amountStatus": {
+                            "@id": "ies:amountStatus",
+                            "@type": "xsd:string"
+                        },
+                        "includedIn": {
+                            "@id": "ies:includedIn",
+                            "@type": "xsd:string"
+                        },
+                        "includes": {
+                            "@id": "ies:includes",
+                            "@type": "@id",
+                            "@container": "@set"
+                        },
+                        "grossOrNetOfCapitalisation": {
+                            "@id": "ies:grossOrNetOfCapitalisation",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "sameMoneyAs": {
+                            "@id": "ies:sameMoneyAs",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "filingReference": {
+                                    "@id": "ies:filingReference",
+                                    "@type": "xsd:string"
+                                },
+                                "lineItemId": {
+                                    "@id": "ies:lineItemId",
+                                    "@type": "xsd:string"
+                                },
+                                "fiscalYear": {
+                                    "@id": "ies:fiscalYear",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "commissionReview": {
+                            "@id": "ies:commissionReview",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "treatment": {
+                                    "@id": "ies:treatment",
+                                    "@type": "xsd:string"
+                                },
+                                "reason": {
+                                    "@id": "ies:reason",
+                                    "@type": "xsd:string"
+                                },
+                                "disallowedAmount": {
+                                    "@id": "ies:disallowedAmount",
+                                    "@type": "xsd:decimal"
+                                },
+                                "orderReference": {
+                                    "@id": "ies:orderReference",
+                                    "@type": "xsd:string"
+                                },
+                                "directiveId": {
+                                    "@id": "ies:directiveId",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "reasoning": {
+                            "@id": "ies:reasoning",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "givenBy": {
+                                    "@id": "ies:givenBy",
+                                    "@type": "xsd:string"
+                                },
+                                "kind": {
+                                    "@id": "ies:kind",
+                                    "@type": "xsd:string"
+                                },
+                                "reasoningText": {
+                                    "@id": "ies:reasoningText",
+                                    "@type": "xsd:string"
+                                },
+                                "sourceParagraph": {
+                                    "@id": "ies:sourceParagraph",
+                                    "@type": "xsd:string"
+                                },
+                                "sourceTable": {
+                                    "@id": "ies:sourceTable",
+                                    "@type": "xsd:string"
+                                },
+                                "sourcePage": {
+                                    "@id": "ies:sourcePage",
+                                    "@type": "xsd:string"
+                                },
+                                "orderReference": {
+                                    "@id": "ies:orderReference",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "quantity": {
+                            "@id": "ies:quantity",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "value": {
+                                    "@id": "ies:value",
+                                    "@type": "xsd:string"
+                                },
+                                "unit": {
+                                    "@id": "ies:unit",
+                                    "@type": "@id"
+                                },
+                                "printedUnit": {
+                                    "@id": "ies:printedUnit",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "breakdown": {
+                            "@id": "ies:breakdown",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "consumerClass": {
+                                    "@id": "ies:consumerClass",
+                                    "@type": "xsd:string"
+                                },
+                                "scheduleRow": {
+                                    "@id": "ies:scheduleRow",
+                                    "@type": "xsd:string"
+                                },
+                                "periodRow": {
+                                    "@id": "ies:periodRow",
+                                    "@type": "xsd:string"
+                                },
+                                "amount": {
+                                    "@id": "ies:amount",
+                                    "@type": "xsd:string"
+                                },
+                                "quantity": {
+                                    "@id": "ies:quantity",
+                                    "@type": "@id",
+                                    "@context": {
+                                        "@version": 1.1,
+                                        "@protected": true,
+                                        "value": {
+                                            "@id": "ies:value",
+                                            "@type": "xsd:string"
+                                        },
+                                        "unit": {
+                                            "@id": "ies:unit",
+                                            "@type": "@id"
+                                        },
+                                        "printedUnit": {
+                                            "@id": "ies:printedUnit",
+                                            "@type": "xsd:string"
+                                        }
+                                    }
+                                },
+                                "effect": {
+                                    "@id": "ies:effect",
+                                    "@type": "xsd:string"
+                                },
+                                "amountStatus": {
+                                    "@id": "ies:amountStatus",
+                                    "@type": "xsd:string"
+                                },
+                                "serialNumber": {
+                                    "@id": "ies:serialNumber",
+                                    "@type": "xsd:string"
+                                },
+                                "printedAs": {
+                                    "@id": "ies:printedAs",
+                                    "@type": "xsd:string"
+                                },
+                                "sourceTable": {
+                                    "@id": "ies:sourceTable",
+                                    "@type": "xsd:string"
+                                },
+                                "sourcePage": {
+                                    "@id": "ies:sourcePage",
+                                    "@type": "xsd:string"
+                                },
+                                "discrepancy": {
+                                    "@id": "ies:discrepancy",
+                                    "@type": "xsd:string"
+                                },
+                                "footnote": {
+                                    "@id": "ies:footnote",
+                                    "@type": "xsd:string"
+                                },
+                                "calculation": {
+                                    "@id": "ies:calculation",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "aggregation": {
+                            "@id": "ies:aggregation",
+                            "@type": "xsd:string"
+                        },
+                        "chargeType": {
+                            "@id": "ies:chargeType",
+                            "@type": "xsd:string"
+                        },
+                        "timeBands": {
+                            "@id": "ies:timeBands",
+                            "@type": "@id",
+                            "@container": "@set",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "startTime": {
+                                    "@id": "ies:startTime",
+                                    "@type": "xsd:string"
+                                },
+                                "endTime": {
+                                    "@id": "ies:endTime",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "sourcePage": {
+                            "@id": "ies:sourcePage",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        },
+                        "discrepancy": {
+                            "@id": "ies:discrepancy",
+                            "@type": "xsd:string"
+                        },
+                        "footnote": {
+                            "@id": "ies:footnote",
+                            "@type": "xsd:string"
+                        },
+                        "deviation": {
+                            "@id": "ies:deviation",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "amount": {
+                                    "@id": "ies:amount",
+                                    "@type": "xsd:string"
+                                },
+                                "controllableGainLoss": {
+                                    "@id": "ies:controllableGainLoss",
+                                    "@type": "xsd:string"
+                                },
+                                "uncontrollableGainLoss": {
+                                    "@id": "ies:uncontrollableGainLoss",
+                                    "@type": "xsd:string"
+                                },
+                                "reason": {
+                                    "@id": "ies:reason",
+                                    "@type": "xsd:string"
+                                },
+                                "sourceTable": {
+                                    "@id": "ies:sourceTable",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "controllability": {
+                            "@id": "ies:controllability",
+                            "@type": "xsd:string"
+                        },
+                        "shareFraction": {
+                            "@id": "ies:shareFraction",
+                            "@type": "xsd:string"
+                        },
+                        "sharedWith": {
+                            "@id": "ies:sharedWith",
+                            "@type": "xsd:string"
+                        },
+                        "regulationClause": {
+                            "@id": "ies:regulationClause",
+                            "@type": "xsd:string"
+                        },
+                        "formReference": {
+                            "@id": "ies:formReference",
+                            "@type": "xsd:string"
+                        },
+                        "componentOf": {
+                            "@id": "ies:componentOf",
+                            "@type": "xsd:string"
+                        },
+                        "formula": {
+                            "@id": "ies:formula",
+                            "@type": "xsd:string"
+                        },
+                        "calculation": {
+                            "@id": "ies:calculation",
+                            "@type": "xsd:string"
+                        },
+                        "quantityBasis": {
+                            "@id": "ies:quantityBasis",
+                            "@type": "xsd:string"
+                        },
+                        "energyPoint": {
+                            "@id": "ies:energyPoint",
+                            "@type": "xsd:string"
+                        },
+                        "billingBasis": {
+                            "@id": "ies:billingBasis",
+                            "@type": "xsd:string"
+                        },
+                        "slabMethod": {
+                            "@id": "ies:slabMethod",
+                            "@type": "xsd:string"
+                        },
+                        "validFrom": {
+                            "@id": "ies:validFrom",
+                            "@type": "xsd:date"
+                        },
+                        "validTo": {
+                            "@id": "ies:validTo",
+                            "@type": "xsd:date"
+                        },
+                        "condition": {
+                            "@id": "ies:condition",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "metric": {
+                                    "@id": "ies:metric",
+                                    "@type": "xsd:string"
+                                },
+                                "operator": {
+                                    "@id": "ies:operator",
+                                    "@type": "xsd:string"
+                                },
+                                "threshold": {
+                                    "@id": "ies:threshold",
+                                    "@type": "xsd:decimal"
+                                },
+                                "unit": {
+                                    "@id": "ies:unit",
+                                    "@type": "@id"
+                                }
+                            }
+                        },
+                        "rateOf": {
+                            "@id": "ies:rateOf",
+                            "@type": "xsd:string"
+                        },
+                        "businessSegment": {
+                            "@id": "ies:businessSegment",
+                            "@type": "xsd:string"
+                        },
+                        "interSegmentTransfer": {
+                            "@id": "ies:interSegmentTransfer",
+                            "@type": "xsd:boolean"
+                        },
+                        "subsidyStatus": {
+                            "@id": "ies:subsidyStatus",
+                            "@type": "xsd:string"
+                        },
+                        "paidBy": {
+                            "@id": "ies:paidBy",
+                            "@type": "xsd:string"
+                        },
+                        "subsidyScheme": {
+                            "@id": "ies:subsidyScheme",
+                            "@type": "xsd:string"
+                        },
+                        "carriedFrom": {
+                            "@id": "ies:carriedFrom",
+                            "@type": "xsd:string"
+                        },
+                        "shareOf": {
+                            "@id": "ies:shareOf",
+                            "@type": "xsd:string"
+                        },
+                        "pooledAcross": {
+                            "@id": "ies:pooledAcross",
+                            "@type": "@id",
+                            "@container": "@set"
+                        },
+                        "memorandum": {
+                            "@id": "ies:memorandum",
+                            "@type": "xsd:boolean"
+                        },
+                        "printedAs": {
+                            "@id": "ies:printedAs",
+                            "@type": "xsd:string"
+                        },
+                        "allocatedFromPool": {
+                            "@id": "ies:allocatedFromPool",
+                            "@type": "xsd:string"
+                        },
+                        "adjustsYear": {
+                            "@id": "ies:adjustsYear",
+                            "@type": "xsd:string"
+                        }
+                    }
+                }
+            }
+        },
+        "ArrLineItem": {
+            "@id": "ies:ArrLineItem",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "lineItemId": {
+                    "@id": "ies:lineItemId",
+                    "@type": "xsd:string"
+                },
+                "serialNumber": {
+                    "@id": "ies:serialNumber",
+                    "@type": "xsd:string"
+                },
+                "concept": {
+                    "@id": "ies:concept",
+                    "@type": "xsd:string"
+                },
+                "category": {
+                    "@id": "ies:category",
+                    "@type": "xsd:string"
+                },
+                "subCategory": {
+                    "@id": "ies:subCategory",
+                    "@type": "xsd:string"
+                },
+                "head": {
+                    "@id": "ies:head",
+                    "@type": "xsd:string"
+                },
+                "particulars": {
+                    "@id": "ies:particulars",
+                    "@type": "xsd:string"
+                },
+                "amount": {
+                    "@id": "ies:amount",
+                    "@type": "xsd:string"
+                },
+                "effect": {
+                    "@id": "ies:effect",
+                    "@type": "xsd:string"
+                },
+                "signConvention": {
+                    "@id": "ies:signConvention",
+                    "@type": "xsd:string"
+                },
+                "amountStatus": {
+                    "@id": "ies:amountStatus",
+                    "@type": "xsd:string"
+                },
+                "includedIn": {
+                    "@id": "ies:includedIn",
+                    "@type": "xsd:string"
+                },
+                "includes": {
+                    "@id": "ies:includes",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "grossOrNetOfCapitalisation": {
+                    "@id": "ies:grossOrNetOfCapitalisation",
+                    "@type": "xsd:string"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "sameMoneyAs": {
+                    "@id": "ies:sameMoneyAs",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "filingReference": {
+                            "@id": "ies:filingReference",
+                            "@type": "xsd:string"
+                        },
+                        "lineItemId": {
+                            "@id": "ies:lineItemId",
+                            "@type": "xsd:string"
+                        },
+                        "fiscalYear": {
+                            "@id": "ies:fiscalYear",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "commissionReview": {
+                    "@id": "ies:commissionReview",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "treatment": {
+                            "@id": "ies:treatment",
+                            "@type": "xsd:string"
+                        },
+                        "reason": {
+                            "@id": "ies:reason",
+                            "@type": "xsd:string"
+                        },
+                        "disallowedAmount": {
+                            "@id": "ies:disallowedAmount",
+                            "@type": "xsd:decimal"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        },
+                        "directiveId": {
+                            "@id": "ies:directiveId",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "reasoning": {
+                    "@id": "ies:reasoning",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "givenBy": {
+                            "@id": "ies:givenBy",
+                            "@type": "xsd:string"
+                        },
+                        "kind": {
+                            "@id": "ies:kind",
+                            "@type": "xsd:string"
+                        },
+                        "reasoningText": {
+                            "@id": "ies:reasoningText",
+                            "@type": "xsd:string"
+                        },
+                        "sourceParagraph": {
+                            "@id": "ies:sourceParagraph",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        },
+                        "sourcePage": {
+                            "@id": "ies:sourcePage",
+                            "@type": "xsd:string"
+                        },
+                        "orderReference": {
+                            "@id": "ies:orderReference",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "quantity": {
+                    "@id": "ies:quantity",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "value": {
+                            "@id": "ies:value",
+                            "@type": "xsd:string"
+                        },
+                        "unit": {
+                            "@id": "ies:unit",
+                            "@type": "@id"
+                        },
+                        "printedUnit": {
+                            "@id": "ies:printedUnit",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "breakdown": {
+                    "@id": "ies:breakdown",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "consumerClass": {
+                            "@id": "ies:consumerClass",
+                            "@type": "xsd:string"
+                        },
+                        "scheduleRow": {
+                            "@id": "ies:scheduleRow",
+                            "@type": "xsd:string"
+                        },
+                        "periodRow": {
+                            "@id": "ies:periodRow",
+                            "@type": "xsd:string"
+                        },
+                        "amount": {
+                            "@id": "ies:amount",
+                            "@type": "xsd:string"
+                        },
+                        "quantity": {
+                            "@id": "ies:quantity",
+                            "@type": "@id",
+                            "@context": {
+                                "@version": 1.1,
+                                "@protected": true,
+                                "value": {
+                                    "@id": "ies:value",
+                                    "@type": "xsd:string"
+                                },
+                                "unit": {
+                                    "@id": "ies:unit",
+                                    "@type": "@id"
+                                },
+                                "printedUnit": {
+                                    "@id": "ies:printedUnit",
+                                    "@type": "xsd:string"
+                                }
+                            }
+                        },
+                        "effect": {
+                            "@id": "ies:effect",
+                            "@type": "xsd:string"
+                        },
+                        "amountStatus": {
+                            "@id": "ies:amountStatus",
+                            "@type": "xsd:string"
+                        },
+                        "serialNumber": {
+                            "@id": "ies:serialNumber",
+                            "@type": "xsd:string"
+                        },
+                        "printedAs": {
+                            "@id": "ies:printedAs",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        },
+                        "sourcePage": {
+                            "@id": "ies:sourcePage",
+                            "@type": "xsd:string"
+                        },
+                        "discrepancy": {
+                            "@id": "ies:discrepancy",
+                            "@type": "xsd:string"
+                        },
+                        "footnote": {
+                            "@id": "ies:footnote",
+                            "@type": "xsd:string"
+                        },
+                        "calculation": {
+                            "@id": "ies:calculation",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "aggregation": {
+                    "@id": "ies:aggregation",
+                    "@type": "xsd:string"
+                },
+                "chargeType": {
+                    "@id": "ies:chargeType",
+                    "@type": "xsd:string"
+                },
+                "timeBands": {
+                    "@id": "ies:timeBands",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "startTime": {
+                            "@id": "ies:startTime",
+                            "@type": "xsd:string"
+                        },
+                        "endTime": {
+                            "@id": "ies:endTime",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "sourcePage": {
+                    "@id": "ies:sourcePage",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                },
+                "discrepancy": {
+                    "@id": "ies:discrepancy",
+                    "@type": "xsd:string"
+                },
+                "footnote": {
+                    "@id": "ies:footnote",
+                    "@type": "xsd:string"
+                },
+                "deviation": {
+                    "@id": "ies:deviation",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "amount": {
+                            "@id": "ies:amount",
+                            "@type": "xsd:string"
+                        },
+                        "controllableGainLoss": {
+                            "@id": "ies:controllableGainLoss",
+                            "@type": "xsd:string"
+                        },
+                        "uncontrollableGainLoss": {
+                            "@id": "ies:uncontrollableGainLoss",
+                            "@type": "xsd:string"
+                        },
+                        "reason": {
+                            "@id": "ies:reason",
+                            "@type": "xsd:string"
+                        },
+                        "sourceTable": {
+                            "@id": "ies:sourceTable",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "controllability": {
+                    "@id": "ies:controllability",
+                    "@type": "xsd:string"
+                },
+                "shareFraction": {
+                    "@id": "ies:shareFraction",
+                    "@type": "xsd:string"
+                },
+                "sharedWith": {
+                    "@id": "ies:sharedWith",
+                    "@type": "xsd:string"
+                },
+                "regulationClause": {
+                    "@id": "ies:regulationClause",
+                    "@type": "xsd:string"
+                },
+                "formReference": {
+                    "@id": "ies:formReference",
+                    "@type": "xsd:string"
+                },
+                "componentOf": {
+                    "@id": "ies:componentOf",
+                    "@type": "xsd:string"
+                },
+                "formula": {
+                    "@id": "ies:formula",
+                    "@type": "xsd:string"
+                },
+                "calculation": {
+                    "@id": "ies:calculation",
+                    "@type": "xsd:string"
+                },
+                "quantityBasis": {
+                    "@id": "ies:quantityBasis",
+                    "@type": "xsd:string"
+                },
+                "energyPoint": {
+                    "@id": "ies:energyPoint",
+                    "@type": "xsd:string"
+                },
+                "billingBasis": {
+                    "@id": "ies:billingBasis",
+                    "@type": "xsd:string"
+                },
+                "slabMethod": {
+                    "@id": "ies:slabMethod",
+                    "@type": "xsd:string"
+                },
+                "validFrom": {
+                    "@id": "ies:validFrom",
+                    "@type": "xsd:date"
+                },
+                "validTo": {
+                    "@id": "ies:validTo",
+                    "@type": "xsd:date"
+                },
+                "condition": {
+                    "@id": "ies:condition",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "metric": {
+                            "@id": "ies:metric",
+                            "@type": "xsd:string"
+                        },
+                        "operator": {
+                            "@id": "ies:operator",
+                            "@type": "xsd:string"
+                        },
+                        "threshold": {
+                            "@id": "ies:threshold",
+                            "@type": "xsd:decimal"
+                        },
+                        "unit": {
+                            "@id": "ies:unit",
+                            "@type": "@id"
+                        }
+                    }
+                },
+                "rateOf": {
+                    "@id": "ies:rateOf",
+                    "@type": "xsd:string"
+                },
+                "businessSegment": {
+                    "@id": "ies:businessSegment",
+                    "@type": "xsd:string"
+                },
+                "interSegmentTransfer": {
+                    "@id": "ies:interSegmentTransfer",
+                    "@type": "xsd:boolean"
+                },
+                "subsidyStatus": {
+                    "@id": "ies:subsidyStatus",
+                    "@type": "xsd:string"
+                },
+                "paidBy": {
+                    "@id": "ies:paidBy",
+                    "@type": "xsd:string"
+                },
+                "subsidyScheme": {
+                    "@id": "ies:subsidyScheme",
+                    "@type": "xsd:string"
+                },
+                "carriedFrom": {
+                    "@id": "ies:carriedFrom",
+                    "@type": "xsd:string"
+                },
+                "shareOf": {
+                    "@id": "ies:shareOf",
+                    "@type": "xsd:string"
+                },
+                "pooledAcross": {
+                    "@id": "ies:pooledAcross",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "memorandum": {
+                    "@id": "ies:memorandum",
+                    "@type": "xsd:boolean"
+                },
+                "printedAs": {
+                    "@id": "ies:printedAs",
+                    "@type": "xsd:string"
+                },
+                "allocatedFromPool": {
+                    "@id": "ies:allocatedFromPool",
+                    "@type": "xsd:string"
+                },
+                "adjustsYear": {
+                    "@id": "ies:adjustsYear",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrYearReference": {
+            "@id": "ies:ArrYearReference",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "amountBasis": {
+                    "@id": "ies:amountBasis",
+                    "@type": "xsd:string"
+                },
+                "statedBy": {
+                    "@id": "ies:statedBy",
+                    "@type": "xsd:string"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "periodStart": {
+                    "@id": "ies:periodStart",
+                    "@type": "xsd:date"
+                },
+                "periodEnd": {
+                    "@id": "ies:periodEnd",
+                    "@type": "xsd:date"
+                }
+            }
+        },
+        "ArrDeviation": {
+            "@id": "ies:ArrDeviation",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "amount": {
+                    "@id": "ies:amount",
+                    "@type": "xsd:string"
+                },
+                "controllableGainLoss": {
+                    "@id": "ies:controllableGainLoss",
+                    "@type": "xsd:string"
+                },
+                "uncontrollableGainLoss": {
+                    "@id": "ies:uncontrollableGainLoss",
+                    "@type": "xsd:string"
+                },
+                "reason": {
+                    "@id": "ies:reason",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrConsumerClass": {
+            "@id": "ies:ArrConsumerClass",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "classId": {
+                    "@id": "ies:classId",
+                    "@type": "xsd:string"
+                },
+                "name": {
+                    "@id": "schema:name",
+                    "@type": "xsd:string"
+                },
+                "kind": {
+                    "@id": "ies:kind",
+                    "@type": "xsd:string"
+                },
+                "tariffCategoryCode": {
+                    "@id": "ies:tariffCategoryCode",
+                    "@type": "xsd:string"
+                },
+                "voltageLevel": {
+                    "@id": "ies:voltageLevel",
+                    "@type": "xsd:string"
+                },
+                "qualifier": {
+                    "@id": "ies:qualifier",
+                    "@type": "xsd:string"
+                },
+                "parent": {
+                    "@id": "ies:parent",
+                    "@type": "xsd:string"
+                },
+                "aliases": {
+                    "@id": "ies:aliases",
+                    "@type": "@id",
+                    "@container": "@set"
+                }
+            }
+        },
+        "ArrBreakdownEntry": {
+            "@id": "ies:ArrBreakdownEntry",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "consumerClass": {
+                    "@id": "ies:consumerClass",
+                    "@type": "xsd:string"
+                },
+                "scheduleRow": {
+                    "@id": "ies:scheduleRow",
+                    "@type": "xsd:string"
+                },
+                "periodRow": {
+                    "@id": "ies:periodRow",
+                    "@type": "xsd:string"
+                },
+                "amount": {
+                    "@id": "ies:amount",
+                    "@type": "xsd:string"
+                },
+                "quantity": {
+                    "@id": "ies:quantity",
+                    "@type": "@id",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "value": {
+                            "@id": "ies:value",
+                            "@type": "xsd:string"
+                        },
+                        "unit": {
+                            "@id": "ies:unit",
+                            "@type": "@id"
+                        },
+                        "printedUnit": {
+                            "@id": "ies:printedUnit",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "effect": {
+                    "@id": "ies:effect",
+                    "@type": "xsd:string"
+                },
+                "amountStatus": {
+                    "@id": "ies:amountStatus",
+                    "@type": "xsd:string"
+                },
+                "serialNumber": {
+                    "@id": "ies:serialNumber",
+                    "@type": "xsd:string"
+                },
+                "printedAs": {
+                    "@id": "ies:printedAs",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                },
+                "sourcePage": {
+                    "@id": "ies:sourcePage",
+                    "@type": "xsd:string"
+                },
+                "discrepancy": {
+                    "@id": "ies:discrepancy",
+                    "@type": "xsd:string"
+                },
+                "footnote": {
+                    "@id": "ies:footnote",
+                    "@type": "xsd:string"
+                },
+                "calculation": {
+                    "@id": "ies:calculation",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrFilingComponent": {
+            "@id": "ies:ArrFilingComponent",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "componentType": {
+                    "@id": "ies:componentType",
+                    "@type": "xsd:string"
+                },
+                "componentYears": {
+                    "@id": "ies:componentYears",
+                    "@type": "@id",
+                    "@container": "@set"
+                }
+            }
+        },
+        "ArrPeriodEntry": {
+            "@id": "ies:ArrPeriodEntry",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "periodEntryId": {
+                    "@id": "ies:periodEntryId",
+                    "@type": "xsd:string"
+                },
+                "label": {
+                    "@id": "ies:label",
+                    "@type": "xsd:string"
+                },
+                "fromYear": {
+                    "@id": "ies:fromYear",
+                    "@type": "xsd:string"
+                },
+                "toYear": {
+                    "@id": "ies:toYear",
+                    "@type": "xsd:string"
+                },
+                "concept": {
+                    "@id": "ies:concept",
+                    "@type": "xsd:string"
+                },
+                "amount": {
+                    "@id": "ies:amount",
+                    "@type": "xsd:string"
+                },
+                "amountStatus": {
+                    "@id": "ies:amountStatus",
+                    "@type": "xsd:string"
+                },
+                "amountBasis": {
+                    "@id": "ies:amountBasis",
+                    "@type": "xsd:string"
+                },
+                "statedBy": {
+                    "@id": "ies:statedBy",
+                    "@type": "xsd:string"
+                },
+                "formula": {
+                    "@id": "ies:formula",
+                    "@type": "xsd:string"
+                },
+                "signConvention": {
+                    "@id": "ies:signConvention",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                },
+                "serialNumber": {
+                    "@id": "ies:serialNumber",
+                    "@type": "xsd:string"
+                },
+                "decimals": {
+                    "@id": "ies:decimals",
+                    "@type": "xsd:integer"
+                },
+                "discrepancy": {
+                    "@id": "ies:discrepancy",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrRegulation": {
+            "@id": "ies:ArrRegulation",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "title": {
+                    "@id": "ies:title",
+                    "@type": "xsd:string"
+                },
+                "appliesToYears": {
+                    "@id": "ies:appliesToYears",
+                    "@type": "@id",
+                    "@container": "@set"
+                }
+            }
+        },
+        "ArrNorm": {
+            "@id": "ies:ArrNorm",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "normType": {
+                    "@id": "ies:normType",
+                    "@type": "xsd:string"
+                },
+                "name": {
+                    "@id": "schema:name",
+                    "@type": "xsd:string"
+                },
+                "value": {
+                    "@id": "ies:value",
+                    "@type": "xsd:decimal"
+                },
+                "unit": {
+                    "@id": "ies:unit",
+                    "@type": "@id"
+                },
+                "printedUnit": {
+                    "@id": "ies:printedUnit",
+                    "@type": "xsd:string"
+                },
+                "basis": {
+                    "@id": "ies:basis",
+                    "@type": "xsd:string"
+                },
+                "appliesToYears": {
+                    "@id": "ies:appliesToYears",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "voltageLevel": {
+                    "@id": "ies:voltageLevel",
+                    "@type": "xsd:string"
+                },
+                "assetClass": {
+                    "@id": "ies:assetClass",
+                    "@type": "xsd:string"
+                },
+                "regulationClause": {
+                    "@id": "ies:regulationClause",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrSourceTable": {
+            "@id": "ies:ArrSourceTable",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "tableId": {
+                    "@id": "ies:tableId",
+                    "@type": "xsd:string"
+                },
+                "title": {
+                    "@id": "ies:title",
+                    "@type": "xsd:string"
+                },
+                "sourcePage": {
+                    "@id": "ies:sourcePage",
+                    "@type": "xsd:string"
+                },
+                "documentType": {
+                    "@id": "ies:documentType",
+                    "@type": "xsd:string"
+                },
+                "signConvention": {
+                    "@id": "ies:signConvention",
+                    "@type": "xsd:string"
+                },
+                "printedUnit": {
+                    "@id": "ies:printedUnit",
+                    "@type": "xsd:string"
+                },
+                "unitScale": {
+                    "@id": "ies:unitScale",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrTableColumn": {
+            "@id": "ies:ArrTableColumn",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                },
+                "columnLabel": {
+                    "@id": "ies:columnLabel",
+                    "@type": "xsd:string"
+                },
+                "decimals": {
+                    "@id": "ies:decimals",
+                    "@type": "xsd:integer"
+                }
+            }
+        },
+        "ArrRelatedFiling": {
+            "@id": "ies:ArrRelatedFiling",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "filingReference": {
+                    "@id": "ies:filingReference",
+                    "@type": "xsd:string"
+                },
+                "relation": {
+                    "@id": "ies:relation",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrSupportingDocument": {
+            "@id": "ies:ArrSupportingDocument",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "documentType": {
+                    "@id": "ies:documentType",
+                    "@type": "xsd:string"
+                },
+                "title": {
+                    "@id": "ies:title",
+                    "@type": "xsd:string"
+                },
+                "url": {
+                    "@id": "ies:url",
+                    "@type": "@id"
+                },
+                "sha256": {
+                    "@id": "ies:sha256",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrScheduleRow": {
+            "@id": "ies:ArrScheduleRow",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "rowId": {
+                    "@id": "ies:rowId",
+                    "@type": "xsd:string"
+                },
+                "name": {
+                    "@id": "schema:name",
+                    "@type": "xsd:string"
+                },
+                "kind": {
+                    "@id": "ies:kind",
+                    "@type": "xsd:string"
+                },
+                "parent": {
+                    "@id": "ies:parent",
+                    "@type": "xsd:string"
+                },
+                "sourceType": {
+                    "@id": "ies:sourceType",
+                    "@type": "xsd:string"
+                },
+                "timeBands": {
+                    "@id": "ies:timeBands",
+                    "@type": "@id",
+                    "@container": "@set",
+                    "@context": {
+                        "@version": 1.1,
+                        "@protected": true,
+                        "startTime": {
+                            "@id": "ies:startTime",
+                            "@type": "xsd:string"
+                        },
+                        "endTime": {
+                            "@id": "ies:endTime",
+                            "@type": "xsd:string"
+                        }
+                    }
+                },
+                "dispatchStatus": {
+                    "@id": "ies:dispatchStatus",
+                    "@type": "xsd:string"
+                },
+                "energySource": {
+                    "@id": "ies:energySource",
+                    "@type": "xsd:string"
+                },
+                "contractTerm": {
+                    "@id": "ies:contractTerm",
+                    "@type": "xsd:string"
+                },
+                "approvalReference": {
+                    "@id": "ies:approvalReference",
+                    "@type": "xsd:string"
+                },
+                "voltageLevel": {
+                    "@id": "ies:voltageLevel",
+                    "@type": "xsd:string"
+                },
+                "lender": {
+                    "@id": "ies:lender",
+                    "@type": "xsd:string"
+                },
+                "aliases": {
+                    "@id": "ies:aliases",
+                    "@type": "@id",
+                    "@container": "@set"
+                },
+                "decimals": {
+                    "@id": "ies:decimals",
+                    "@type": "xsd:integer"
+                }
+            }
+        },
+        "ArrTimeBand": {
+            "@id": "ies:ArrTimeBand",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "startTime": {
+                    "@id": "ies:startTime",
+                    "@type": "xsd:string"
+                },
+                "endTime": {
+                    "@id": "ies:endTime",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrDirective": {
+            "@id": "ies:ArrDirective",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "directiveId": {
+                    "@id": "ies:directiveId",
+                    "@type": "xsd:string"
+                },
+                "directiveText": {
+                    "@id": "ies:directiveText",
+                    "@type": "xsd:string"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "complianceStatus": {
+                    "@id": "ies:complianceStatus",
+                    "@type": "xsd:string"
+                },
+                "reply": {
+                    "@id": "ies:reply",
+                    "@type": "xsd:string"
+                },
+                "commissionRemark": {
+                    "@id": "ies:commissionRemark",
+                    "@type": "xsd:string"
+                },
+                "sourcePage": {
+                    "@id": "ies:sourcePage",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrReasoning": {
+            "@id": "ies:ArrReasoning",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "givenBy": {
+                    "@id": "ies:givenBy",
+                    "@type": "xsd:string"
+                },
+                "kind": {
+                    "@id": "ies:kind",
+                    "@type": "xsd:string"
+                },
+                "reasoningText": {
+                    "@id": "ies:reasoningText",
+                    "@type": "xsd:string"
+                },
+                "sourceParagraph": {
+                    "@id": "ies:sourceParagraph",
+                    "@type": "xsd:string"
+                },
+                "sourceTable": {
+                    "@id": "ies:sourceTable",
+                    "@type": "xsd:string"
+                },
+                "sourcePage": {
+                    "@id": "ies:sourcePage",
+                    "@type": "xsd:string"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrCommissionReview": {
+            "@id": "ies:ArrCommissionReview",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "treatment": {
+                    "@id": "ies:treatment",
+                    "@type": "xsd:string"
+                },
+                "reason": {
+                    "@id": "ies:reason",
+                    "@type": "xsd:string"
+                },
+                "disallowedAmount": {
+                    "@id": "ies:disallowedAmount",
+                    "@type": "xsd:decimal"
+                },
+                "orderReference": {
+                    "@id": "ies:orderReference",
+                    "@type": "xsd:string"
+                },
+                "directiveId": {
+                    "@id": "ies:directiveId",
+                    "@type": "xsd:string"
+                }
+            }
+        },
+        "ArrQuantity": {
+            "@id": "ies:ArrQuantity",
+            "@context": {
+                "@version": 1.1,
+                "@protected": true,
+                "value": {
+                    "@id": "ies:value",
+                    "@type": "xsd:string"
+                },
+                "unit": {
+                    "@id": "ies:unit",
+                    "@type": "@id"
+                },
+                "printedUnit": {
+                    "@id": "ies:printedUnit",
+                    "@type": "xsd:string"
+                }
+            }
+        }
+    }
+}

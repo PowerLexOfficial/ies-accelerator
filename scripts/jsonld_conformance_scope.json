@@ -6,6 +6,16 @@
     ],
     "reason": "The committed context has a pre-existing scoped-context expansion defect; contract edits are outside the v0.6 launch freeze."
   },
+  "schemas/ArrFiling/v0.6": {
+    "status": "deferred-fail",
+    "expectedIssues": [
+      "expansion-error:arr_filing_schedules_tariff_directives.json:JsonLdError:jsonld.SyntaxError:invalid scoped context:term=ArrFiling:context-sha256=a848f33a421eeb1bd91ba85e5229da1023cc477d190a5c5258c29d4ab7b104ae:example-sha256=fcacb8e994ae9accc76f8092531a448c5c5fd45dc9f3b9dd4478c353140e9b65",
+      "expansion-error:arr_filing_trueup_claimed_approved.json:JsonLdError:jsonld.SyntaxError:invalid scoped context:term=ArrFiling:context-sha256=a848f33a421eeb1bd91ba85e5229da1023cc477d190a5c5258c29d4ab7b104ae:example-sha256=306f6e2c769619944fac59399d465b5573bb7c351577ab9045520c74721bf069",
+      "expansion-error:arr_filing_trueup_sharing_by_class.json:JsonLdError:jsonld.SyntaxError:invalid scoped context:term=ArrFiling:context-sha256=a848f33a421eeb1bd91ba85e5229da1023cc477d190a5c5258c29d4ab7b104ae:example-sha256=8863522a162347b8a825b89582cd5145b85879c6bff16c07ad60745a438019e3",
+      "expansion-error:arr_filings.json:JsonLdError:jsonld.SyntaxError:invalid scoped context:term=ArrFiling:context-sha256=a848f33a421eeb1bd91ba85e5229da1023cc477d190a5c5258c29d4ab7b104ae:example-sha256=f916a737488df9f838cdcfad79067a085246adc323e6d0d640b655b493a0961f"
+    ],
+    "reason": "As in v0.5, scripts/generate_schema.py writes a term named @context into the ArrFiling scoped context and scoped contexts that redefine protected terms, so every example fails expansion; the fix is a change to the shared generator."
+  },
   "schemas/ElectricityCredential/v1.0": {
     "status": "deferred-fail",
     "expectedIssues": [

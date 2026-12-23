@@ -1,0 +1,351 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "filingId": "ABRC/ARR/XXDCL/TRUE-UP/2024-25",
+  "filingType": "TRUE_UP",
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "businessSegment": "COMBINED",
+  "caseNumbers": [
+    "Case No. 12 of 2025"
+  ],
+  "regulations": [
+    {
+      "title": "ABERC (Multi Year Tariff) Regulations, 2024",
+      "appliesToYears": [
+        "FY 2024-25"
+      ]
+    }
+  ],
+  "orderReference": "Tariff Order dated 28 March 2026",
+  "orderDate": "2026-03-28",
+  "filingComponents": [
+    {
+      "componentType": "TRUE_UP",
+      "componentYears": [
+        "FY 2024-25"
+      ]
+    }
+  ],
+  "sourceTables": [
+    {
+      "tableId": "Table 4.12",
+      "title": "Aggregate Revenue Requirement for FY 2024-25",
+      "sourcePage": "112"
+    },
+    {
+      "tableId": "Table 4.15",
+      "title": "Revenue Gap for FY 2024-25",
+      "sourcePage": "118",
+      "signConvention": "DEFICIT_POSITIVE"
+    },
+    {
+      "tableId": "Table 3.2",
+      "title": "Energy Sales and Losses",
+      "sourcePage": "41"
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2024-25",
+      "yearType": "PREVIOUS_YEAR",
+      "amountBasis": "TRUED_UP",
+      "statedBy": "LICENSEE",
+      "columnLabel": "Claimed in Petition",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": "1",
+          "category": "VARIABLE",
+          "head": "Power Purchase Expenses",
+          "amount": 2510.4,
+          "subCategory": "POWER_PURCHASE",
+          "concept": "power-purchase-cost",
+          "componentOf": "total-revenue-requirement",
+          "sourcePage": "112",
+          "sourceTable": "Table 9.9"
+        },
+        {
+          "lineItemId": "o-and-m",
+          "serialNumber": "2",
+          "category": "FIXED",
+          "head": "O&M Expenses",
+          "amount": 410.25,
+          "subCategory": "O_AND_M",
+          "concept": "o-and-m-expenses",
+          "componentOf": "total-revenue-requirement",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "depreciation",
+          "serialNumber": "3",
+          "category": "FIXED",
+          "head": "Depreciation",
+          "amount": 180.1,
+          "subCategory": "DEPRECIATION",
+          "concept": "depreciation",
+          "componentOf": "total-revenue-requirement",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "bad-debts-written-off",
+          "serialNumber": "4",
+          "category": "FIXED",
+          "head": "Bad Debts Written Off",
+          "amount": null,
+          "subCategory": "BAD_DEBTS",
+          "concept": "bad-debts",
+          "componentOf": "total-revenue-requirement",
+          "amountStatus": "NOT_APPLICABLE",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "total-revenue-requirement",
+          "serialNumber": "5",
+          "category": "SUB_TOTAL",
+          "head": "Total Revenue Requirement",
+          "amount": 3100.75,
+          "subCategory": "TOTAL",
+          "concept": "gross-revenue-requirement",
+          "formula": "power-purchase-cost + o-and-m + depreciation + bad-debts-written-off",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "non-tariff-income",
+          "serialNumber": "6",
+          "category": "INCOME",
+          "head": "Less: Non-Tariff Income",
+          "amount": 35.0,
+          "subCategory": "NON_TARIFF_INCOME",
+          "concept": "non-tariff-income",
+          "effect": "DEDUCT",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "aggregate-arr",
+          "serialNumber": "7",
+          "category": "ARR",
+          "head": "Aggregate Revenue Requirement",
+          "amount": 3065.75,
+          "subCategory": "NET_ARR",
+          "concept": "aggregate-revenue-requirement",
+          "formula": "total-revenue-requirement - non-tariff-income",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "revenue-existing-tariff",
+          "serialNumber": "8",
+          "category": "REVENUE",
+          "head": "Revenue from Sale of Power at Existing Tariff",
+          "amount": 2800.0,
+          "subCategory": "TARIFF_REVENUE",
+          "concept": "revenue-at-existing-tariff",
+          "sourceTable": "Table 4.15"
+        },
+        {
+          "lineItemId": "government-subsidy",
+          "serialNumber": "9",
+          "category": "SUBSIDY",
+          "head": "Tariff Subsidy from State Government",
+          "amount": 150.0,
+          "subCategory": "SUBSIDY",
+          "concept": "government-subsidy",
+          "sourceTable": "Table 4.15"
+        },
+        {
+          "lineItemId": "revenue-gap",
+          "serialNumber": "10",
+          "category": "GAP",
+          "head": "Revenue Gap / (Surplus)",
+          "amount": 115.75,
+          "subCategory": "REVENUE_GAP",
+          "concept": "revenue-gap",
+          "formula": "aggregate-arr - revenue-existing-tariff - government-subsidy",
+          "sourceTable": "Table 4.15",
+          "signConvention": "DEFICIT_POSITIVE"
+        },
+        {
+          "lineItemId": "energy-sales",
+          "serialNumber": "A",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "Energy Sales",
+          "amount": null,
+          "concept": "energy-sales",
+          "quantity": {
+            "value": 4210.5,
+            "unit": "MU"
+          },
+          "sourceTable": "Table 3.2"
+        },
+        {
+          "lineItemId": "distribution-loss",
+          "serialNumber": "B",
+          "category": "QUANTITY",
+          "subCategory": "PERFORMANCE",
+          "head": "Distribution Loss",
+          "amount": null,
+          "concept": "distribution-loss",
+          "quantity": {
+            "value": 12.4,
+            "unit": "%"
+          },
+          "sourceTable": "Table 3.2"
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2024-25",
+      "yearType": "PREVIOUS_YEAR",
+      "amountBasis": "TRUED_UP",
+      "statedBy": "COMMISSION",
+      "columnLabel": "Approved by the Commission",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": "1",
+          "category": "VARIABLE",
+          "head": "Power Purchase Expenses",
+          "amount": 2495.1,
+          "subCategory": "POWER_PURCHASE",
+          "concept": "power-purchase-cost",
+          "componentOf": "total-revenue-requirement",
+          "sourcePage": "112",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "o-and-m",
+          "serialNumber": "2",
+          "category": "FIXED",
+          "head": "O&M Expenses",
+          "amount": 398.6,
+          "subCategory": "O_AND_M",
+          "concept": "o-and-m-expenses",
+          "componentOf": "total-revenue-requirement",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "depreciation",
+          "serialNumber": "3",
+          "category": "FIXED",
+          "head": "Depreciation",
+          "amount": 178.45,
+          "subCategory": "DEPRECIATION",
+          "concept": "depreciation",
+          "componentOf": "total-revenue-requirement",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "bad-debts-written-off",
+          "serialNumber": "4",
+          "category": "FIXED",
+          "head": "Bad Debts Written Off",
+          "amount": null,
+          "subCategory": "BAD_DEBTS",
+          "concept": "bad-debts",
+          "componentOf": "total-revenue-requirement",
+          "amountStatus": "NOT_APPLICABLE",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "total-revenue-requirement",
+          "serialNumber": "5",
+          "category": "SUB_TOTAL",
+          "head": "Total Revenue Requirement",
+          "amount": 3072.15,
+          "subCategory": "TOTAL",
+          "concept": "gross-revenue-requirement",
+          "formula": "power-purchase-cost + o-and-m + depreciation + bad-debts-written-off",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "non-tariff-income",
+          "serialNumber": "6",
+          "category": "INCOME",
+          "head": "Less: Non-Tariff Income",
+          "amount": 35.0,
+          "subCategory": "NON_TARIFF_INCOME",
+          "concept": "non-tariff-income",
+          "effect": "DEDUCT",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "aggregate-arr",
+          "serialNumber": "7",
+          "category": "ARR",
+          "head": "Aggregate Revenue Requirement",
+          "amount": 3037.15,
+          "subCategory": "NET_ARR",
+          "concept": "aggregate-revenue-requirement",
+          "formula": "total-revenue-requirement - non-tariff-income",
+          "sourceTable": "Table 4.12"
+        },
+        {
+          "lineItemId": "revenue-existing-tariff",
+          "serialNumber": "8",
+          "category": "REVENUE",
+          "head": "Revenue from Sale of Power at Existing Tariff",
+          "amount": 2800.0,
+          "subCategory": "TARIFF_REVENUE",
+          "concept": "revenue-at-existing-tariff",
+          "sourceTable": "Table 4.15"
+        },
+        {
+          "lineItemId": "government-subsidy",
+          "serialNumber": "9",
+          "category": "SUBSIDY",
+          "head": "Tariff Subsidy from State Government",
+          "amount": 150.0,
+          "subCategory": "SUBSIDY",
+          "concept": "government-subsidy",
+          "sourceTable": "Table 4.15"
+        },
+        {
+          "lineItemId": "revenue-gap",
+          "serialNumber": "10",
+          "category": "GAP",
+          "head": "Revenue Gap / (Surplus)",
+          "amount": 87.15,
+          "subCategory": "REVENUE_GAP",
+          "concept": "revenue-gap",
+          "formula": "aggregate-arr - revenue-existing-tariff - government-subsidy",
+          "sourceTable": "Table 4.15",
+          "signConvention": "DEFICIT_POSITIVE"
+        },
+        {
+          "lineItemId": "energy-sales",
+          "serialNumber": "A",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "Energy Sales",
+          "amount": null,
+          "concept": "energy-sales",
+          "quantity": {
+            "value": 4210.5,
+            "unit": "MU"
+          },
+          "sourceTable": "Table 3.2"
+        },
+        {
+          "lineItemId": "distribution-loss",
+          "serialNumber": "B",
+          "category": "QUANTITY",
+          "subCategory": "PERFORMANCE",
+          "head": "Distribution Loss",
+          "amount": null,
+          "concept": "distribution-loss",
+          "quantity": {
+            "value": 12.4,
+            "unit": "%"
+          },
+          "sourceTable": "Table 3.2"
+        }
+      ]
+    }
+  ]
+}

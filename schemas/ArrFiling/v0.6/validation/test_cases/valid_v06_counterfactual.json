@@ -1,0 +1,53 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/CF/2025-26",
+  "filingId": "BETA/ARR/CF/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "statedBy": "COMMISSION",
+      "lineItems": [
+        {
+          "lineItemId": "energy-sales",
+          "category": "QUANTITY",
+          "head": "Energy Sales",
+          "amount": null,
+          "subCategory": "ENERGY",
+          "quantity": {
+            "value": 100,
+            "unit": "MU"
+          }
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "COUNTERFACTUAL",
+      "decimals": 2,
+      "columnLabel": "With approved distribution losses",
+      "lineItems": [
+        {
+          "lineItemId": "energy-sales",
+          "category": "QUANTITY",
+          "head": "Energy Sales",
+          "amount": null,
+          "subCategory": "ENERGY",
+          "quantity": {
+            "value": 90,
+            "unit": "MU"
+          }
+        }
+      ],
+      "assumption": "With the approved distribution loss of 1.60 %"
+    }
+  ]
+}

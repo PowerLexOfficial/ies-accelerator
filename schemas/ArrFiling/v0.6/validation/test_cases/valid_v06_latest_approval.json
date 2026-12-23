@@ -1,0 +1,67 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/LATEST/2025-26",
+  "filingId": "BETA/ARR/LATEST/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "PROPOSED",
+      "decimals": 2,
+      "statedBy": "LICENSEE",
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 110.0
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "statedBy": "COMMISSION",
+      "orderReference": "MTR Order",
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "APPROVED",
+      "decimals": 2,
+      "statedBy": "COMMISSION",
+      "orderReference": "Tariff Order",
+      "supersedes": {
+        "amountBasis": "APPROVED",
+        "orderReference": "MTR Order"
+      },
+      "lineItems": [
+        {
+          "lineItemId": "employee-cost",
+          "category": "FIXED",
+          "head": "Employee Cost",
+          "amount": 95.0,
+          "commissionReview": {
+            "treatment": "MODIFIED",
+            "reason": "Allowed at the normative escalation.",
+            "disallowedAmount": 15.0
+          }
+        }
+      ]
+    }
+  ]
+}

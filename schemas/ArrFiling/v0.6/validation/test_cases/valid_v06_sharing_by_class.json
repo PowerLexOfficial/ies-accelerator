@@ -1,0 +1,441 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "filingId": "ABRC/ARR/XXDCL/TRUE-UP/2024-25/SHARING",
+  "filingType": "TRUE_UP",
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "businessSegment": "COMBINED",
+  "regulations": [
+    {
+      "title": "ABERC (Multi Year Tariff) Regulations, 2024"
+    }
+  ],
+  "filingComponents": [
+    {
+      "componentType": "TRUE_UP",
+      "componentYears": [
+        "FY 2024-25"
+      ]
+    }
+  ],
+  "sourceTables": [
+    {
+      "tableId": "Form 13",
+      "title": "Truing-up Summary"
+    },
+    {
+      "tableId": "Table 3",
+      "title": "Revenue (Gap) / Surplus for FY 2024-25"
+    },
+    {
+      "tableId": "Form 10",
+      "title": "Revenue for True-up Year"
+    }
+  ],
+  "consumerClasses": [
+    {
+      "classId": "lt",
+      "name": "Low Voltage Category",
+      "kind": "GROUP",
+      "voltageLevel": "LT"
+    },
+    {
+      "classId": "rgp",
+      "name": "Residential",
+      "kind": "CLASS",
+      "tariffCategoryCode": "RGP",
+      "parent": "lt",
+      "aliases": [
+        "RGP"
+      ]
+    },
+    {
+      "classId": "agri",
+      "name": "Agriculture",
+      "kind": "CLASS",
+      "qualifier": "Metered and unmetered",
+      "parent": "lt"
+    },
+    {
+      "classId": "ht",
+      "name": "HT & EHT Category",
+      "kind": "GROUP",
+      "voltageLevel": "11 kV and above"
+    },
+    {
+      "classId": "ind",
+      "name": "Industrial HT",
+      "kind": "CLASS",
+      "voltageLevel": "11 kV",
+      "parent": "ht"
+    }
+  ],
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2024-25",
+      "yearType": "PREVIOUS_YEAR",
+      "amountBasis": "APPROVED",
+      "statedBy": "COMMISSION",
+      "orderReference": "Tariff Order dated 28 March 2024",
+      "columnLabel": "Approved (a)",
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": 1,
+          "concept": "power-purchase-cost",
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Power Purchase Expenses",
+          "amount": 2400.0,
+          "sourceTable": "Form 13"
+        },
+        {
+          "lineItemId": "o-and-m",
+          "serialNumber": 2,
+          "concept": "o-and-m-expenses",
+          "category": "FIXED",
+          "subCategory": "O_AND_M",
+          "head": "Operation & Maintenance Expenses",
+          "amount": 600.0,
+          "sourceTable": "Form 13"
+        },
+        {
+          "lineItemId": "depreciation",
+          "serialNumber": 3,
+          "concept": "depreciation",
+          "category": "FIXED",
+          "subCategory": "DEPRECIATION",
+          "head": "Depreciation",
+          "amount": 150.0,
+          "sourceTable": "Form 13",
+          "controllability": "UNCONTROLLABLE",
+          "regulationClause": "Regulation 23"
+        },
+        {
+          "lineItemId": "aggregate-arr",
+          "serialNumber": 4,
+          "concept": "aggregate-revenue-requirement",
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Aggregate Revenue Requirement",
+          "amount": 3150.0,
+          "sourceTable": "Form 13",
+          "formula": "power-purchase-cost + o-and-m + depreciation"
+        },
+        {
+          "lineItemId": "energy-sales",
+          "concept": "energy-sales",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "Sales in MU",
+          "amount": null,
+          "quantity": {
+            "value": 10000,
+            "unit": "MU"
+          },
+          "breakdown": [
+            {
+              "consumerClass": "lt",
+              "quantity": {
+                "value": 6000,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "rgp",
+              "quantity": {
+                "value": 4000,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "agri",
+              "quantity": {
+                "value": 2000,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "ht",
+              "quantity": {
+                "value": 4000,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "ind",
+              "quantity": {
+                "value": 4000,
+                "unit": "MU"
+              }
+            }
+          ],
+          "sourceTable": "Form 10"
+        },
+        {
+          "lineItemId": "revenue-sale-of-electricity",
+          "concept": "revenue-realised",
+          "category": "REVENUE",
+          "subCategory": "TARIFF_REVENUE",
+          "head": "Total Revenue",
+          "amount": 3100.0,
+          "breakdown": [
+            {
+              "consumerClass": "rgp",
+              "amount": 1800.0
+            },
+            {
+              "consumerClass": "agri",
+              "amount": 300.0
+            },
+            {
+              "consumerClass": "ind",
+              "amount": 1000.0
+            }
+          ],
+          "sourceTable": "Form 10"
+        }
+      ]
+    },
+    {
+      "fiscalYear": "FY 2024-25",
+      "yearType": "PREVIOUS_YEAR",
+      "amountBasis": "TRUED_UP",
+      "statedBy": "LICENSEE",
+      "columnLabel": "Actual (b)",
+      "comparedWith": {
+        "amountBasis": "APPROVED",
+        "orderReference": "Tariff Order dated 28 March 2024"
+      },
+      "decimals": 2,
+      "lineItems": [
+        {
+          "lineItemId": "power-purchase-cost",
+          "serialNumber": 1,
+          "concept": "power-purchase-cost",
+          "category": "VARIABLE",
+          "subCategory": "POWER_PURCHASE",
+          "head": "Power Purchase Expenses",
+          "amount": 2350.0,
+          "sourceTable": "Form 13",
+          "deviation": {
+            "amount": 50.0,
+            "controllableGainLoss": -20.0,
+            "uncontrollableGainLoss": 70.0,
+            "reason": "Distribution loss above the trajectory; lower purchase rates"
+          }
+        },
+        {
+          "lineItemId": "o-and-m",
+          "serialNumber": 2,
+          "concept": "o-and-m-expenses",
+          "category": "FIXED",
+          "subCategory": "O_AND_M",
+          "head": "Operation & Maintenance Expenses",
+          "amount": 620.0,
+          "sourceTable": "Form 13",
+          "deviation": {
+            "amount": -20.0,
+            "controllableGainLoss": -20.0,
+            "uncontrollableGainLoss": 0.0
+          }
+        },
+        {
+          "lineItemId": "depreciation",
+          "serialNumber": 3,
+          "concept": "depreciation",
+          "category": "FIXED",
+          "subCategory": "DEPRECIATION",
+          "head": "Depreciation",
+          "amount": 160.0,
+          "sourceTable": "Form 13",
+          "deviation": {
+            "amount": -10.0,
+            "controllableGainLoss": 0.0,
+            "uncontrollableGainLoss": -10.0
+          },
+          "controllability": "UNCONTROLLABLE",
+          "regulationClause": "Regulation 23"
+        },
+        {
+          "lineItemId": "aggregate-arr",
+          "serialNumber": 4,
+          "concept": "aggregate-revenue-requirement",
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Aggregate Revenue Requirement",
+          "amount": 3130.0,
+          "sourceTable": "Form 13",
+          "formula": "power-purchase-cost + o-and-m + depreciation",
+          "deviation": {
+            "amount": 20.0,
+            "controllableGainLoss": -40.0,
+            "uncontrollableGainLoss": 60.0
+          }
+        },
+        {
+          "lineItemId": "arr-as-approved",
+          "serialNumber": 1,
+          "category": "ARR",
+          "subCategory": "TOTAL",
+          "head": "Aggregate Revenue Requirement originally approved",
+          "amount": 3150.0,
+          "sourceTable": "Table 3"
+        },
+        {
+          "lineItemId": "uncontrollable-gain-loss-passed",
+          "serialNumber": 2,
+          "concept": "gain-loss-sharing",
+          "category": "ADJUSTMENT",
+          "subCategory": "GAIN_LOSS_SHARING",
+          "head": "Less: Gain / (Loss) on account of Uncontrollable factor to be passed on to Consumer",
+          "amount": 60.0,
+          "sourceTable": "Table 3",
+          "controllability": "UNCONTROLLABLE",
+          "shareFraction": "1/1",
+          "sharedWith": "CONSUMERS",
+          "regulationClause": "Regulation 23"
+        },
+        {
+          "lineItemId": "controllable-gain-loss-passed",
+          "serialNumber": 3,
+          "concept": "gain-loss-sharing",
+          "category": "ADJUSTMENT",
+          "subCategory": "GAIN_LOSS_SHARING",
+          "head": "Less: Gain / (Loss) on account of Controllable factor to be passed on to Consumer (1/3rd of Total Gain / Loss)",
+          "amount": -13.33,
+          "sourceTable": "Table 3",
+          "controllability": "CONTROLLABLE",
+          "shareFraction": "1/3",
+          "sharedWith": "CONSUMERS",
+          "regulationClause": "Regulation 24.2"
+        },
+        {
+          "lineItemId": "revised-arr",
+          "serialNumber": 4,
+          "category": "ARR",
+          "subCategory": "NET_ARR",
+          "head": "Revised ARR",
+          "amount": 3103.33,
+          "sourceTable": "Table 3",
+          "formula": "arr-as-approved - uncontrollable-gain-loss-passed - controllable-gain-loss-passed"
+        },
+        {
+          "lineItemId": "energy-sales",
+          "concept": "energy-sales",
+          "category": "QUANTITY",
+          "subCategory": "ENERGY",
+          "head": "Sales in MU",
+          "amount": null,
+          "quantity": {
+            "value": 9800,
+            "unit": "MU"
+          },
+          "breakdown": [
+            {
+              "consumerClass": "lt",
+              "quantity": {
+                "value": 5900,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "rgp",
+              "quantity": {
+                "value": 3950,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "agri",
+              "quantity": {
+                "value": 1950,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "ht",
+              "quantity": {
+                "value": 3900,
+                "unit": "MU"
+              }
+            },
+            {
+              "consumerClass": "ind",
+              "quantity": {
+                "value": 3900,
+                "unit": "MU"
+              }
+            }
+          ],
+          "sourceTable": "Form 10"
+        },
+        {
+          "lineItemId": "revenue-sale-of-electricity",
+          "concept": "revenue-realised",
+          "category": "REVENUE",
+          "subCategory": "TARIFF_REVENUE",
+          "head": "Total Revenue",
+          "amount": 3050.0,
+          "breakdown": [
+            {
+              "consumerClass": "rgp",
+              "amount": 1790.0
+            },
+            {
+              "consumerClass": "agri",
+              "amount": 290.0
+            },
+            {
+              "consumerClass": "ind",
+              "amount": 970.0
+            }
+          ],
+          "sourceTable": "Form 10"
+        },
+        {
+          "lineItemId": "average-billing-rate",
+          "concept": "average-billing-rate",
+          "category": "QUANTITY",
+          "subCategory": "RATE",
+          "head": "Average Billing Rate",
+          "amount": null,
+          "quantity": {
+            "value": 3.11,
+            "unit": "INR/kWh"
+          },
+          "aggregation": "WEIGHTED_AVERAGE",
+          "breakdown": [
+            {
+              "consumerClass": "rgp",
+              "quantity": {
+                "value": 4.53,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "consumerClass": "agri",
+              "quantity": {
+                "value": 1.49,
+                "unit": "INR/kWh"
+              }
+            },
+            {
+              "consumerClass": "ind",
+              "quantity": {
+                "value": 2.49,
+                "unit": "INR/kWh"
+              }
+            }
+          ],
+          "sourceTable": "Form 10"
+        }
+      ]
+    }
+  ]
+}

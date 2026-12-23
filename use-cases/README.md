@@ -23,7 +23,7 @@ These guides are still being finalised and may change.
 
 | Use case | Issuer / Provider | Audience | Schema |
 |---|---|---|---|
-| **[DISCOM Regulatory Filing](../draft/use-cases/discom-regulatory-filing/README.md)** | DISCOM | SERC | [ArrFiling v0.5](https://india-energy-stack.gitbook.io/docs/schemas/arrfiling/v0.5) |
+| **[DISCOM Regulatory Filing](../draft/use-cases/discom-regulatory-filing/README.md)** | DISCOM | SERC | [ArrFiling v0.6](../schemas/ArrFiling/v0.6/README.md) |
 | **[Policy as Code](../draft/use-cases/tariff-intelligence/README.md)** | SERC | DISCOMs, applications | (tariff schema — in progress) |
 
 ## In progress

@@ -1,0 +1,864 @@
+{
+  "@comment": "Controlled concepts for ArrLineItem.concept, ArrFiling v0.6. One meaning per id. category and subCategory are the expected classification of a plain line of this concept; a subtotal of the same concept may use SUB_TOTAL. unitDimension, on a QUANTITY concept, is the dimension its unit must have (units.json).",
+  "version": "0.6",
+  "concepts": [
+    {
+      "id": "power-purchase-cost",
+      "label": "Power purchase cost",
+      "category": "VARIABLE",
+      "subCategory": "POWER_PURCHASE",
+      "definition": "Cost of power bought for supply, including own generation transferred at cost."
+    },
+    {
+      "id": "transmission-charges",
+      "label": "Transmission charges",
+      "category": "FIXED",
+      "subCategory": "NETWORK_COST",
+      "definition": "Inter-State and intra-State transmission charges paid by the licensee."
+    },
+    {
+      "id": "load-despatch-charges",
+      "label": "Load despatch charges",
+      "category": "FIXED",
+      "subCategory": "NETWORK_COST",
+      "definition": "Fees and charges of the State, Regional or National Load Despatch Centre."
+    },
+    {
+      "id": "o-and-m-expenses",
+      "label": "Operation and maintenance expenses",
+      "category": "FIXED",
+      "subCategory": "O_AND_M",
+      "definition": "Employee, administration and general, and repair and maintenance expenses taken together."
+    },
+    {
+      "id": "employee-expenses",
+      "label": "Employee expenses",
+      "category": "FIXED",
+      "subCategory": "O_AND_M",
+      "definition": "Salaries, wages and terminal benefits of employees."
+    },
+    {
+      "id": "admin-general-expenses",
+      "label": "Administration and general expenses",
+      "category": "FIXED",
+      "subCategory": "O_AND_M",
+      "definition": "Administration and general expenses."
+    },
+    {
+      "id": "repair-maintenance-expenses",
+      "label": "Repair and maintenance expenses",
+      "category": "FIXED",
+      "subCategory": "O_AND_M",
+      "definition": "Repair and maintenance of assets."
+    },
+    {
+      "id": "expenses-capitalised",
+      "label": "Expenses capitalised",
+      "category": "FIXED",
+      "subCategory": "CAPITALISATION",
+      "definition": "Employee, administration or interest cost capitalised and therefore removed from revenue expenses."
+    },
+    {
+      "id": "depreciation",
+      "label": "Depreciation",
+      "category": "FIXED",
+      "subCategory": "DEPRECIATION",
+      "definition": "Depreciation on the asset base allowed by the regulation."
+    },
+    {
+      "id": "interest-on-loans",
+      "label": "Interest on loans",
+      "category": "FIXED",
+      "subCategory": "INTEREST",
+      "definition": "Interest and finance charges on long-term loans alone (normative loan), before working capital and security-deposit interest; the all-kinds total is interest-and-finance-charges."
+    },
+    {
+      "id": "interest-on-working-capital",
+      "label": "Interest on working capital",
+      "category": "FIXED",
+      "subCategory": "INTEREST",
+      "definition": "Interest on working capital, normative or actual."
+    },
+    {
+      "id": "interest-on-security-deposits",
+      "label": "Interest on consumer security deposits",
+      "category": "FIXED",
+      "subCategory": "INTEREST",
+      "definition": "Interest paid to consumers on security deposits."
+    },
+    {
+      "id": "return-on-equity",
+      "label": "Return on equity",
+      "category": "FIXED",
+      "subCategory": "RETURN_ON_EQUITY",
+      "definition": "Return allowed on the equity base."
+    },
+    {
+      "id": "return-on-capital-employed",
+      "label": "Return on capital employed",
+      "category": "FIXED",
+      "subCategory": "RETURN_ON_CAPITAL",
+      "definition": "Return allowed on a regulated rate base or capital employed, at a weighted cost of capital."
+    },
+    {
+      "id": "income-tax",
+      "label": "Income tax",
+      "category": "FIXED",
+      "subCategory": "TAX",
+      "definition": "Income tax allowed as part of the revenue requirement."
+    },
+    {
+      "id": "bad-debts",
+      "label": "Bad and doubtful debts",
+      "category": "FIXED",
+      "subCategory": "BAD_DEBTS",
+      "definition": "Provision for bad and doubtful debts, the ARR head; the bad debts actually written off in the year are a working row under it."
+    },
+    {
+      "id": "contingency-reserve",
+      "label": "Contingency reserve",
+      "category": "FIXED",
+      "subCategory": "CONTINGENCY_RESERVE",
+      "definition": "Appropriation to the contingency reserve."
+    },
+    {
+      "id": "fees-and-levies",
+      "label": "Fees and statutory levies",
+      "category": "FIXED",
+      "subCategory": "FEES_AND_LEVIES",
+      "definition": "Licence fee, petition fee and other statutory levies."
+    },
+    {
+      "id": "other-expenses",
+      "label": "Other expenses",
+      "category": "FIXED",
+      "subCategory": "OTHER",
+      "definition": "Expenses the form does not put under a named head."
+    },
+    {
+      "id": "non-tariff-income",
+      "label": "Non-tariff income",
+      "category": "INCOME",
+      "subCategory": "NON_TARIFF_INCOME",
+      "definition": "Income other than from tariff, deducted from the revenue requirement."
+    },
+    {
+      "id": "other-business-income",
+      "label": "Income from other business",
+      "category": "INCOME",
+      "subCategory": "REVENUE_CREDIT",
+      "definition": "Share of income from other business of the licensee, deducted from the revenue requirement."
+    },
+    {
+      "id": "open-access-income",
+      "label": "Income from open access and wheeling",
+      "category": "INCOME",
+      "subCategory": "REVENUE_CREDIT",
+      "definition": "Wheeling charges, additional surcharge and other charges received from open access users, credited against the revenue requirement."
+    },
+    {
+      "id": "cross-subsidy-surcharge",
+      "label": "Cross-subsidy surcharge",
+      "category": "INCOME",
+      "subCategory": "CROSS_SUBSIDY_SURCHARGE",
+      "definition": "Cross-subsidy surcharge received from open access consumers."
+    },
+    {
+      "id": "true-up-adjustment",
+      "label": "True-up adjustment",
+      "category": "ADJUSTMENT",
+      "subCategory": "PRIOR_PERIOD",
+      "definition": "Gap or surplus of an earlier year brought into the revenue requirement of this year, including the pass-through of a true-up of a single cost (for example intra-State transmission charges) and past-period gaps allowed by an earlier order."
+    },
+    {
+      "id": "fuel-power-purchase-adjustment",
+      "label": "Fuel and power purchase adjustment",
+      "category": "ADJUSTMENT",
+      "subCategory": "OTHER",
+      "definition": "Fuel and power purchase cost adjustment passed through outside the base tariff."
+    },
+    {
+      "id": "carrying-cost",
+      "label": "Carrying cost",
+      "category": "ADJUSTMENT",
+      "subCategory": "CARRYING_COST",
+      "definition": "Carrying or holding cost on a revenue gap or regulatory asset, including holding cost added because recovery of a gap is deferred."
+    },
+    {
+      "id": "regulatory-asset-recovery",
+      "label": "Regulatory asset recovery",
+      "category": "ADJUSTMENT",
+      "subCategory": "REGULATORY_ASSET",
+      "definition": "Amortisation or recovery of a regulatory asset through the revenue requirement."
+    },
+    {
+      "id": "incentive-or-penalty",
+      "label": "Incentive or penalty",
+      "category": "ADJUSTMENT",
+      "subCategory": "OTHER",
+      "definition": "Incentive, penalty or sharing of gains and losses against norms."
+    },
+    {
+      "id": "gain-loss-sharing",
+      "label": "Gain or loss shared in true-up",
+      "category": "ADJUSTMENT",
+      "subCategory": "GAIN_LOSS_SHARING",
+      "definition": "Gain or (loss) on controllable or uncontrollable factors found in a true-up, or the part of it passed to consumers, kept by the licensee or put to a reserve under the sharing rule of the regulation. The row's controllability, shareFraction and sharedWith say which."
+    },
+    {
+      "id": "disallowance",
+      "label": "Disallowance",
+      "category": "ADJUSTMENT",
+      "subCategory": "OTHER",
+      "definition": "Amount disallowed by the Commission, shown as its own row."
+    },
+    {
+      "id": "gross-revenue-requirement",
+      "label": "Gross revenue requirement",
+      "category": "SUB_TOTAL",
+      "subCategory": "TOTAL",
+      "definition": "Total of costs and return before deducting income."
+    },
+    {
+      "id": "aggregate-revenue-requirement",
+      "label": "Aggregate revenue requirement",
+      "category": "ARR",
+      "subCategory": "NET_ARR",
+      "definition": "Revenue requirement to be recovered through tariff, after deducting non-tariff and other income."
+    },
+    {
+      "id": "revenue-at-existing-tariff",
+      "label": "Revenue at existing tariff",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Revenue from sale of power at the tariff in force."
+    },
+    {
+      "id": "revenue-at-proposed-tariff",
+      "label": "Revenue at proposed tariff",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Revenue from sale of power at the tariff proposed or approved for the year."
+    },
+    {
+      "id": "government-subsidy",
+      "label": "Government subsidy",
+      "category": "SUBSIDY",
+      "subCategory": "SUBSIDY",
+      "definition": "Subsidy or grant from the State Government set against the revenue requirement or the gap."
+    },
+    {
+      "id": "revenue-gap",
+      "label": "Revenue gap for the year",
+      "category": "GAP",
+      "subCategory": "REVENUE_GAP",
+      "definition": "Revenue requirement less revenue and subsidy for the year. The sign is as printed; the row's signConvention says what a positive amount means."
+    },
+    {
+      "id": "opening-revenue-gap",
+      "label": "Opening revenue gap",
+      "category": "GAP",
+      "subCategory": "REVENUE_GAP",
+      "definition": "Cumulative gap or surplus brought forward from earlier years."
+    },
+    {
+      "id": "closing-revenue-gap",
+      "label": "Closing revenue gap",
+      "category": "GAP",
+      "subCategory": "REVENUE_GAP",
+      "definition": "Cumulative gap or surplus carried forward, after the gap for the year and carrying cost."
+    },
+    {
+      "id": "energy-sales",
+      "label": "Energy sales",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy sold to consumers.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-input",
+      "label": "Energy input",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy required or purchased at the licensee's periphery.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "distribution-loss",
+      "label": "Distribution loss",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "Distribution loss as a share of energy input.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "atc-loss",
+      "label": "Aggregate technical and commercial loss",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "AT&C loss as a share of energy input.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "collection-efficiency",
+      "label": "Collection efficiency",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "Revenue collected as a share of revenue billed.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "average-cost-of-supply",
+      "label": "Average cost of supply",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Revenue requirement per unit of energy sold.",
+      "unitDimension": "energy-rate"
+    },
+    {
+      "id": "cost-of-capital-rate",
+      "label": "Cost of capital rate",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Rate of return, interest or weighted cost of capital used in the filing.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "other-income-consumer-related",
+      "label": "Other income: consumer-related",
+      "category": "INCOME",
+      "subCategory": "NON_TARIFF_INCOME",
+      "definition": "Other income earned from consumers outside the tariff (meter rent, service connection and reconnection charges, delayed payment surcharge, miscellaneous charges), deducted from the revenue requirement."
+    },
+    {
+      "id": "sale-of-surplus-power",
+      "label": "Sale of surplus power",
+      "category": "INCOME",
+      "subCategory": "REVENUE_CREDIT",
+      "definition": "Revenue from selling surplus power outside the licence area, set off against the requirement or the gap."
+    },
+    {
+      "id": "revenue-realised",
+      "label": "Revenue realised",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Actual revenue from sale of power for a completed year, as billed or collected, used in a true-up."
+    },
+    {
+      "id": "fuel-surcharge-revenue",
+      "label": "Fuel and power purchase surcharge revenue",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Revenue recovered through the fuel and power purchase adjustment surcharge."
+    },
+    {
+      "id": "total-revenue",
+      "label": "Total revenue",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Total of revenue rows, with or without subsidy as the form states, set against the requirement to find the gap."
+    },
+    {
+      "id": "average-billing-rate",
+      "label": "Average billing rate",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Average revenue per unit sold (INR/kWh); forms also call it average revenue realised.",
+      "unitDimension": "energy-rate"
+    },
+    {
+      "id": "bulk-supply-tariff",
+      "label": "Bulk supply tariff",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Rate per unit at which the licensee buys power from the state bulk supplier or holding company.",
+      "unitDimension": "energy-rate"
+    },
+    {
+      "id": "installed-capacity",
+      "label": "Installed capacity",
+      "category": "QUANTITY",
+      "subCategory": "CAPACITY",
+      "definition": "Installed capacity of a power source, by station.",
+      "unitDimension": "power"
+    },
+    {
+      "id": "contracted-share",
+      "label": "Contracted share",
+      "category": "QUANTITY",
+      "subCategory": "CAPACITY",
+      "definition": "Share of a station's capacity or output the licensee has contracted, by station.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "plant-availability-factor",
+      "label": "Plant availability factor",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Availability of a station in the year against its norm (PAF, NAPAF), by station.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "plant-load-factor",
+      "label": "Plant load factor",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Plant load factor of a station in the year, by station.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "auxiliary-consumption",
+      "label": "Auxiliary consumption",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Energy a station uses itself, as a share of gross generation, by station.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "station-heat-rate",
+      "label": "Station heat rate",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Heat a thermal station needs for each unit it generates, by station.",
+      "unitDimension": "heat-rate"
+    },
+    {
+      "id": "fuel-calorific-value",
+      "label": "Calorific value of fuel",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Gross calorific value of the fuel a station burns, by station.",
+      "unitDimension": "calorific-value"
+    },
+    {
+      "id": "fuel-price",
+      "label": "Price of fuel",
+      "category": "QUANTITY",
+      "subCategory": "STATION_PERFORMANCE",
+      "definition": "Landed price of the fuel a station burns, by station.",
+      "unitDimension": "fuel-price"
+    },
+    {
+      "id": "energy-generated",
+      "label": "Energy generated",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy generated at the bus of a source, before its own use.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-ex-bus",
+      "label": "Energy ex-bus",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy leaving a station after its auxiliary consumption.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-at-state-periphery",
+      "label": "Energy at the state periphery",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy received at the state transmission boundary, after inter-state loss.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-surrendered",
+      "label": "Energy surrendered",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Contracted energy the licensee gave up or did not draw.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-banked-out",
+      "label": "Energy banked out",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy delivered to another party under a banking arrangement.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "energy-banked-in",
+      "label": "Energy banked in",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy received back under a banking arrangement.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "intra-state-transmission-loss",
+      "label": "Intra-state transmission loss",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "Loss in the state transmission system, as a share of the energy entering it.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "inter-state-transmission-loss",
+      "label": "Inter-state transmission loss",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "Loss in the inter-state transmission system, as a share of the energy entering it.",
+      "unitDimension": "percent"
+    },
+    {
+      "id": "capacity-charge",
+      "label": "Capacity charge",
+      "category": "VARIABLE",
+      "subCategory": "POWER_PURCHASE",
+      "definition": "Fixed (capacity) charge paid to a generator, by station. Its category is VARIABLE because the power purchase block of the forms is filed as VARIABLE; the charge itself does not vary with energy."
+    },
+    {
+      "id": "energy-charge",
+      "label": "Energy charge",
+      "category": "VARIABLE",
+      "subCategory": "POWER_PURCHASE",
+      "definition": "Variable (energy) charge paid to a generator for the energy drawn, by station."
+    },
+    {
+      "id": "purchase-incentive",
+      "label": "Incentive on power purchase",
+      "category": "VARIABLE",
+      "subCategory": "POWER_PURCHASE",
+      "definition": "Incentive paid to a generator for availability or performance, by station."
+    },
+    {
+      "id": "pension-contribution",
+      "label": "Pension and terminal benefits of the year",
+      "category": "FIXED",
+      "subCategory": "PENSION_TERMINAL",
+      "definition": "Contribution of the year to the pension and gratuity fund, or terminal benefits paid, as an allowed cost."
+    },
+    {
+      "id": "terminal-benefits-amortisation",
+      "label": "Amortisation of past terminal liability",
+      "category": "FIXED",
+      "subCategory": "PENSION_TERMINAL",
+      "definition": "Instalment of a past pension or terminal-benefit liability the Commission allows to be recovered over years."
+    },
+    {
+      "id": "own-generation-cost",
+      "label": "Own generation cost",
+      "category": "FIXED",
+      "subCategory": "OWN_GENERATION",
+      "definition": "Cost of the licensee's own generating stations (fixed and variable), when the filing is of an integrated utility."
+    },
+    {
+      "id": "free-power-to-state",
+      "label": "Free power to the state",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy a hydro station gives the state free under its concession, as a share or in units.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "hydro-royalty",
+      "label": "Water royalty",
+      "category": "FIXED",
+      "subCategory": "OWN_GENERATION",
+      "definition": "Royalty or water charge a hydro station pays, as an allowed cost."
+    },
+    {
+      "id": "design-energy",
+      "label": "Design energy",
+      "category": "QUANTITY",
+      "subCategory": "ENERGY",
+      "definition": "Energy a hydro station is designed to generate in a normal year, by station.",
+      "unitDimension": "energy"
+    },
+    {
+      "id": "contracted-capacity",
+      "label": "Contracted capacity",
+      "category": "QUANTITY",
+      "subCategory": "CAPACITY",
+      "definition": "Capacity the licensee has contracted from a power source, by source (the commissioned part is installed-capacity).",
+      "unitDimension": "power"
+    },
+    {
+      "id": "commissioned-capacity",
+      "label": "Commissioned capacity",
+      "category": "QUANTITY",
+      "subCategory": "CAPACITY",
+      "definition": "Part of the contracted capacity of a power source that has been commissioned and supplies, by source.",
+      "unitDimension": "power"
+    },
+    {
+      "id": "fuel-heat-requirement",
+      "label": "Heat content of fuel required",
+      "category": "QUANTITY",
+      "subCategory": "FUEL",
+      "definition": "Heat the fuel a station needs for its generation (generation times heat rate), by station.",
+      "unitDimension": "heat"
+    },
+    {
+      "id": "fuel-quantity-requirement",
+      "label": "Fuel quantity required",
+      "category": "QUANTITY",
+      "subCategory": "FUEL",
+      "definition": "Quantity of coal, gas or oil a station needs at the stated calorific value, by station.",
+      "unitDimension": "mass"
+    },
+    {
+      "id": "return-on-equity-incl-tax",
+      "label": "Return on equity including income tax",
+      "category": "FIXED",
+      "subCategory": "RETURN_ON_EQUITY",
+      "definition": "Return on equity grossed up for income tax, where the form prints the two together."
+    },
+    {
+      "id": "revenue-available-towards-arr",
+      "label": "Revenue available towards ARR",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Revenue the order counts as available to meet the revenue requirement of the year (tariff revenue, with or without subsidy and other income, as the form states)."
+    },
+    {
+      "id": "pre-vesting-expenses",
+      "label": "Pre-vesting period expenses",
+      "category": "FIXED",
+      "subCategory": "PRE_VESTING",
+      "definition": "Expenses of the period before the licensee took over the business that the licensee claims as a cost of the year."
+    },
+    {
+      "id": "loss-on-retirement-of-assets",
+      "label": "Loss on retirement of assets",
+      "category": "FIXED",
+      "subCategory": "LOSS_ON_RETIREMENT",
+      "definition": "Loss on retirement or sale of retired fixed assets, claimed as a cost of the year."
+    },
+    {
+      "id": "demand-side-management-cost",
+      "label": "Demand-side management cost",
+      "category": "FIXED",
+      "subCategory": "PROVISIONAL",
+      "definition": "Provision for demand-side management expenses."
+    },
+    {
+      "id": "cross-subsidy-level",
+      "label": "Cross-subsidy level",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Average cost of supply less average revenue realised, per unit (INR/kWh)."
+    },
+    {
+      "id": "tariff-revision-impact",
+      "label": "Revenue impact of a tariff revision",
+      "category": "ADJUSTMENT",
+      "subCategory": "OTHER",
+      "definition": "Effect on revenue of a tariff revision or regulatory discount ordered for the year, added to or taken off the gap as its own row."
+    },
+    {
+      "id": "average-power-purchase-cost",
+      "label": "Average power purchase cost",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Average power purchase cost per unit purchased ex-bus, without transmission charges (INR/kWh)."
+    },
+    {
+      "id": "connected-load",
+      "label": "Connected load or sanctioned load",
+      "category": "QUANTITY",
+      "subCategory": "OTHER",
+      "definition": "Sanctioned (connected) load of consumers, in MW, by category; printed with the number of consumers under one heading (DERC 'Total Number of consumers and sanctioned load')."
+    },
+    {
+      "id": "number-of-consumers",
+      "label": "Number of consumers",
+      "category": "QUANTITY",
+      "subCategory": "OTHER",
+      "definition": "Number of consumers, by category (DERC 'No.')."
+    },
+    {
+      "id": "cross-subsidy-surcharge-rate",
+      "label": "Cross-subsidy surcharge rate",
+      "category": "QUANTITY",
+      "subCategory": "RATE",
+      "definition": "Cross-subsidy surcharge per unit payable by an open access consumer, by category or voltage level. The surcharge received, as money, is cross-subsidy-surcharge."
+    },
+    {
+      "id": "capital-work-in-progress",
+      "label": "Capital work in progress",
+      "category": "SCHEDULE",
+      "subCategory": "WORK_IN_PROGRESS",
+      "definition": "Capital work in progress: opening balance, amounts capitalised in the year and closing balance."
+    },
+    {
+      "id": "capital-expenditure",
+      "label": "Capital expenditure",
+      "category": "SCHEDULE",
+      "subCategory": "CAPITAL_EXPENDITURE",
+      "definition": "Capital expenditure incurred during the year, by scheme where a schedule gives it."
+    },
+    {
+      "id": "gross-fixed-assets",
+      "label": "Gross fixed assets",
+      "category": "SCHEDULE",
+      "subCategory": "FIXED_ASSETS",
+      "definition": "Gross fixed assets: opening balance, additions and retirements of the year, closing and average balance."
+    },
+    {
+      "id": "capital-grants-and-contributions",
+      "label": "Capital grants and consumer contributions",
+      "category": "SCHEDULE",
+      "subCategory": "CAPITAL_CONTRIBUTION",
+      "definition": "Consumer contributions, grants and capital subsidy received towards assets capitalised in the year."
+    },
+    {
+      "id": "loan-balance",
+      "label": "Loan balance",
+      "category": "SCHEDULE",
+      "subCategory": "LOAN",
+      "definition": "Long-term loans, actual or normative: opening balance, additions, repayment, closing and average balance."
+    },
+    {
+      "id": "equity-base",
+      "label": "Equity base",
+      "category": "SCHEDULE",
+      "subCategory": "EQUITY",
+      "definition": "Equity on which return is allowed: opening balance, additions, reductions and closing balance."
+    },
+    {
+      "id": "receivables",
+      "label": "Receivables",
+      "category": "SCHEDULE",
+      "subCategory": "RECEIVABLES",
+      "definition": "Revenue due from consumers: opening arrears, amounts billed and collected in the year, and closing arrears."
+    },
+    {
+      "id": "tariff-charge",
+      "label": "Tariff charge",
+      "category": "QUANTITY",
+      "subCategory": "TARIFF_CHARGE",
+      "definition": "A charge or rebate of the rate schedule, by class and slab. The row's chargeType says which."
+    },
+    {
+      "id": "renewable-purchase-obligation",
+      "label": "Renewable purchase obligation",
+      "category": "QUANTITY",
+      "subCategory": "RENEWABLE_PURCHASE_OBLIGATION",
+      "definition": "Renewable purchase obligation for the year."
+    },
+    {
+      "id": "consumer-security-deposit",
+      "label": "Consumer security deposit",
+      "category": "SCHEDULE",
+      "subCategory": "WORKING_CAPITAL",
+      "definition": "Security deposits held from consumers: opening balance, additions, deductions, closing and average balance. The interest on it is `interest-on-security-deposits`."
+    },
+    {
+      "id": "accumulated-depreciation",
+      "label": "Accumulated depreciation",
+      "category": "SCHEDULE",
+      "subCategory": "FIXED_ASSETS",
+      "definition": "Depreciation charged to date on the assets: opening, the year's charge, adjustments and closing."
+    },
+    {
+      "id": "net-block",
+      "label": "Net block",
+      "category": "SCHEDULE",
+      "subCategory": "FIXED_ASSETS",
+      "definition": "Gross fixed assets less accumulated depreciation."
+    },
+    {
+      "id": "cross-subsidy-amount",
+      "label": "Cross-subsidy amount",
+      "category": "QUANTITY",
+      "subCategory": "OTHER",
+      "definition": "The money by which a consumer class subsidises or is subsidised, as an amount for the year (not the per-unit rate `cross-subsidy-surcharge-rate` nor the ratio `cross-subsidy-level`)."
+    },
+    {
+      "id": "return-on-internal-funds",
+      "label": "Return on internal funds",
+      "category": "FIXED",
+      "subCategory": "RETURN_ON_CAPITAL",
+      "definition": "Return allowed as interest on the licensee's own (internal) funds that finance the business, separate from return on equity and from interest on loans. Form labels: 'Return as Interest on Internal Funds'."
+    },
+    {
+      "id": "stu-charges",
+      "label": "State Transmission Utility charges",
+      "category": "FIXED",
+      "subCategory": "NETWORK_COST",
+      "definition": "Fees and charges payable to the State Transmission Utility for its planning and coordination functions, allowed as a line of their own beside transmission and load despatch charges. Form labels: 'STU charges', 'Fees and charges payable to STU'. The charge for using the transmission lines is transmission-charges."
+    },
+    {
+      "id": "smart-metering-totex",
+      "label": "Smart-metering total expenditure",
+      "category": "FIXED",
+      "subCategory": "OTHER",
+      "definition": "Expenditure on smart meters allowed on a total-expenditure (capex plus opex) basis and recovered as one annual amount, or an amount of it approved for an earlier year. Form labels: 'Meters - TOTEX', 'TOTEX model for Smart Meter'. Opex alone, filed as an O&M component, is under o-and-m-expenses."
+    },
+    {
+      "id": "foreign-exchange-rate-variation",
+      "label": "Foreign exchange rate variation",
+      "category": "FIXED",
+      "subCategory": "INTEREST",
+      "definition": "Loss or gain from the change in exchange rate on the licensee's foreign-currency loans, allowed as a cost of the year when realised. Form labels: 'FERV', 'Foreign exchange rate variation'."
+    },
+    {
+      "id": "cross-subsidy-surcharge-revenue",
+      "label": "Cross-subsidy surcharge revenue",
+      "category": "REVENUE",
+      "subCategory": "CROSS_SUBSIDY_SURCHARGE",
+      "definition": "Cross-subsidy surcharge collected from open access and change-over consumers and counted on the revenue side when the gap is worked out. The same money counted as income against the requirement is cross-subsidy-surcharge; the rate per unit is cross-subsidy-surcharge-rate."
+    },
+    {
+      "id": "incremental-revenue-gap",
+      "label": "Incremental revenue gap",
+      "category": "GAP",
+      "subCategory": "REVENUE_GAP",
+      "definition": "Revenue gap of a year after true-up less the gap an earlier order already allowed for the same year: the amount still to be recovered or returned. Form labels: 'Incremental revenue gap/(surplus)'."
+    },
+    {
+      "id": "distribution-loss-sharing",
+      "label": "Distribution loss gain or loss sharing",
+      "category": "ADJUSTMENT",
+      "subCategory": "GAIN_LOSS_SHARING",
+      "definition": "Gain or loss from the actual distribution loss against the approved loss, and the shares of it kept by the licensee or passed to consumers. It is gain-loss-sharing for the distribution-loss driver; use it, not gain-loss-sharing, so that States compare like with like."
+    },
+    {
+      "id": "o-and-m-sharing",
+      "label": "O&M gain or loss sharing",
+      "category": "ADJUSTMENT",
+      "subCategory": "GAIN_LOSS_SHARING",
+      "definition": "Gain or loss on operation and maintenance expenses (with interest on working capital where the order takes them together) against the norm, and the shares kept by the licensee or passed to consumers. It is gain-loss-sharing for the O&M driver."
+    },
+    {
+      "id": "consumer-cash-discount",
+      "label": "Cash discount to consumers",
+      "category": "REVENUE",
+      "subCategory": "TARIFF_REVENUE",
+      "definition": "Discount given to consumers for prompt, online or e-bill payment, taken off revenue from sale of power or allowed as a cost where the order does so. Form labels: 'Cash discount', 'Incentives and discounts'."
+    },
+    {
+      "id": "standby-charges",
+      "label": "Standby charges",
+      "category": "VARIABLE",
+      "subCategory": "POWER_PURCHASE",
+      "definition": "Charges the licensee pays for standby power, part of the cost of power supplied."
+    },
+    {
+      "id": "interest-and-finance-charges",
+      "label": "Interest and finance charges, all kinds",
+      "category": "FIXED",
+      "subCategory": "INTEREST",
+      "definition": "All interest and finance charges taken together (long-term loans, working capital, consumer security deposits, bank charges), or any partial combination of them printed as one line. A single kind of interest is under its own head (interest-on-loans, interest-on-working-capital, interest-on-security-deposits)."
+    },
+    {
+      "id": "refund-of-past-charges",
+      "label": "Refund or adjustment of charges of earlier periods",
+      "category": "ADJUSTMENT",
+      "subCategory": "PRIOR_PERIOD",
+      "definition": "Amount refunded to consumers, or refunded or charged to the licensee, for a charge collected or paid in an earlier period, brought into the revenue requirement outside the true-up of the licensee's own gap. Form labels: 'Refund of regulatory liability charge', 'Refund of additional surcharge', 'Refund of STOA charges', 'Adjustment of ISTS charges'."
+    },
+    {
+      "id": "billing-efficiency",
+      "label": "Billing efficiency",
+      "category": "QUANTITY",
+      "subCategory": "PERFORMANCE",
+      "definition": "Energy billed to consumers as a share of energy input (100 per cent less distribution loss on a billed basis); with collection efficiency it gives the AT&C loss.",
+      "unitDimension": "percent"
+    }
+  ]
+}

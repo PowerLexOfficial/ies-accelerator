@@ -2,7 +2,7 @@
 
 **In a hurry?** Jump to the [Checklist](#checklist). For the standards basis and full field schedule, see the **[Overview](../../use-cases-overview/discom-regulatory-filing.md)**.
 
-**A DISCOM submits its Aggregate Revenue Requirement (ARR), tariff petition, true-up, or other compliance filing to a State Electricity Regulatory Commission (SERC) as a structured, signed, machine-verifiable [ArrFiling v0.5](../../../schemas/ArrFiling/v0.5/README.md) object.**
+**A DISCOM submits its Aggregate Revenue Requirement (ARR), tariff petition, true-up, or other compliance filing to a State Electricity Regulatory Commission (SERC) as a structured, signed, machine-verifiable [ArrFiling v0.6](../../../schemas/ArrFiling/v0.6/README.md) object.**
 
 {% hint style="warning" %}
 🚧 **Work in progress.** This guide is still being finalised and may change before sign-off.
@@ -42,9 +42,9 @@ Unlike Smart Meter Data Exchange, here the **DISCOM is the BPP** (data provider)
 
 ---
 
-## The Dataset — `ArrFiling v0.5`
+## The Dataset — `ArrFiling v0.6`
 
-The [`ArrFiling`](../../../schemas/ArrFiling/v0.5/README.md) schema carries structured cost data for one or more fiscal years. Root fields: `filingId`, `filingType` (`MYT` / `ANNUAL` / `TRUE_UP` / `REVISED`), `licensee`, `regulatoryCommission`, `controlPeriodStart` / `controlPeriodEnd`, `currency`, `unitScale` (`CRORE` / `LAKH` / `ABSOLUTE`), `status`, and `fiscalYears[]`.
+The [`ArrFiling`](../../../schemas/ArrFiling/v0.6/README.md) schema carries structured cost data for one or more fiscal years. Root fields: `filingId`, `filingType` (`MYT` / `ANNUAL` / `TRUE_UP` / `REVISED`), `licensee`, `regulatoryCommission`, `controlPeriodStart` / `controlPeriodEnd`, `currency`, `unitScale` (`CRORE` / `LAKH` / `ABSOLUTE`), `status`, and `fiscalYears[]`.
 
 Each fiscal year (`ArrFiscalYear`) carries `yearType` (`BASE_YEAR` / `CONTROL_PERIOD` / `HISTORICAL`), `amountBasis` (`AUDITED` / `APPROVED` / `PROPOSED` / `TRUED_UP` / `NOT_FILED`), and `lineItems[]`. Each line item (`ArrLineItem`) carries `lineItemId`, `category` (`VARIABLE` / `FIXED` / `INCOME` / `SUB_TOTAL` / `ARR` / `ADJUSTMENT`), `subCategory` (e.g. `POWER_PURCHASE`, `NETWORK_COST`, `O_AND_M`, `DEPRECIATION`), `head`, `amount`, and a `formReference` back to the source regulatory form.
 
@@ -74,7 +74,29 @@ Each fiscal year (`ArrFiscalYear`) carries `yearType` (`BASE_YEAR` / `CONTROL_PE
 
 The `category` / `subCategory` enums follow the standard ARR cost categories most SERCs use, converging on a superset with per-state mapping notes.
 
+v0.6 is additive: the example above is valid in v0.5 and in v0.6 ([migration note](../../../schemas/ArrFiling/v0.6/MIGRATION_FROM_V0.5.md)). The main optional additions are:
+
+- `statedBy` (`LICENSEE` / `COMMISSION`) on a fiscal year, so the DISCOM's claim and the SERC's figure for the same year sit side by side.
+- `concept` on a line, from [`concepts.json`](../../../schemas/ArrFiling/v0.6/concepts.json), so the same head can be compared across DISCOMs.
+- `quantity` with a unit from [`units.json`](../../../schemas/ArrFiling/v0.6/units.json) for energy, loss and rate rows, and `effect: DEDUCT` for a deduction printed as a positive figure.
+- `breakdown` by consumer class or schedule row, `deviation` for a true-up, and `reasoning` and `commissionReview` for an order.
+- Further values of `yearType`, `amountBasis` and `category`, listed in the [Overview, §8](../../use-cases-overview/discom-regulatory-filing.md).
+
+[`arr_filing_trueup_claimed_approved.json`](../../../schemas/ArrFiling/v0.6/examples/arr_filing_trueup_claimed_approved.json) shows the first three, with `reasoning` and `commissionReview`, in a true-up; [`arr_filing_trueup_sharing_by_class.json`](../../../schemas/ArrFiling/v0.6/examples/arr_filing_trueup_sharing_by_class.json) shows `breakdown` and `deviation`.
+
 > **Status — `ArrFiling` schema is a draft for technical review.** The category enumeration is the open item: SERCs use slightly different cost taxonomies and the schema is converging on a superset. Integrate against the schema's own example (`arr_filings.json`); expect small enum additions, not breaking renames.
+
+### Validate before you send
+
+```bash
+# Structure
+python scripts/validate_schema.py schemas/ArrFiling/v0.6/schema.json <folder-with-your-payloads>
+
+# Roll-ups, units, true-up arithmetic, review figures
+python schemas/ArrFiling/v0.6/validation/validator.py <payload.json | folder>
+```
+
+The validator exits 1 on any `ERROR`; `WARN` is guidance. Every code is explained in [CHECKS.md](../../../schemas/ArrFiling/v0.6/validation/CHECKS.md).
 
 ---
 
@@ -84,7 +106,7 @@ The `category` / `subCategory` enums follow the standard ARR cost categories mos
 
 - DISCOM in the [IES DISCOMs reference registry](../../../what-ies-provides/register.md#the-directory-dedi); SERC in the [Regulators reference registry](../../../what-ies-provides/register.md#the-directory-dedi) → **[Setup Register](../../../how-you-implement-ies/setup-register.md)**.
 - Mint a single canonical `filingId` per submission (typical pattern: `<COMMISSION>/ARR/<DISCOM>/<TYPE>/<FY-range>`). The same `filingId` should appear on any resubmissions — versioning lives on the data-exchange envelope, not the ID.
-- If the filing responds to a specific tariff order, reference the `policyID` of that order (see [Policy as Code](../tariff-intelligence/README.md)).
+- If the filing responds to a specific tariff order, reference the `policyID` of that order (see [Policy as Code](../tariff-intelligence/README.md)). In v0.6, `orderReference` and `relatedFilings` name the order inside the payload.
 
 ### 2. Discover — stand up the data-exchange adapters
 
@@ -104,6 +126,8 @@ The DISCOM publishes the filing through its BPP catalogue with `descriptor.name`
 
 If the SERC mandates public disclosure, the same dataset is republished from the SERC's BPP under a public-disclosure catalogue, settlement value `0` — see [Policy as Code](../tariff-intelligence/README.md) for the pattern.
 
+The SERC can also carry its order as a second `ArrFiling` payload, linked to the petition by `relatedFilings` (`ANSWERS`).
+
 ---
 
 ## Why This Matters
@@ -117,6 +141,7 @@ ARR filings arrive today as PDFs/Excel sheets that regulators manually re-key. D
 - **`ArrFiling` cost-category enumeration** is converging across SERCs — expect additions, not breaking renames.
 - **Workbook attachments.** The convention for supporting Excel models (separate dataset per workbook vs. embedded) is being agreed.
 - **Cross-filing references.** A standard shape for *"this filing responds to SERC Order X"* is being aligned with the [Policy as Code](../tariff-intelligence/README.md) `policyID` pattern.
+- The full list of open points for v0.6 is in the [Overview](../../use-cases-overview/discom-regulatory-filing.md).
 
 ---
 
@@ -139,7 +164,8 @@ For the DISCOM (filing) and the SERC (receiving). Role: ☐ DISCOM ☐ SERC ☐ 
 
 **4. Generate a sample filing as structured data.**
 
-- [ ] One prior-year filing converted to `ArrFiling` and schema-validated against [`schema.json`](../../../schemas/ArrFiling/v0.5/schema.json)
+- [ ] One prior-year filing converted to `ArrFiling` and schema-validated against [`schema.json`](../../../schemas/ArrFiling/v0.6/schema.json)
+- [ ] Semantic validator reports no `ERROR`
 - [ ] Line-item parity confirmed against the source PDF
 
 **5. Stand up the data-exchange adapters** — prove on the devkit first.
@@ -165,8 +191,8 @@ For the DISCOM (filing) and the SERC (receiving). Role: ☐ DISCOM ☐ SERC ☐ 
 
 ## References
 
-- [`ArrFiling v0.5` schema](../../../schemas/ArrFiling/v0.5/README.md)
-- [Example payload](../../../schemas/ArrFiling/v0.5/examples/arr_filings.json)
+- [`ArrFiling v0.6` schema](../../../schemas/ArrFiling/v0.6/README.md) · [Changelog](../../../schemas/ArrFiling/v0.6/CHANGELOG.md) · [Migration from v0.5](../../../schemas/ArrFiling/v0.6/MIGRATION_FROM_V0.5.md)
+- [Example payload](../../../schemas/ArrFiling/v0.6/examples/arr_filings.json) · [all examples](../../../schemas/ArrFiling/v0.6/examples/README.md)
 - [Overview — DISCOM Regulatory Filing](../../use-cases-overview/discom-regulatory-filing.md) — standards basis, definitions, full field schedule
 - [Data Exchange chapter](../../../what-ies-provides/discover.md)
 - [Registries and Directories](../../../what-ies-provides/register.md#the-directory-dedi)

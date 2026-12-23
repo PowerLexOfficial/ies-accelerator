@@ -1,0 +1,32 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "filingId": "ABRC/ARR/XXDCL/ANNUAL/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Alpha State Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "PROPOSED",
+      "lineItems": [
+        {
+          "lineItemId": "average-cost-of-supply",
+          "serialNumber": 1,
+          "category": "QUANTITY",
+          "subCategory": "RATE",
+          "head": "average-cost-of-supply",
+          "amount": null,
+          "quantity": {
+            "value": 7.2,
+            "unit": "%"
+          },
+          "concept": "average-cost-of-supply"
+        }
+      ]
+    }
+  ]
+}

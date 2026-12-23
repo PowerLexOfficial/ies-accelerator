@@ -1,0 +1,45 @@
+{
+  "@context": "https://india-energy-stack.github.io/ies-accelerator/schemas/ArrFiling/v0.6/context.jsonld",
+  "@type": "ArrFiling",
+  "objectType": "ARR_FILING",
+  "id": "BETA/ARR/MEMO/2025-26",
+  "filingId": "BETA/ARR/MEMO/2025-26",
+  "filingType": "ANNUAL",
+  "licensee": "Beta Power Distribution Company Limited",
+  "regulatoryCommission": "ABERC",
+  "currency": "INR",
+  "unitScale": "CRORE",
+  "fiscalYears": [
+    {
+      "fiscalYear": "FY 2025-26",
+      "amountBasis": "PROPOSED",
+      "decimals": 2,
+      "statedBy": "LICENSEE",
+      "lineItems": [
+        {
+          "lineItemId": "om",
+          "category": "FIXED",
+          "head": "Om",
+          "amount": 10.0,
+          "componentOf": "net-arr"
+        },
+        {
+          "lineItemId": "return-on-capital-employed",
+          "category": "FIXED",
+          "head": "Return On Capital Employed",
+          "amount": 5.0,
+          "memorandum": true,
+          "componentOf": "net-arr",
+          "particulars": "Computed on the Commission's query; not claimed"
+        },
+        {
+          "lineItemId": "net-arr",
+          "category": "ARR",
+          "head": "Net Arr",
+          "amount": 15.0,
+          "formula": "om + return-on-capital-employed"
+        }
+      ]
+    }
+  ]
+}
